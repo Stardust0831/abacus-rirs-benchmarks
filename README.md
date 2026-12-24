@@ -1,6 +1,6 @@
 # Variational RI-RS benchmarks for ABACUS
 
-This repository collects inputs and measured results for variational real-space resolution of the identity (RI-RS) in ABACUS. The original four suites contain 29 input decks. Five additional studies cover same-basis force references, memory limits, MPI grids, screened quadrature and range-split potentials. See [RFC #8649](https://github.com/deepmodeling/abacus-develop/issues/8649) and [draft #8650](https://github.com/deepmodeling/abacus-develop/pull/8650). Calculations used the [Open-SAI](https://www.open-sai.com/?lang=en-US) cluster.
+This repository collects inputs and measured results for variational real-space resolution of the identity (RI-RS) in ABACUS. The original four suites contain 29 input decks. Six additional studies cover same-basis force references, memory limits, MPI grids, screened quadrature, range-split potentials and force and stress scaling. See [RFC #8649](https://github.com/deepmodeling/abacus-develop/issues/8649) and [draft #8650](https://github.com/deepmodeling/abacus-develop/pull/8650). Calculations used the [Open-SAI](https://www.open-sai.com/?lang=en-US) cluster.
 
 Start with the [shared files and preparation commands](pseudopotentials_orbitals/README.md) for suites 01–04. For the later studies, see [additional inputs](#additional-inputs) and [software](#software). Each study identifies its measurement scope. Earlier timings and physical comparisons predate the integrated draft.
 
@@ -11,6 +11,7 @@ Start with the [shared files and preparation commands](pseudopotentials_orbitals
 | [07 · MPI grids](07-mpi-grids/README.md) | Check ownership, empty tiles and numerical differences with and without the Mp libraries. |
 | [08 · Screened quadrature](08-quadrature-tail/README.md) | Compare equal-radius partitions and auxiliary support against both reference levels, then examine stress and runtime. |
 | [09 · Range split](09-gamma-split/README.md) | Split the three-center Coulomb kernel at γ for faster supercell HSE06 and untruncated PBE0 / HF with analytic forces and stress. |
+| [10 · Force and stress scaling](10-force-stress-scaling/README.md) | Measure time and memory for distorted BaTiO₃ cells with 40, 135 and 320 atoms. [Results](10-force-stress-scaling/quick_benchmark.csv) include five converged RI-RS runs and three native LibRI memory failures. |
 
 ## BTO40 grid accuracy
 
@@ -41,7 +42,7 @@ Both charged cells contain one extra electron with unconstrained collinear spin.
 
 ## Distributed solver scaling
 
-The [scaling data](03-bto-scale-135-320-500/RESULTS.md) cover complete distorted-cell HSE calculations with forces. Slurm elapsed time includes an ideal-cell run. The comparable diagonalization timer is the reporting rank's `hamiltSolvePsiK` time per call. Its speedup uses $`t_{\rm ScaLAPACK} / t_{\rm cuSOLVERMp}`$. The last column compares entire allocations across different builds.
+The [scaling data](03-bto-scale-135-320-500/RESULTS.md) cover complete distorted-cell HSE calculations with forces. Slurm elapsed time includes an ideal-cell run. The comparable diagonalization timer is the reporting rank's `hamiltSolvePsiK` time per call. The speedup is the ScaLAPACK time divided by the cuSOLVERMp time. The last column compares entire allocations across different builds.
 
 | Atoms | V100s | cuSOLVERMp elapsed (s) | ScaLAPACK / cuSOLVERMp (s/call) | Diagonalization speedup | End-to-end speedup |
 |---:|---:|---:|---:|---:|---:|
