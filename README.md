@@ -1,6 +1,6 @@
 # Variational RI-RS benchmarks for ABACUS
 
-This repository collects inputs and measured results for variational real-space resolution of the identity (RI-RS) in ABACUS. The original four suites contain 29 input decks. Four additional studies cover same-basis force references, memory limits, MPI grids and screened quadrature. See [RFC #8649](https://github.com/deepmodeling/abacus-develop/issues/8649) and [draft #8650](https://github.com/deepmodeling/abacus-develop/pull/8650). Calculations used the [Open-SAI](https://www.open-sai.com/?lang=en-US) cluster.
+This repository collects inputs and measured results for variational real-space resolution of the identity (RI-RS) in ABACUS. The original four suites contain 29 input decks. Five additional studies cover same-basis force references, memory limits, MPI grids, screened quadrature and range-split potentials. See [RFC #8649](https://github.com/deepmodeling/abacus-develop/issues/8649) and [draft #8650](https://github.com/deepmodeling/abacus-develop/pull/8650). Calculations used the [Open-SAI](https://www.open-sai.com/?lang=en-US) cluster.
 
 Start with the [shared files and preparation commands](pseudopotentials_orbitals/README.md) for suites 01–04. For the later studies, see [additional inputs](#additional-inputs) and [software](#software). Each study identifies its measurement scope. Earlier timings and physical comparisons predate the integrated draft.
 
@@ -10,6 +10,7 @@ Start with the [shared files and preparation commands](pseudopotentials_orbitals
 | [06 · Block sparsity](06-block-sparsity/README.md) | Compare atom-block retention and positive definiteness with estimated host and GPU capacity. |
 | [07 · MPI grids](07-mpi-grids/README.md) | Check ownership, empty tiles and numerical differences with and without the Mp libraries. |
 | [08 · Screened quadrature](08-quadrature-tail/README.md) | Compare equal-radius partitions and auxiliary support against both reference levels, then examine stress and runtime. |
+| [09 · Range split](09-gamma-split/README.md) | Split the three-center Coulomb kernel at γ for faster supercell HSE06 and untruncated PBE0 / HF with analytic forces and stress. |
 
 ## BTO40 grid accuracy
 
