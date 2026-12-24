@@ -1,6 +1,6 @@
 # Variational RI-RS benchmarks for ABACUS
 
-This repository collects inputs and measured results for variational real-space resolution of the identity (RI-RS) in ABACUS. The original four suites contain 29 input decks. Six additional studies cover same-basis force references, memory limits, MPI grids, screened quadrature, range-split potentials and force and stress scaling. See [RFC #8649](https://github.com/deepmodeling/abacus-develop/issues/8649) and [draft #8650](https://github.com/deepmodeling/abacus-develop/pull/8650). Calculations used the [Open-SAI](https://www.open-sai.com/?lang=en-US) cluster.
+This repository collects inputs and measured results for variational real-space resolution of the identity (RI-RS) in ABACUS. The original four suites contain 29 input decks. Eight additional studies cover accuracy, memory, parallel scaling, GPU derivatives and distributed multi-k exchange. See [RFC #8649](https://github.com/deepmodeling/abacus-develop/issues/8649) and [draft #8650](https://github.com/deepmodeling/abacus-develop/pull/8650). Calculations used the [Open-SAI](https://www.open-sai.com/?lang=en-US) cluster.
 
 Start with the [shared files and preparation commands](pseudopotentials_orbitals/README.md) for suites 01–04. For the later studies, see [additional inputs](#additional-inputs) and [software](#software). Each study identifies its measurement scope. Earlier timings and physical comparisons predate the integrated draft.
 
@@ -12,6 +12,8 @@ Start with the [shared files and preparation commands](pseudopotentials_orbitals
 | [08 · Screened quadrature](08-quadrature-tail/README.md) | Compare equal-radius partitions and auxiliary support against both reference levels, then examine stress and runtime. |
 | [09 · Range split](09-gamma-split/README.md) | Split the three-center Coulomb kernel at γ for faster supercell HSE06 and untruncated PBE0 / HF with analytic forces and stress. |
 | [10 · Force and stress scaling](10-force-stress-scaling/README.md) | Measure time and memory for distorted BaTiO₃ cells with 40, 135 and 320 atoms. [Results](10-force-stress-scaling/quick_benchmark.csv) include five converged RI-RS runs and three native LibRI memory failures. |
+| [11 · GPU forces and stress](11-force-stress-gpu/README.md) | At Γ the shared final stage sped up by 1.62×, 1.40× and 1.34× on BTO-40, 135 and 320. Compare fixed-state derivatives and independent SCF results. |
+| [12 · Distributed multi-k exchange](12-multik-distributed-qgroup/README.md) | BTO-135 converged with forces and stress at 2×2×2 in 6 h 29 min 55 s (39.99 GiB host, 5,748 MiB peak per GPU). The cancelled 3×3×3 run completed five EXX rounds. Separate q-group tests cover single-GPU and distributed fits. |
 
 ## BTO40 grid accuracy
 
