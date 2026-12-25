@@ -16,7 +16,8 @@ def data(name, archive):
     row = FILES[name]
     if row["zip_member"]:
         if not archive:
-            raise SystemExit("BTO requires --zip with the USTC AllOrbitals V2.0 archive. See README.md.")
+            archive_name = row["zip_member"].split("/", 1)[0] + ".zip"
+            raise SystemExit(f"{name} requires --zip {archive_name}. See README.md.")
         with ZipFile(archive) as z:
             content = z.read(row["zip_member"])
     else:
@@ -66,7 +67,7 @@ def prepare(case, archive, destination=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--zip", type=Path, help="SG15-Version1p0__AllOrbitals-Version2p0.zip")
+    parser.add_argument("--zip", type=Path, help="USTC AllOrbitals or StandardOrbitals V2.0 archive")
     parser.add_argument("case", nargs="?", type=Path, help="directory with INPUT, STRU and KPT")
     parser.add_argument("destination", nargs="?", type=Path, help="new run directory")
     args = parser.parse_args()

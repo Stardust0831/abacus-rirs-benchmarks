@@ -1,0 +1,2795 @@
+
+                              ABACUS v3.11.0-beta15
+
+               Atomic-orbital Based Ab-initio Computation at UStc
+
+                     Website: http://abacus.ustc.edu.cn/
+               Documentation: https://abacus.deepmodeling.com/
+                  Repository: https://github.com/abacusmodeling/abacus-develop
+                              https://github.com/deepmodeling/abacus-develop
+                      Commit: unknown
+
+    Start Time is Fri Dec 25 20:12:44 2026
+
+ ------------------------------------------------------------------------------------
+
+ READING GENERAL INFORMATION
+                           global_out_dir = OUT.ABACUS/
+                           global_in_card = INPUT
+ Write Input parameters to file: OUT.ABACUS/INPUT.info
+                               pseudo_dir = ./
+                              orbital_dir = ./
+                                    DRANK = 1
+                                    DSIZE = 1
+                                   DCOLOR = 1
+                                    GRANK = 1
+                                    GSIZE = 1
+
+ #ENERGY SOLVER# ksdft_lcao
+ RUNNING WITH DEVICE  : CPU / AMD Ryzen Threadripper PRO 5995WX 64-Cores (x1)
+                        GPU / Tesla V100-SXM2-16GB (x1)
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |                        #Setup Unitcell#                            |
+ | From the input file and the structure file we know the number of   |
+ | different elements in this unitcell, then we list the detail       |
+ | information for each element, especially the zeta and polar atomic |
+ | orbital number for each element. The total atom number is counted. |
+ | We calculate the nearest atom distance for each atom and show the  |
+ | Cartesian and Direct coordinates for each atom. We list the file   |
+ | address for atomic orbitals. The volume and the lattice vectors    |
+ | in real and reciprocal space is also shown.                        |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+ READING UNITCELL INFORMATION
+                       Number of elements = 2
+                  Lattice constant (Bohr) = 1.88973
+              Lattice constant (Angstrom) = 1
+
+ READING ATOM TYPE 1
+                               Atom label = O
+                      L=0, number of zeta = 2
+                      L=1, number of zeta = 2
+                      L=2, number of zeta = 1
+            Number of atoms for this type = 1
+
+ READING ATOM TYPE 2
+                               Atom label = H
+                      L=0, number of zeta = 2
+                      L=1, number of zeta = 1
+            Number of atoms for this type = 2
+
+                        TOTAL ATOM NUMBER = 3
+
+ DIRECT COORDINATES
+ atom                  x                  y                  z     mag
+    O     0.500000000000     0.500000000000     0.500000000000  0.0000
+    H     0.568714285715     0.500000000000     0.500000000000  0.0000
+    H     0.483071428571     0.565285714285     0.504499999999  0.0000
+
+ ATOMIC VELOCITIES
+ atom                 vx                 vy                 vz
+    O                  0                  0                  0
+    H                  0                  0                  0
+    H                  0                  0                  0
+
+                     Cell volume (Bohr^3) = 18517.4
+                        Cell volume (A^3) = 2744
+
+ Lattice vectors: (Cartesian coordinate: in unit of a_0)
+                  +14                  +0                  +0
+                   +0                 +14                  +0
+                   +0                  +0                 +14
+ Reciprocal vectors: (Cartesian coordinate: in unit of 2 pi/a_0)
+           +0.0714286                  -0                  +0
+                   -0          +0.0714286                  -0
+                   +0                  -0          +0.0714286
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |                 #Read Pseudopotentials Files#                      |
+ | ABACUS supports norm-conserving (NC) pseudopotentials for both     |
+ | plane wave basis set and numerical atomic orbital basis set.       |
+ | In addition, ABACUS supports ultrasoft pseudopotentials (USPP)     |
+ | for plane wave basis set.                                          |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+                PAO radial cut off (Bohr) = 15
+
+                     Pseudopotential file = O_ONCV_PBE-1.0.upf
+                     Pseudopotential type = NC
+          Exchange-correlation functional = PBE
+                Nonlinear core correction = 0
+                        Valence electrons = 6
+                                     Lmax = 1
+                           Number of zeta = 0
+                     Number of projectors = 4
+                           L of projector = 0
+                           L of projector = 0
+                           L of projector = 1
+                           L of projector = 1
+                    DFT functional set to = PBE0
+                PAO radial cut off (Bohr) = 15
+
+                     Pseudopotential file = H_ONCV_PBE-1.0.upf
+                     Pseudopotential type = NC
+          Exchange-correlation functional = PBE
+                Nonlinear core correction = 0
+                        Valence electrons = 1
+                                     Lmax = 0
+                           Number of zeta = 0
+                     Number of projectors = 2
+                           L of projector = 0
+                           L of projector = 0
+                    DFT functional set to = PBE0
+         Number of pseudo atomic orbitals = 0
+             Electron number of element O = 6
+       Total electron number of element O = 6
+             Electron number of element H = 1
+       Total electron number of element H = 2
+          Autoset the number of electrons = 8
+               Occupied electronic states = 4
+                 Number of basis (NLOCAL) = 23
+     Number of electronic states (NBANDS) = 14
+ XC:	hyb_gga_xc_pbeh
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |           #Setup Plane Waves of Charge/Potential#                  |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+ SETUP PLANE WAVES FOR CHARGE/POTENTIAL
+  Energy cutoff for charge/potential (Ry) = 400
+            FFT grid for charge/potential = [ 180, 180, 180 ]
+           Number of FFT grids this proc. = 5832000
+                Division for big FFT grid = [ 4, 4, 4 ]
+      FFT (big) grid for charge/potential = [ 45, 45, 45 ]
+     Number of FFT (big) grids this proc. = 91125
+                    Number of plane waves = 2501509
+        Number of sticks on FFT x-y plane = 22301
+
+ PARALLEL PW FOR CHARGE/POTENTIAL
+     PROC   COLUMNS(POT)             PW
+        1          22301        2501509
+ --------------- SUM -------------------
+        1          22301        2501509
+
+                            Number of |g| = 5914
+                                  Max |g| = 36.1786
+                                  Min |g| = 0
+ DONE : SETUP UNITCELL Time : 1.13242 (SEC)
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |                       #Setup K-points#                             |
+ | We setup the k-points according to input parameters.               |
+ | The reduced k-points are set according to symmetry operations.     |
+ | We treat the spin as another set of k-points.                      |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+
+ SETUP K-POINTS
+                                    nspin = 1
+                   Input type of k points = Monkhorst-Pack(Gamma)
+                                   nkstot = 1
+ K-POINTS DIRECT COORDINATES
+ KPOINTS    DIRECT_X    DIRECT_Y    DIRECT_Z  WEIGHT
+       1  0.00000000  0.00000000  0.00000000  1.0000
+
+ Write K-point information to file: OUT.ABACUS/KPT.info
+
+       Number of k-points in this process = 1
+       Minimum distributed k-point number = 1
+
+ K-POINTS CARTESIAN COORDINATES
+ KPOINTS CARTESIAN_X CARTESIAN_Y CARTESIAN_Z  WEIGHT
+       1  0.00000000  0.00000000  0.00000000  2.0000
+
+
+ K-POINTS DIRECT COORDINATES
+ KPOINTS    DIRECT_X    DIRECT_Y    DIRECT_Z  WEIGHT
+       1  0.00000000  0.00000000  0.00000000  2.0000
+
+ DONE : INIT K-POINTS Time : 1.13397 (SEC)
+
+
+ *** Memory Allocation Warning ***  SF::strucFac 76.34 MB
+
+ *** Memory Allocation Warning ***  Chg::rho 44.4946 MB
+
+ *** Memory Allocation Warning ***  Chg::rho_save 44.4946 MB
+
+ *** Memory Allocation Warning ***  Chg::rho_core 44.4946 MB
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ | Setup charge mixing parameters                                     |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+                              mixing_type = broyden
+                              mixing_beta = 0.45
+                               mixing_gg0 = 1
+                           mixing_gg0_min = 0.1
+                              mixing_ndim = 8
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |              #Setup Plane Waves of Wave Functions#                 |
+ | Use the kinetic energy cutoff and the lattice vectors to generate  |
+ | the dimensions of FFT grid, which is used to represent the wave    |
+ | functions of electrons.                                            |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+ SETUP PLANE WAVES FOR WAVE FUNCTIONS
+     Energy cutoff for wavefunc (unit:Ry) = 100
+              FFT grid for wave functions = [ 180, 180, 180 ]
+              Number of total plane waves = 312673
+        Number of sticks on FFT x-y plane = 5573
+
+ PARALLEL PW FOR WAVE FUNCTIONS
+     PROC   COLUMNS(POT)             PW
+        1           5573         312673
+ --------------- sum -------------------
+        1           5573         312673
+ DONE : INIT PLANEWAVE Time : 1.41373 (SEC)
+
+                                 init_chg = atomic
+ SET NONLOCAL PSEUDOPOTENTIAL PROJECTORS FOR ELEMENT O
+ SET NONLOCAL PSEUDOPOTENTIAL PROJECTORS FOR ELEMENT H
+ Max number of nonlocal projectors (all elements) = 4
+
+ ABACUS: LCAO dense-matrix memory estimate (lower bound)
+   NLOCAL=23  nbands=14  nspin=1  nks=1  gamma_only=true  solver=cusolver
+   required (full matrices, one copy): H 4.13 KB + S 4.13 KB + DMK 4.13 KB + Psi 4.13 KB
+     = 16.53 KB total
+
+ DONE : CHARGE Time : 1.78366 (SEC)
+
+
+ *** Memory Allocation Warning ***  Pot::veff_fix 44.4946 MB
+
+ *** Memory Allocation Warning ***  Pot::veff 44.4946 MB
+
+ *** Memory Allocation Warning ***  Pot::veff_smooth 44.4946 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 21.5051 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 43.0103 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 64.5154 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 86.0205 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 107.526 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 129.031 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 150.536 MB
+ Auxiliary basis functions
+		O		6 s		5 p		4 d		2 f		1 g
+		H		4 s		2 p		1 d
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 215.051 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 322.577 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 430.103 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 537.628 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 1291.23 MB
+ DONE : POTENTIALS Time : 11.443 (SEC)
+
+ ================================================================
+ SELF-CONSISTENT
+ ================================================================
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |                    #Search Adjacent Atoms#                         |
+ | Set the adjacent atoms for each atom and set the periodic boundary |
+ | condition for the atoms on real space FFT grid. For k-dependent    |
+ | algorithm, we also need to set the sparse H and S matrix element   |
+ | for each atom.                                                     |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+ SETUP SEARCHING RADIUS
+         Orbital max radius cutoff (Bohr) = 7
+  Nonlocal proj. max radius cutoff (Bohr) = 1.5
+                     Search radius (Bohr) = 14
+ SEARCH ADJACENT ATOMS
+                  searching radius (Bohr) = 14
+          Radius (unit: lattice constant) = 7.41
+                      Max number of cells = [ 2, 2, 2 ]
+                      Min number of cells = [ 1, 1, 1 ]
+                 Min coordinates of atoms = [ -7.24, -7, -7 ]
+                 Max coordinates of atoms = [ 22, 21.9, 21.1 ]
+                   Number of needed cells = [ 3, 3, 3 ]
+ RI-RS Gamma, alpha 6, gamma 0.45
+ DONE : INIT SCF Time : 21.4328 (SEC)
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         1
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	200.207 GB	21.5032 s
+               Electron density deviation = 0.226131
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2421573697       -465.8884520412
+  E_Harris       -29.6123871105       -402.8971960843
+  E_Fermi        -0.5159927920        -7.0204420983
+  E_gap(k)       0.8547191548         11.6290506957
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         2
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	200.072 GB	24.0594 s
+               Electron density deviation = 0.113803
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.3091253642       -466.7995983501
+  E_Harris       -33.5294749040       -456.1919096423
+  E_Fermi        -0.3125464734        -4.2524129274
+  E_gap(k)       0.6588559578         8.9641951870
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         3
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	199.828 GB	26.577 s
+               Electron density deviation = 0.0811135
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.3021797667       -466.7050986476
+  E_Harris       -33.6806769832       -458.2491194691
+  E_Fermi        -0.2877848367        -3.9155135771
+  E_gap(k)       0.6501857029         8.8462303179
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         4
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	199.347 GB	29.0661 s
+               Electron density deviation = 0.0315209
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.3021764530       -466.7050535627
+  E_Harris       -34.0963746563       -463.9049764681
+  E_Fermi        -0.2388491607        -3.2497095477
+  E_gap(k)       0.6297834536         8.5686434744
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         5
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	199.471 GB	31.6566 s
+               Electron density deviation = 0.0187993
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.3022725443       -466.7063609510
+  E_Harris       -34.1995907386       -465.3093033133
+  E_Fermi        -0.2277840105        -3.0991604562
+  E_gap(k)       0.6255568941         8.5111381831
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         6
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	199.722 GB	34.1528 s
+               Electron density deviation = 0.0160337
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.3024624408       -466.7089446261
+  E_Harris       -34.2291494386       -465.7114700590
+  E_Fermi        -0.2248763503        -3.0595997094
+  E_gap(k)       0.6244786297         8.4964676425
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         7
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	199.557 GB	36.6657 s
+               Electron density deviation = 0.00992787
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.3024755127       -466.7091224779
+  E_Harris       -34.2680785057       -466.2411271883
+  E_Fermi        -0.2206345039        -3.0018864282
+  E_gap(k)       0.6234971157         8.4831134594
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         8
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	199.334 GB	39.2189 s
+               Electron density deviation = 0.0058234
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.3024766266       -466.7091376333
+  E_Harris       -34.2896090525       -466.5340653062
+  E_Fermi        -0.2184995142        -2.9728384028
+  E_gap(k)       0.6226403925         8.4714571434
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         9
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	199.331 GB	41.7219 s
+               Electron density deviation = 0.00437112
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.3024778927       -466.7091548591
+  E_Harris       -34.2921367964       -466.5684570258
+  E_Fermi        -0.2181050246        -2.9674710968
+  E_gap(k)       0.6225067937         8.4696394387
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        10
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	199.247 GB	44.2711 s
+               Electron density deviation = 0.00226927
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.3024754762       -466.7091219820
+  E_Harris       -34.2985226292       -466.6553407392
+  E_Fermi        -0.2174914259        -2.9591226586
+  E_gap(k)       0.6221764657         8.4651450954
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        11
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	199.207 GB	46.7964 s
+               Electron density deviation = 0.00147143
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.3024742697       -466.7091055658
+  E_Harris       -34.3000975218       -466.6767682524
+  E_Fermi        -0.2173106172        -2.9566626294
+  E_gap(k)       0.6221178801         8.4643479965
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        12
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	199.202 GB	49.2436 s
+               Electron density deviation = 0.000836349
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.3024747730       -466.7091124146
+  E_Harris       -34.3011490966       -466.6910756608
+  E_Fermi        -0.2171979288        -2.9551294260
+  E_gap(k)       0.6220681074         8.4636708046
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        13
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	199.074 GB	51.7318 s
+               Electron density deviation = 0.000394824
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.3024749461       -466.7091147690
+  E_Harris       -34.3020614442       -466.7034887868
+  E_Fermi        -0.2170990169        -2.9537836594
+  E_gap(k)       0.6220452670         8.4633600445
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        14
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	201.93 GB	54.2537 s
+               Electron density deviation = 0.000279324
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.3024749972       -466.7091154647
+  E_Harris       -34.3022122065       -466.7055400141
+  E_Fermi        -0.2170811831        -2.9535410193
+  E_gap(k)       0.6220414567         8.4633082030
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        15
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	201.936 GB	56.776 s
+               Electron density deviation = 0.000217143
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.3024753756       -466.7091206132
+  E_Harris       -34.3022349644       -466.7058496509
+  E_Fermi        -0.2170790738        -2.9535123199
+  E_gap(k)       0.6220396242         8.4632832712
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        16
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	201.916 GB	59.3087 s
+               Electron density deviation = 8.0508e-05
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.3024754879       -466.7091221405
+  E_Harris       -34.3023717186       -466.7077102876
+  E_Fermi        -0.2170647295        -2.9533171556
+  E_gap(k)       0.6220314265         8.4631717352
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        17
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	201.779 GB	61.7705 s
+               Electron density deviation = 3.62376e-05
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.3024755267       -466.7091226686
+  E_Harris       -34.3024220255       -466.7083947471
+  E_Fermi        -0.2170583757        -2.9532307075
+  E_gap(k)       0.6220308066         8.4631633011
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        18
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	201.596 GB	64.3134 s
+               Electron density deviation = 2.19338e-05
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.3024755647       -466.7091231860
+  E_Harris       -34.3024481180       -466.7087497535
+  E_Fermi        -0.2170560094        -2.9531985128
+  E_gap(k)       0.6220301080         8.4631537960
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        19
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	201.599 GB	66.8127 s
+               Electron density deviation = 1.02415e-05
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.3024755693       -466.7091232481
+  E_Harris       -34.3024774015       -466.7091481772
+  E_Fermi        -0.2170527437        -2.9531540804
+  E_gap(k)       0.6220291927         8.4631413429
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        20
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	201.734 GB	69.3008 s
+               Electron density deviation = 3.84091e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.3024755692       -466.7091232466
+  E_Harris       -34.3024767805       -466.7091397274
+  E_Fermi        -0.2170527965        -2.9531547986
+  E_gap(k)       0.6220292259         8.4631417947
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        21
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	201.739 GB	71.7635 s
+               Electron density deviation = 2.08919e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.3024755692       -466.7091232472
+  E_Harris       -34.3024763450       -466.7091338027
+  E_Fermi        -0.2170528519        -2.9531555529
+  E_gap(k)       0.6220292261         8.4631417969
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        22
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	202.032 GB	74.2097 s
+               Electron density deviation = 1.39656e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.3024755691       -466.7091232461
+  E_Harris       -34.3024766264       -466.7091376310
+  E_Fermi        -0.2170528190        -2.9531551051
+  E_gap(k)       0.6220292243         8.4631417723
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        23
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	202.155 GB	76.6248 s
+               Electron density deviation = 4.89344e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.3024755692       -466.7091232472
+  E_Harris       -34.3024755683       -466.7091232349
+  E_Fermi        -0.2170529293        -2.9531566066
+  E_gap(k)       0.6220292717         8.4631424172
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        24
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	202.146 GB	79.0452 s
+               Electron density deviation = 1.58259e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.3024755692       -466.7091232468
+  E_Harris       -34.3024753185       -466.7091198360
+  E_Fermi        -0.2170529545        -2.9531569488
+  E_gap(k)       0.6220292823         8.4631425619
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        25
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	202.022 GB	81.3185 s
+               Electron density deviation = 9.85425e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.3024755692       -466.7091232475
+  E_Harris       -34.3024753697       -466.7091205324
+  E_Fermi        -0.2170529485        -2.9531568673
+  E_gap(k)       0.6220292837         8.4631425815
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        26
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	201.979 GB	83.6148 s
+               Electron density deviation = 8.6479e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.3024755692       -466.7091232472
+  E_Harris       -34.3024754424       -466.7091215215
+  E_Fermi        -0.2170529395        -2.9531567449
+  E_gap(k)       0.6220292838         8.4631425824
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        27
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	201.939 GB	85.8635 s
+               Electron density deviation = 5.40412e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.3024755692       -466.7091232473
+  E_Harris       -34.3024754432       -466.7091215323
+  E_Fermi        -0.2170529392        -2.9531567402
+  E_gap(k)       0.6220292852         8.4631426017
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        28
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	201.898 GB	88.1734 s
+               Electron density deviation = 3.02803e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.3024755692       -466.7091232472
+  E_Harris       -34.3024754974       -466.7091222698
+  E_Fermi        -0.2170529329        -2.9531566556
+  E_gap(k)       0.6220292842         8.4631425883
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        29
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	201.726 GB	90.5073 s
+               Electron density deviation = 2.15018e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.3024755692       -466.7091232472
+  E_Harris       -34.3024755173       -466.7091225402
+  E_Fermi        -0.2170529305        -2.9531566226
+  E_gap(k)       0.6220292840         8.4631425857
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        30
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	201.668 GB	92.7857 s
+               Electron density deviation = 1.72494e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.3024755692       -466.7091232472
+  E_Harris       -34.3024755296       -466.7091227075
+  E_Fermi        -0.2170529290        -2.9531566026
+  E_gap(k)       0.6220292838         8.4631425831
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        31
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	201.531 GB	95.1074 s
+ Write Charge density restart file to file: OUT.ABACUS/ABACUS-CHARGE-DENSITY.restart
+               Electron density deviation = 6.79545e-09
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.3024755692       -466.7091232473
+  E_KS(sigma->0) -34.3024755692       -466.7091232473
+  E_Harris       -34.3024755569       -466.7091230791
+  E_band         -7.9432447552        -108.0733892798
+  E_one_elec     -69.0185907365       -939.0461019469
+  E_Hartree      36.0342634774        490.2713065258
+  E_xc           -8.4777984386        -115.3463652609
+  E_Ewald        7.1596501286         97.4120374347
+  E_entropy(-TS) 0.0000000000         0.0000000000
+  E_descf        0.0000000000         0.0000000000
+  E_localpp      -92.1816023091       -1254.1950421739
+  E_exx          0.0000000000         0.0000000000
+  E_Fermi        -0.2170529259        -2.9531565592
+  E_gap(k)       0.6220292833         8.4631425759
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         1
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	202.041 GB	99.3563 s
+               Electron density deviation = 0.00397818
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2997617254       -466.6721995079
+  E_Harris       -38.1692597286       -519.3194207507
+  E_Fermi        -0.2700116377        -3.6736967991
+  E_gap(k)       0.9658628122         13.1412377320
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         2
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	202.038 GB	101.778 s
+               Electron density deviation = 0.00197731
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2997755051       -466.6723869908
+  E_Harris       -34.2835017743       -466.4509715234
+  E_Fermi        -0.2669363200        -3.6318549556
+  E_gap(k)       0.9627178483         13.0984483028
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         3
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	205.444 GB	104.158 s
+               Electron density deviation = 0.00126419
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2997739581       -466.6723659425
+  E_Harris       -34.2922075545       -466.5694197396
+  E_Fermi        -0.2662947344        -3.6231257351
+  E_gap(k)       0.9621903143         13.0912708342
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         4
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	205.317 GB	106.605 s
+               Electron density deviation = 0.000413098
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2997749453       -466.6723793731
+  E_Harris       -34.2973056614       -466.6387830430
+  E_Fermi        -0.2657498127        -3.6157116947
+  E_gap(k)       0.9618392592         13.0864944859
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         5
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	205.191 GB	109.062 s
+               Electron density deviation = 0.000260588
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2997759020       -466.6723923898
+  E_Harris       -34.2985456068       -466.6556533649
+  E_Fermi        -0.2656188514        -3.6139298756
+  E_gap(k)       0.9617995355         13.0859540161
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         6
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	205.093 GB	111.51 s
+               Electron density deviation = 0.000172777
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2997765339       -466.6724009876
+  E_Harris       -34.2991479600       -466.6638488016
+  E_Fermi        -0.2655537301        -3.6130438552
+  E_gap(k)       0.9617866925         13.0857792780
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         7
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	205.092 GB	114.045 s
+               Electron density deviation = 0.000112144
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2997768190       -466.6724048661
+  E_Harris       -34.2994992648       -466.6686285480
+  E_Fermi        -0.2655172610        -3.6125476667
+  E_gap(k)       0.9617773256         13.0856518347
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         8
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	205.095 GB	116.493 s
+               Electron density deviation = 7.01068e-05
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2997769273       -466.6724063399
+  E_Harris       -34.2996075077       -466.6701012678
+  E_Fermi        -0.2655031792        -3.6123560748
+  E_gap(k)       0.9617734791         13.0855995012
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         9
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	205.347 GB	119.046 s
+               Electron density deviation = 3.93454e-05
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2997769482       -466.6724066248
+  E_Harris       -34.2997235060       -466.6716795057
+  E_Fermi        -0.2654931527        -3.6122196566
+  E_gap(k)       0.9617669541         13.0855107232
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        10
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	205.524 GB	121.617 s
+               Electron density deviation = 1.75137e-05
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2997769479       -466.6724066203
+  E_Harris       -34.2997495790       -466.6720342471
+  E_Fermi        -0.2654892859        -3.6121670467
+  E_gap(k)       0.9617657091         13.0854937846
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        11
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	205.53 GB	124.089 s
+               Electron density deviation = 8.81958e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2997769485       -466.6724066292
+  E_Harris       -34.2997671728       -466.6722736241
+  E_Fermi        -0.2654875550        -3.6121434960
+  E_gap(k)       0.9617650251         13.0854844784
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        12
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	205.833 GB	126.589 s
+               Electron density deviation = 6.60848e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2997769497       -466.6724066444
+  E_Harris       -34.2997703146       -466.6723163704
+  E_Fermi        -0.2654872173        -3.6121389012
+  E_gap(k)       0.9617649126         13.0854829477
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        13
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	205.748 GB	129.113 s
+               Electron density deviation = 3.27436e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2997769504       -466.6724066543
+  E_Harris       -34.2997741364       -466.6723683683
+  E_Fermi        -0.2654867935        -3.6121331347
+  E_gap(k)       0.9617647661         13.0854809547
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        14
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	205.706 GB	131.654 s
+               Electron density deviation = 1.83627e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2997769509       -466.6724066617
+  E_Harris       -34.2997754975       -466.6723868863
+  E_Fermi        -0.2654866419        -3.6121310730
+  E_gap(k)       0.9617646971         13.0854800152
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        15
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	205.66 GB	134.09 s
+               Electron density deviation = 8.10887e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2997769511       -466.6724066640
+  E_Harris       -34.2997761600       -466.6723959008
+  E_Fermi        -0.2654865672        -3.6121300563
+  E_gap(k)       0.9617646549         13.0854794414
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        16
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	205.481 GB	136.513 s
+               Electron density deviation = 4.6561e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2997769512       -466.6724066657
+  E_Harris       -34.2997766380       -466.6724024038
+  E_Fermi        -0.2654865147        -3.6121293421
+  E_gap(k)       0.9617646384         13.0854792177
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        17
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	205.432 GB	138.878 s
+               Electron density deviation = 2.44137e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2997769513       -466.6724066663
+  E_Harris       -34.2997770760       -466.6724083640
+  E_Fermi        -0.2654864671        -3.6121286942
+  E_gap(k)       0.9617646243         13.0854790258
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        18
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	205.397 GB	141.2 s
+               Electron density deviation = 9.5e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2997769513       -466.6724066662
+  E_Harris       -34.2997770336       -466.6724077870
+  E_Fermi        -0.2654864718        -3.6121287578
+  E_gap(k)       0.9617646228         13.0854790050
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        19
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	205.404 GB	143.481 s
+               Electron density deviation = 6.83809e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2997769513       -466.6724066663
+  E_Harris       -34.2997770280       -466.6724077100
+  E_Fermi        -0.2654864722        -3.6121287639
+  E_gap(k)       0.9617646228         13.0854790054
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        20
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	205.402 GB	145.751 s
+               Electron density deviation = 2.68676e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2997769513       -466.6724066663
+  E_Harris       -34.2997769916       -466.6724072151
+  E_Fermi        -0.2654864760        -3.6121288155
+  E_gap(k)       0.9617646251         13.0854790361
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        21
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	205.397 GB	148.101 s
+               Electron density deviation = 1.47188e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2997769513       -466.6724066663
+  E_Harris       -34.2997769742       -466.6724069785
+  E_Fermi        -0.2654864777        -3.6121288382
+  E_gap(k)       0.9617646261         13.0854790496
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        22
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	205.448 GB	150.331 s
+ Write Charge density restart file to file: OUT.ABACUS/ABACUS-CHARGE-DENSITY.restart
+               Electron density deviation = 3.16933e-09
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2997769513       -466.6724066663
+  E_KS(sigma->0) -34.2997769513       -466.6724066663
+  E_Harris       -34.2997769542       -466.6724067060
+  E_band         -9.2850201480        -126.3291800571
+  E_one_elec     -69.0582226735       -939.5853221118
+  E_Hartree      36.0790873493        490.8811665903
+  E_xc           -6.5059348935        -88.5177853681
+  E_Ewald        7.1596501286         97.4120374347
+  E_entropy(-TS) 0.0000000000         0.0000000000
+  E_descf        0.0000000000         0.0000000000
+  E_localpp      -92.2337615157       -1254.9047045864
+  E_exx          -1.9743568622        -26.8625032115
+  E_Fermi        -0.2654864801        -3.6121288718
+  E_gap(k)       0.9617646273         13.0854790664
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         1
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	205.394 GB	152.894 s
+               Electron density deviation = 0.000533178
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998287465       -466.6731113769
+  E_Harris       -34.2934048973       -466.5857104237
+  E_Fermi        -0.2659938263        -3.6190316701
+  E_gap(k)       0.9624291149         13.0945198832
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         2
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	205.483 GB	155.264 s
+               Electron density deviation = 0.000216706
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998290943       -466.6731161093
+  E_Harris       -34.2978875786       -466.6467004323
+  E_Fermi        -0.2655700709        -3.6132661825
+  E_gap(k)       0.9619556444         13.0880779874
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         3
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	205.524 GB	157.67 s
+               Electron density deviation = 0.000137749
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998290640       -466.6731156962
+  E_Harris       -34.2989584669       -466.6612706152
+  E_Fermi        -0.2655040047        -3.6123673061
+  E_gap(k)       0.9618895110         13.0871781956
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         4
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	205.531 GB	160.13 s
+               Electron density deviation = 4.95721e-05
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998290956       -466.6731161268
+  E_Harris       -34.2994848746       -466.6684327589
+  E_Fermi        -0.2654514578        -3.6116523682
+  E_gap(k)       0.9618526864         13.0866771721
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         5
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	205.751 GB	162.622 s
+               Electron density deviation = 3.19987e-05
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998291430       -466.6731167716
+  E_Harris       -34.2996469101       -466.6706373654
+  E_Fermi        -0.2654330826        -3.6114023614
+  E_gap(k)       0.9618482620         13.0866169752
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         6
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	205.782 GB	165.055 s
+               Electron density deviation = 2.05716e-05
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998291829       -466.6731173136
+  E_Harris       -34.2997424000       -466.6719365721
+  E_Fermi        -0.2654226918        -3.6112609870
+  E_gap(k)       0.9618459452         13.0865854530
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         7
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	205.676 GB	167.583 s
+               Electron density deviation = 1.25351e-05
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998292033       -466.6731175918
+  E_Harris       -34.2997922002       -466.6726141383
+  E_Fermi        -0.2654171642        -3.6111857806
+  E_gap(k)       0.9618447268         13.0865688760
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         8
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	205.459 GB	170.056 s
+               Electron density deviation = 6.44792e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998292074       -466.6731176475
+  E_Harris       -34.2998145413       -466.6729181046
+  E_Fermi        -0.2654147027        -3.6111522896
+  E_gap(k)       0.9618437694         13.0865558503
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         9
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	205.23 GB	172.58 s
+               Electron density deviation = 3.25404e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998292080       -466.6731176550
+  E_Harris       -34.2998240611       -466.6730476278
+  E_Fermi        -0.2654137653        -3.6111395359
+  E_gap(k)       0.9618432670         13.0865490146
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        10
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	205.048 GB	175.138 s
+               Electron density deviation = 1.89938e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998292080       -466.6731176558
+  E_Harris       -34.2998255229       -466.6730675169
+  E_Fermi        -0.2654135075        -3.6111360285
+  E_gap(k)       0.9618432310         13.0865485242
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        11
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	205.017 GB	177.609 s
+               Electron density deviation = 1.15021e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998292081       -466.6731176565
+  E_Harris       -34.2998276765       -466.6730968182
+  E_Fermi        -0.2654133150        -3.6111334085
+  E_gap(k)       0.9618431355         13.0865472249
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        12
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	204.964 GB	180.072 s
+               Electron density deviation = 8.51899e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998292081       -466.6731176576
+  E_Harris       -34.2998282095       -466.6731040700
+  E_Fermi        -0.2654132556        -3.6111326010
+  E_gap(k)       0.9618431196         13.0865470089
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        13
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	204.963 GB	182.483 s
+               Electron density deviation = 4.11617e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998292082       -466.6731176585
+  E_Harris       -34.2998287921       -466.6731119971
+  E_Fermi        -0.2654131898        -3.6111317057
+  E_gap(k)       0.9618431024         13.0865467745
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        14
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	204.961 GB	184.826 s
+               Electron density deviation = 1.55268e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998292082       -466.6731176586
+  E_Harris       -34.2998290955       -466.6731161257
+  E_Fermi        -0.2654131558        -3.6111312431
+  E_gap(k)       0.9618430881         13.0865465805
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        15
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	204.958 GB	187.132 s
+               Electron density deviation = 1.03623e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998292083       -466.6731176591
+  E_Harris       -34.2998291433       -466.6731167753
+  E_Fermi        -0.2654131505        -3.6111311703
+  E_gap(k)       0.9618430860         13.0865465513
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        16
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	204.956 GB	189.44 s
+               Electron density deviation = 4.91163e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998292082       -466.6731176590
+  E_Harris       -34.2998291448       -466.6731167954
+  E_Fermi        -0.2654131502        -3.6111311673
+  E_gap(k)       0.9618430853         13.0865465423
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        17
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	204.961 GB	191.659 s
+               Electron density deviation = 2.59118e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998292083       -466.6731176590
+  E_Harris       -34.2998291865       -466.6731173633
+  E_Fermi        -0.2654131456        -3.6111311048
+  E_gap(k)       0.9618430839         13.0865465231
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        18
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	205.313 GB	193.98 s
+               Electron density deviation = 1.72975e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998292083       -466.6731176590
+  E_Harris       -34.2998292262       -466.6731179039
+  E_Fermi        -0.2654131412        -3.6111310438
+  E_gap(k)       0.9618430827         13.0865465062
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        19
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	205.379 GB	196.274 s
+               Electron density deviation = 1.01843e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998292083       -466.6731176590
+  E_Harris       -34.2998292221       -466.6731178472
+  E_Fermi        -0.2654131415        -3.6111310484
+  E_gap(k)       0.9618430828         13.0865465081
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        20
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	205.421 GB	198.518 s
+ Write Charge density restart file to file: OUT.ABACUS/ABACUS-CHARGE-DENSITY.restart
+               Electron density deviation = 1.08032e-09
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998292082       -466.6731176590
+  E_KS(sigma->0) -34.2998292082       -466.6731176590
+  E_Harris       -34.2998292087       -466.6731176652
+  E_band         -9.2816519478        -126.2833533434
+  E_one_elec     -69.0611474019       -939.6251150831
+  E_Hartree      36.0852313178        490.9647595706
+  E_xc           -6.5067240939        -88.5285229909
+  E_Ewald        7.1596501286         97.4120374347
+  E_entropy(-TS) 0.0000000000         0.0000000000
+  E_descf        0.0000000000         0.0000000000
+  E_localpp      -92.2418301835       -1255.0144844437
+  E_exx          -1.9768391589        -26.8962765903
+  E_Fermi        -0.2654131430        -3.6111310692
+  E_gap(k)       0.9618430835         13.0865465177
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         1
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	205.13 GB	201.167 s
+               Electron density deviation = 9.37585e-05
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998311188       -466.6731436535
+  E_Harris       -34.2984179884       -466.6539170284
+  E_Fermi        -0.2654211771        -3.6112403778
+  E_gap(k)       0.9617946288         13.0858872581
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         2
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.033 GB	203.546 s
+               Electron density deviation = 3.46167e-05
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998311295       -466.6731437988
+  E_Harris       -34.2995019519       -466.6686651084
+  E_Fermi        -0.2653458806        -3.6102159164
+  E_gap(k)       0.9617072708         13.0846986903
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         3
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.011 GB	205.907 s
+               Electron density deviation = 1.91667e-05
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998311281       -466.6731437801
+  E_Harris       -34.2996972972       -466.6713229164
+  E_Fermi        -0.2653348587        -3.6100659563
+  E_gap(k)       0.9616955137         13.0845387270
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         4
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	208.968 GB	208.273 s
+               Electron density deviation = 6.30538e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998311301       -466.6731438070
+  E_Harris       -34.2997662210       -466.6722606730
+  E_Fermi        -0.2653275868        -3.6099670168
+  E_gap(k)       0.9616911449         13.0844792872
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         5
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	208.924 GB	210.663 s
+               Electron density deviation = 3.7941e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998311335       -466.6731438530
+  E_Harris       -34.2997983139       -466.6726973194
+  E_Fermi        -0.2653237638        -3.6099150023
+  E_gap(k)       0.9616904000         13.0844691515
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         6
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.212 GB	213.101 s
+               Electron density deviation = 2.4679e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998311368       -466.6731438977
+  E_Harris       -34.2998147247       -466.6729205999
+  E_Fermi        -0.2653218960        -3.6098895898
+  E_gap(k)       0.9616899848         13.0844635026
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         7
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.341 GB	215.547 s
+               Electron density deviation = 1.52311e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998311386       -466.6731439226
+  E_Harris       -34.2998240484       -466.6730474563
+  E_Fermi        -0.2653208249        -3.6098750171
+  E_gap(k)       0.9616897367         13.0844601274
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         8
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.34 GB	217.922 s
+               Electron density deviation = 8.30092e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998311391       -466.6731439290
+  E_Harris       -34.2998280869       -466.6731024026
+  E_Fermi        -0.2653203706        -3.6098688363
+  E_gap(k)       0.9616895821         13.0844580244
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         9
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.346 GB	220.336 s
+               Electron density deviation = 4.84267e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998311393       -466.6731439321
+  E_Harris       -34.2998295751       -466.6731226508
+  E_Fermi        -0.2653202083        -3.6098666269
+  E_gap(k)       0.9616895224         13.0844572112
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        10
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.603 GB	222.723 s
+               Electron density deviation = 2.40089e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998311393       -466.6731439326
+  E_Harris       -34.2998304943       -466.6731351564
+  E_Fermi        -0.2653201013        -3.6098651714
+  E_gap(k)       0.9616894913         13.0844567884
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        11
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.738 GB	225.078 s
+               Electron density deviation = 1.49512e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998311393       -466.6731439317
+  E_Harris       -34.2998308115       -466.6731394730
+  E_Fermi        -0.2653200671        -3.6098647060
+  E_gap(k)       0.9616894819         13.0844566601
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        12
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.687 GB	227.357 s
+               Electron density deviation = 1.10492e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998311392       -466.6731439311
+  E_Harris       -34.2998309369       -466.6731411781
+  E_Fermi        -0.2653200527        -3.6098645097
+  E_gap(k)       0.9616894788         13.0844566179
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        13
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.647 GB	229.593 s
+               Electron density deviation = 5.44308e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998311392       -466.6731439311
+  E_Harris       -34.2998310336       -466.6731424939
+  E_Fermi        -0.2653200412        -3.6098643545
+  E_gap(k)       0.9616894770         13.0844565939
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        14
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.423 GB	231.912 s
+               Electron density deviation = 2.61066e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998311392       -466.6731439311
+  E_Harris       -34.2998310996       -466.6731433921
+  E_Fermi        -0.2653200336        -3.6098642511
+  E_gap(k)       0.9616894749         13.0844565656
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        15
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.129 GB	234.167 s
+               Electron density deviation = 1.59441e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998311392       -466.6731439311
+  E_Harris       -34.2998311211       -466.6731436851
+  E_Fermi        -0.2653200312        -3.6098642176
+  E_gap(k)       0.9616894743         13.0844565568
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        16
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.089 GB	236.478 s
+ Write Charge density restart file to file: OUT.ABACUS/ABACUS-CHARGE-DENSITY.restart
+               Electron density deviation = 7.57471e-09
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998311392       -466.6731439311
+  E_KS(sigma->0) -34.2998311392       -466.6731439311
+  E_Harris       -34.2998311274       -466.6731437708
+  E_band         -9.2809179164        -126.2733663337
+  E_one_elec     -69.0617805066       -939.6337289146
+  E_Hartree      36.0863427499        490.9798813795
+  E_xc           -6.5068745796        -88.5305704541
+  E_Ewald        7.1596501286         97.4120374347
+  E_entropy(-TS) 0.0000000000         0.0000000000
+  E_descf        0.0000000000         0.0000000000
+  E_localpp      -92.2434324379       -1255.0362842335
+  E_exx          -1.9771689315        -26.9007633765
+  E_Fermi        -0.2653200305        -3.6098642080
+  E_gap(k)       0.9616894741         13.0844565548
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         1
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.468 GB	239.111 s
+               Electron density deviation = 2.0222e-05
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312650       -466.6731456420
+  E_Harris       -34.2995062597       -466.6687237189
+  E_Fermi        -0.2653149113        -3.6097945577
+  E_gap(k)       0.9616582570         13.0840318241
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         2
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.038 GB	241.312 s
+               Electron density deviation = 8.31652e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312651       -466.6731456446
+  E_Harris       -34.2997585473       -466.6721562675
+  E_Fermi        -0.2652988530        -3.6095760735
+  E_gap(k)       0.9616396113         13.0837781366
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         3
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.472 GB	243.524 s
+               Electron density deviation = 4.16672e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312650       -466.6731456428
+  E_Harris       -34.2998047754       -466.6727852331
+  E_Fermi        -0.2652961865        -3.6095397935
+  E_gap(k)       0.9616369831         13.0837423777
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         4
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.344 GB	245.868 s
+               Electron density deviation = 1.39437e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312653       -466.6731456461
+  E_Harris       -34.2998166945       -466.6729474003
+  E_Fermi        -0.2652946840        -3.6095193517
+  E_gap(k)       0.9616364027         13.0837344806
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         5
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.306 GB	248.167 s
+               Electron density deviation = 8.22006e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312657       -466.6731456522
+  E_Harris       -34.2998240166       -466.6730470224
+  E_Fermi        -0.2652937553        -3.6095067153
+  E_gap(k)       0.9616362858         13.0837328910
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         6
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.257 GB	250.492 s
+               Electron density deviation = 5.05007e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312661       -466.6731456578
+  E_Harris       -34.2998276490       -466.6730964442
+  E_Fermi        -0.2652933214        -3.6095008128
+  E_gap(k)       0.9616361915         13.0837316067
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         7
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.206 GB	252.753 s
+               Electron density deviation = 3.14855e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312663       -466.6731456602
+  E_Harris       -34.2998296665       -466.6731238936
+  E_Fermi        -0.2652930805        -3.6094975346
+  E_gap(k)       0.9616361338         13.0837308226
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         8
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.166 GB	255.07 s
+               Electron density deviation = 1.78374e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312663       -466.6731456599
+  E_Harris       -34.2998305390       -466.6731357652
+  E_Fermi        -0.2652929799        -3.6094961657
+  E_gap(k)       0.9616361040         13.0837304168
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         9
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.003 GB	257.355 s
+               Electron density deviation = 1.10159e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312662       -466.6731456595
+  E_Harris       -34.2998308603       -466.6731401365
+  E_Fermi        -0.2652929418        -3.6094956478
+  E_gap(k)       0.9616360948         13.0837302923
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        10
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.085 GB	259.654 s
+               Electron density deviation = 7.11182e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312662       -466.6731456595
+  E_Harris       -34.2998310222       -466.6731423396
+  E_Fermi        -0.2652929233        -3.6094953957
+  E_gap(k)       0.9616360909         13.0837302387
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        11
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.195 GB	261.938 s
+               Electron density deviation = 3.2376e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312662       -466.6731456595
+  E_Harris       -34.2998311874       -466.6731445874
+  E_Fermi        -0.2652929036        -3.6094951275
+  E_gap(k)       0.9616360878         13.0837301960
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        12
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	208.906 GB	264.164 s
+               Electron density deviation = 2.46872e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312663       -466.6731456596
+  E_Harris       -34.2998312073       -466.6731448570
+  E_Fermi        -0.2652929011        -3.6094950941
+  E_gap(k)       0.9616360876         13.0837301937
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        13
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.641 GB	266.468 s
+               Electron density deviation = 1.18471e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312662       -466.6731456596
+  E_Harris       -34.2998312389       -466.6731452868
+  E_Fermi        -0.2652928973        -3.6094950417
+  E_gap(k)       0.9616360873         13.0837301902
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        14
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.594 GB	268.769 s
+ Write Charge density restart file to file: OUT.ABACUS/ABACUS-CHARGE-DENSITY.restart
+               Electron density deviation = 5.44061e-09
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312662       -466.6731456595
+  E_KS(sigma->0) -34.2998312662       -466.6731456595
+  E_Harris       -34.2998312582       -466.6731455504
+  E_band         -9.2807444636        -126.2710063870
+  E_one_elec     -69.0619295810       -939.6357571760
+  E_Hartree      36.0865874139        490.9832102044
+  E_xc           -6.5069097681        -88.5310492183
+  E_Ewald        7.1596501286         97.4120374347
+  E_entropy(-TS) 0.0000000000         0.0000000000
+  E_descf        0.0000000000         0.0000000000
+  E_localpp      -92.2438069594       -1255.0413798604
+  E_exx          -1.9772294596        -26.9015869043
+  E_Fermi        -0.2652928950        -3.6094950115
+  E_gap(k)       0.9616360870         13.0837301858
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         1
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.27 GB	271.356 s
+               Electron density deviation = 5.19536e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312758       -466.6731457890
+  E_Harris       -34.2997519911       -466.6720670664
+  E_Fermi        -0.2652915190        -3.6094762897
+  E_gap(k)       0.9616253371         13.0835839253
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         2
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.427 GB	273.532 s
+               Electron density deviation = 2.604e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312757       -466.6731457881
+  E_Harris       -34.2998128114       -466.6728945691
+  E_Fermi        -0.2652876779        -3.6094240285
+  E_gap(k)       0.9616209333         13.0835240094
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         3
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.437 GB	275.786 s
+               Electron density deviation = 1.24359e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312756       -466.6731457873
+  E_Harris       -34.2998253448       -466.6730650940
+  E_Fermi        -0.2652869119        -3.6094136070
+  E_gap(k)       0.9616202681         13.0835149590
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         4
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.424 GB	277.981 s
+               Electron density deviation = 5.21646e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312757       -466.6731457877
+  E_Harris       -34.2998276215       -466.6730960697
+  E_Fermi        -0.2652865463        -3.6094086320
+  E_gap(k)       0.9616202055         13.0835141067
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         5
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.193 GB	280.285 s
+               Electron density deviation = 3.38717e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312758       -466.6731457888
+  E_Harris       -34.2998295049       -466.6731216948
+  E_Fermi        -0.2652862933        -3.6094051898
+  E_gap(k)       0.9616201880         13.0835138690
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         6
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.641 GB	282.594 s
+               Electron density deviation = 2.13068e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312758       -466.6731457898
+  E_Harris       -34.2998304016       -466.6731338953
+  E_Fermi        -0.2652861811        -3.6094036640
+  E_gap(k)       0.9616201640         13.0835135423
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         7
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.597 GB	284.782 s
+               Electron density deviation = 1.30448e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312758       -466.6731457900
+  E_Harris       -34.2998309162       -466.6731408973
+  E_Fermi        -0.2652861176        -3.6094027999
+  E_gap(k)       0.9616201485         13.0835133314
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         8
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.558 GB	287.079 s
+               Electron density deviation = 7.08808e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312758       -466.6731457902
+  E_Harris       -34.2998311211       -466.6731436848
+  E_Fermi        -0.2652860930        -3.6094024649
+  E_gap(k)       0.9616201425         13.0835132492
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         9
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.51 GB	289.347 s
+               Electron density deviation = 5.08887e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312758       -466.6731457901
+  E_Harris       -34.2998311788       -466.6731444691
+  E_Fermi        -0.2652860863        -3.6094023739
+  E_gap(k)       0.9616201415         13.0835132353
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        10
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.64 GB	291.619 s
+               Electron density deviation = 2.84669e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312758       -466.6731457901
+  E_Harris       -34.2998312285       -466.6731451459
+  E_Fermi        -0.2652860801        -3.6094022897
+  E_gap(k)       0.9616201411         13.0835132307
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        11
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.771 GB	293.856 s
+               Electron density deviation = 1.3009e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312758       -466.6731457902
+  E_Harris       -34.2998312613       -466.6731455922
+  E_Fermi        -0.2652860759        -3.6094022322
+  E_gap(k)       0.9616201411         13.0835132306
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        12
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.727 GB	296.148 s
+ Write Charge density restart file to file: OUT.ABACUS/ABACUS-CHARGE-DENSITY.restart
+               Electron density deviation = 9.95613e-09
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312758       -466.6731457902
+  E_KS(sigma->0) -34.2998312758       -466.6731457902
+  E_Harris       -34.2998312653       -466.6731456472
+  E_band         -9.2807005176        -126.2704084709
+  E_one_elec     -69.0619670749       -939.6362673069
+  E_Hartree      36.0866479967        490.9840344749
+  E_xc           -6.5069189707        -88.5311744252
+  E_Ewald        7.1596501286         97.4120374347
+  E_entropy(-TS) 0.0000000000         0.0000000000
+  E_descf        0.0000000000         0.0000000000
+  E_localpp      -92.2439035972       -1255.0426946840
+  E_exx          -1.9772433555        -26.9017759676
+  E_Fermi        -0.2652860753        -3.6094022245
+  E_gap(k)       0.9616201411         13.0835132312
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         1
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.707 GB	298.756 s
+               Electron density deviation = 1.56376e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312766       -466.6731458007
+  E_Harris       -34.2998107351       -466.6728663187
+  E_Fermi        -0.2652858238        -3.6093988027
+  E_gap(k)       0.9616167985         13.0834677521
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         2
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.705 GB	300.94 s
+               Electron density deviation = 8.87502e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312766       -466.6731458004
+  E_Harris       -34.2998262316       -466.6730771600
+  E_Fermi        -0.2652848314        -3.6093853001
+  E_gap(k)       0.9616156793         13.0834525249
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         3
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	209.709 GB	303.069 s
+               Electron density deviation = 4.07163e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312766       -466.6731458002
+  E_Harris       -34.2998298739       -466.6731267152
+  E_Fermi        -0.2652845968        -3.6093821077
+  E_gap(k)       0.9616155013         13.0834501026
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         4
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	213.106 GB	305.311 s
+               Electron density deviation = 2.07589e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312766       -466.6731458004
+  E_Harris       -34.2998303013       -466.6731325309
+  E_Fermi        -0.2652845027        -3.6093808276
+  E_gap(k)       0.9616155042         13.0834501427
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         5
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	213.157 GB	307.585 s
+               Electron density deviation = 1.40086e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312766       -466.6731458006
+  E_Harris       -34.2998308218       -466.6731396129
+  E_Fermi        -0.2652844288        -3.6093798227
+  E_gap(k)       0.9616155030         13.0834501263
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         6
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	213.16 GB	309.735 s
+               Electron density deviation = 8.92691e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312766       -466.6731458008
+  E_Harris       -34.2998310514       -466.6731427366
+  E_Fermi        -0.2652843989        -3.6093794155
+  E_gap(k)       0.9616154966         13.0834500395
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         7
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	213.293 GB	311.98 s
+               Electron density deviation = 5.40141e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312766       -466.6731458009
+  E_Harris       -34.2998311876       -466.6731445897
+  E_Fermi        -0.2652843814        -3.6093791781
+  E_gap(k)       0.9616154924         13.0834499813
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         8
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	217.252 GB	314.266 s
+               Electron density deviation = 2.88664e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312766       -466.6731458009
+  E_Harris       -34.2998312416       -466.6731453242
+  E_Fermi        -0.2652843748        -3.6093790878
+  E_gap(k)       0.9616154911         13.0834499635
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         9
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	217.251 GB	316.571 s
+               Electron density deviation = 1.58048e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312766       -466.6731458009
+  E_Harris       -34.2998312593       -466.6731455643
+  E_Fermi        -0.2652843725        -3.6093790563
+  E_gap(k)       0.9616154912         13.0834499656
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        10
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	217.254 GB	318.765 s
+ Write Charge density restart file to file: OUT.ABACUS/ABACUS-CHARGE-DENSITY.restart
+               Electron density deviation = 7.32869e-09
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312766       -466.6731458009
+  E_KS(sigma->0) -34.2998312766       -466.6731458009
+  E_Harris       -34.2998312722       -466.6731457411
+  E_band         -9.2806886950        -126.2702476168
+  E_one_elec     -69.0619770748       -939.6364033629
+  E_Hartree      36.0866641686        490.9842545054
+  E_xc           -6.5069215442        -88.5312094401
+  E_Ewald        7.1596501286         97.4120374347
+  E_entropy(-TS) 0.0000000000         0.0000000000
+  E_descf        0.0000000000         0.0000000000
+  E_localpp      -92.2439302722       -1255.0430576160
+  E_exx          -1.9772469548        -26.9018249380
+  E_Fermi        -0.2652843708        -3.6093790337
+  E_gap(k)       0.9616154913         13.0834499668
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         1
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	217.254 GB	321.359 s
+               Electron density deviation = 5.1606e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312767       -466.6731458018
+  E_Harris       -34.2998256143       -466.6730687613
+  E_Fermi        -0.2652843566        -3.6093788396
+  E_gap(k)       0.9616146869         13.0834390226
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         2
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	217.255 GB	323.566 s
+               Electron density deviation = 3.11616e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312767       -466.6731458018
+  E_Harris       -34.2998298236       -466.6731260309
+  E_Fermi        -0.2652840833        -3.6093751218
+  E_gap(k)       0.9616143849         13.0834349134
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         3
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	217.253 GB	325.651 s
+               Electron density deviation = 1.38497e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312767       -466.6731458017
+  E_Harris       -34.2998309299       -466.6731410839
+  E_Fermi        -0.2652840089        -3.6093741087
+  E_gap(k)       0.9616143364         13.0834342532
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         4
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	217.255 GB	327.835 s
+               Electron density deviation = 8.07569e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312767       -466.6731458017
+  E_Harris       -34.2998310043       -466.6731420960
+  E_Fermi        -0.2652839835        -3.6093737637
+  E_gap(k)       0.9616143424         13.0834343355
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         5
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	217.252 GB	330.026 s
+               Electron density deviation = 5.49578e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312767       -466.6731458018
+  E_Harris       -34.2998311563       -466.6731441632
+  E_Fermi        -0.2652839608        -3.6093734554
+  E_gap(k)       0.9616143432         13.0834343456
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         6
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	217.25 GB	332.204 s
+               Electron density deviation = 3.52827e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312767       -466.6731458019
+  E_Harris       -34.2998312156       -466.6731449700
+  E_Fermi        -0.2652839527        -3.6093733442
+  E_gap(k)       0.9616143414         13.0834343209
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         7
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	217.247 GB	334.432 s
+               Electron density deviation = 2.12554e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312767       -466.6731458018
+  E_Harris       -34.2998312539       -466.6731454913
+  E_Fermi        -0.2652839477        -3.6093732760
+  E_gap(k)       0.9616143400         13.0834343023
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         8
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	217.252 GB	336.656 s
+               Electron density deviation = 1.26104e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312767       -466.6731458019
+  E_Harris       -34.2998312640       -466.6731456296
+  E_Fermi        -0.2652839462        -3.6093732558
+  E_gap(k)       0.9616143399         13.0834343005
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         9
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	217.254 GB	338.818 s
+ Write Charge density restart file to file: OUT.ABACUS/ABACUS-CHARGE-DENSITY.restart
+               Electron density deviation = 8.5592e-09
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312767       -466.6731458018
+  E_KS(sigma->0) -34.2998312767       -466.6731458018
+  E_Harris       -34.2998312703       -466.6731457144
+  E_band         -9.2806853323        -126.2702018642
+  E_one_elec     -69.0619799021       -939.6364418297
+  E_Hartree      36.0866687524        490.9843168719
+  E_xc           -6.5069223030        -88.5312197647
+  E_Ewald        7.1596501286         97.4120374347
+  E_entropy(-TS) 0.0000000000         0.0000000000
+  E_descf        0.0000000000         0.0000000000
+  E_localpp      -92.2439380673       -1255.0431636750
+  E_exx          -1.9772479526        -26.9018385139
+  E_Fermi        -0.2652839455        -3.6093732462
+  E_gap(k)       0.9616143398         13.0834342999
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         1
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	217.252 GB	341.384 s
+               Electron density deviation = 1.79889e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312767       -466.6731458020
+  E_Harris       -34.2998296126       -466.6731231602
+  E_Fermi        -0.2652839485        -3.6093732876
+  E_gap(k)       0.9616140343         13.0834301429
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         2
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	217.252 GB	343.473 s
+               Electron density deviation = 1.12236e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312767       -466.6731458020
+  E_Harris       -34.2998308371       -466.6731398203
+  E_Fermi        -0.2652838685        -3.6093721990
+  E_gap(k)       0.9616139481         13.0834289704
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         3
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	217.251 GB	345.675 s
+               Electron density deviation = 4.8597e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312767       -466.6731458019
+  E_Harris       -34.2998311866       -466.6731445757
+  E_Fermi        -0.2652838441        -3.6093718669
+  E_gap(k)       0.9616139350         13.0834287921
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         4
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	217.251 GB	347.893 s
+               Electron density deviation = 3.0882e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312767       -466.6731458019
+  E_Harris       -34.2998311971       -466.6731447182
+  E_Fermi        -0.2652838369        -3.6093717685
+  E_gap(k)       0.9616139381         13.0834288344
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         5
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	217.252 GB	350.009 s
+               Electron density deviation = 2.10529e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312767       -466.6731458019
+  E_Harris       -34.2998312428       -466.6731453401
+  E_Fermi        -0.2652838297        -3.6093716707
+  E_gap(k)       0.9616139387         13.0834288424
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         6
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	217.252 GB	352.253 s
+               Electron density deviation = 1.36099e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312767       -466.6731458019
+  E_Harris       -34.2998312593       -466.6731455648
+  E_Fermi        -0.2652838273        -3.6093716386
+  E_gap(k)       0.9616139381         13.0834288347
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         7
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	217.247 GB	354.422 s
+ Write Charge density restart file to file: OUT.ABACUS/ABACUS-CHARGE-DENSITY.restart
+               Electron density deviation = 8.23765e-09
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312767       -466.6731458019
+  E_KS(sigma->0) -34.2998312767       -466.6731458019
+  E_Harris       -34.2998312696       -466.6731457045
+  E_band         -9.2806843175        -126.2701880569
+  E_one_elec     -69.0619807508       -939.6364533767
+  E_Hartree      36.0866701273        490.9843355779
+  E_xc           -6.5069225383        -88.5312229658
+  E_Ewald        7.1596501286         97.4120374347
+  E_entropy(-TS) 0.0000000000         0.0000000000
+  E_descf        0.0000000000         0.0000000000
+  E_localpp      -92.2439404728       -1255.0431964031
+  E_exx          -1.9772482435        -26.9018424719
+  E_Fermi        -0.2652838258        -3.6093716186
+  E_gap(k)       0.9616139378         13.0834288298
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         1
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	217.247 GB	356.892 s
+               Electron density deviation = 6.54767e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312767       -466.6731458019
+  E_Harris       -34.2998307550       -466.6731387034
+  E_Fermi        -0.2652838441        -3.6093718672
+  E_gap(k)       0.9616138473         13.0834275987
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         2
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	217.248 GB	359.007 s
+               Electron density deviation = 4.14806e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312767       -466.6731458020
+  E_Harris       -34.2998311393       -466.6731439328
+  E_Fermi        -0.2652838191        -3.6093715263
+  E_gap(k)       0.9616138212         13.0834272436
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         3
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	217.247 GB	361.153 s
+               Electron density deviation = 1.75389e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312767       -466.6731458020
+  E_Harris       -34.2998312502       -466.6731454405
+  E_Fermi        -0.2652838111        -3.6093714178
+  E_gap(k)       0.9616138178         13.0834271975
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         4
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	217.247 GB	363.285 s
+               Electron density deviation = 1.1757e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312767       -466.6731458019
+  E_Harris       -34.2998312531       -466.6731454800
+  E_Fermi        -0.2652838087        -3.6093713861
+  E_gap(k)       0.9616138190         13.0834272141
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         5
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	217.244 GB	365.409 s
+ Write Charge density restart file to file: OUT.ABACUS/ABACUS-CHARGE-DENSITY.restart
+               Electron density deviation = 8.03336e-09
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312767       -466.6731458019
+  E_KS(sigma->0) -34.2998312767       -466.6731458019
+  E_Harris       -34.2998312655       -466.6731456493
+  E_band         -9.2806839969        -126.2701836959
+  E_one_elec     -69.0619810211       -939.6364570544
+  E_Hartree      36.0866705632        490.9843415077
+  E_xc           -6.5069226150        -88.5312240087
+  E_Ewald        7.1596501286         97.4120374347
+  E_entropy(-TS) 0.0000000000         0.0000000000
+  E_descf        0.0000000000         0.0000000000
+  E_localpp      -92.2439412553       -1255.0432070496
+  E_exx          -1.9772483324        -26.9018436812
+  E_Fermi        -0.2652838065        -3.6093713552
+  E_gap(k)       0.9616138194         13.0834272192
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         1
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	217.247 GB	367.888 s
+               Electron density deviation = 2.47236e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312767       -466.6731458019
+  E_Harris       -34.2998311023       -466.6731434286
+  E_Fermi        -0.2652838038        -3.6093713183
+  E_gap(k)       0.9616138223         13.0834272593
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         2
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	217.246 GB	369.961 s
+               Electron density deviation = 1.56757e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312767       -466.6731458019
+  E_Harris       -34.2998312316       -466.6731451879
+  E_Fermi        -0.2652837955        -3.6093712059
+  E_gap(k)       0.9616138139         13.0834271445
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         3
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	217.245 GB	371.99 s
+ Write Charge density restart file to file: OUT.ABACUS/ABACUS-CHARGE-DENSITY.restart
+               Electron density deviation = 6.46883e-09
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312767       -466.6731458018
+  E_KS(sigma->0) -34.2998312767       -466.6731458018
+  E_Harris       -34.2998312704       -466.6731457162
+  E_band         -9.2806838865        -126.2701821931
+  E_one_elec     -69.0619811082       -939.6364582400
+  E_Hartree      36.0866707044        490.9843434293
+  E_xc           -6.5069226406        -88.5312243575
+  E_Ewald        7.1596501286         97.4120374347
+  E_entropy(-TS) 0.0000000000         0.0000000000
+  E_descf        0.0000000000         0.0000000000
+  E_localpp      -92.2439415154       -1255.0432105881
+  E_exx          -1.9772483608        -26.9018440683
+  E_Fermi        -0.2652837927        -3.6093711677
+  E_gap(k)       0.9616138129         13.0834271315
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         1
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ==> HSolverLCAO::dm_from_cusolver	220.04 GB	374.349 s
+ Write Charge density restart file to file: OUT.ABACUS/ABACUS-CHARGE-DENSITY.restart
+               Electron density deviation = 9.50969e-09
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -34.2998312767       -466.6731458017
+  E_KS(sigma->0) -34.2998312767       -466.6731458017
+  E_Harris       -34.2998312047       -466.6731448223
+  E_band         -9.2806838888        -126.2701822240
+  E_one_elec     -69.0619811896       -939.6364593468
+  E_Hartree      36.0866708125        490.9843449005
+  E_xc           -6.5069226580        -88.5312245946
+  E_Ewald        7.1596501286         97.4120374347
+  E_entropy(-TS) 0.0000000000         0.0000000000
+  E_descf        0.0000000000         0.0000000000
+  E_localpp      -92.2439417064       -1255.0432131871
+  E_exx          -1.9772483702        -26.9018441956
+  E_Fermi        -0.2652837859        -3.6093710749
+  E_gap(k)       0.9616138601         13.0834277731
+ ----------------------------------------------------------
+
+ #SCF IS CONVERGED#
+ #TOTAL ENERGY# -466.6731458 eV
+ #FERMI ENERGY# -3.6093710749 eV
+ Write Eigenvalues and occupations to file: OUT.ABACUS/eig_occ.txt
+
+ #TOTAL-FORCE (eV/Angstrom)#
+ -------------------------------------------------------------------------
+     Atoms              Force_x              Force_y              Force_z
+ -------------------------------------------------------------------------
+        O1         0.3875809756        -0.6570479411        -0.0450867593
+        H1        -0.1518453714        -0.0500576554        -0.0035512583
+        H2        -0.2357356041         0.7071055965         0.0486380176
+ -------------------------------------------------------------------------
+                Net force vector (eV/Ang) = [ 7.9857e-04, 1.4973e-03, 4.6997e-04 ]
+                     Total drift (ev/Ang) = 1.7608e-03
+
+ --------------------------------------------
+ !FINAL_ETOT_IS -466.6731458017479 eV
+ --------------------------------------------
+
+
+
+ TIME STATISTICS
+---------------------------------------------------------------------
+    CLASS_NAME            NAME         TIME/s  CALLS   AVG/s  PER/%
+---------------------------------------------------------------------
+                   total               378.43 163      2.32   100.00
+ Driver            atomic_world        378.43 1        378.43 100.00
+ ESolver_KS_LCAO   before_all_runners  10.93  1        10.93  2.89
+ PW_Basis_Sup      recip2real          114.96 901      0.13   30.38
+ PW_Basis_Sup      recip2real_copy_g   10.48  901      0.01   2.77
+ PW_Basis_Sup      gathers_zero_serial 6.23   901      0.01   1.65
+ PW_Basis_Sup      gathers_copy_serial 6.51   901      0.01   1.72
+ PW_Basis_Sup      recip2real_copy_r   8.97   901      0.01   2.37
+ Exx_LRI           init                9.56   1        9.56   2.53
+ Exx_LRI           refresh_coulomb     8.94   1        8.94   2.36
+ LRI_CV            set_orbitals        7.66   2        3.83   2.02
+ Matrix_Orbs11     init_radial_table   5.60   2        2.80   1.48
+ Center2_Orb       init_radial_table   6.91   3        2.30   1.83
+ Center2_Orb       build_radial_tables 6.91   3        2.30   1.83
+ Relax_Driver      relax_driver        366.93 1        366.93 96.96
+ ESolver_KS        runner              365.03 1        365.03 96.46
+ ESolver_KS_LCAO   before_scf          9.99   1        9.99   2.64
+ Exx_LRI_Interface cal_exx_ions        7.68   1        7.68   2.03
+ Potential         cal_veff            275.60 152      1.81   72.83
+ H_Hartree_pw      v_hartree           42.37  152      0.28   11.20
+ PW_Basis_Sup      real2recip          124.57 1064     0.12   32.92
+ PW_Basis_Sup      real2recip_copy_r   10.19  1064     0.01   2.69
+ PW_Basis_Sup      gatherp_copy_serial 7.91   1064     0.01   2.09
+ PW_Basis_Sup      real2recip_copy_g   8.62   1064     0.01   2.28
+ PotXC             cal_veff            231.46 152      1.52   61.16
+ XC_Functional     v_xc                230.65 152      1.52   60.95
+ ESolver_KS        scf_loop            354.76 1        354.76 93.74
+ HSolverLCAO       solve               11.85  150      0.08   3.13
+ HSolverLCAO       solve_with_gpu_dm   4.90   150      0.03   1.30
+ HamiltLCAO        updateHk            4.36   150      0.03   1.15
+ OperatorLCAO      init                4.36   1050     0.00   1.15
+ Veff              contributeHR        4.35   150      0.03   1.15
+ Gint              cal_gint_vl         4.35   150      0.03   1.15
+ LCAO_domain       dm2rho              6.66   150      0.04   1.76
+ Gint              cal_gint_rho        4.47   150      0.03   1.18
+ Charge_Mixing     mix_rho             52.72  138      0.38   13.93
+ Charge_Mixing     mix_rho_real        51.12  138      0.37   13.51
+ module_charge     kerker_screen_real  35.06  138      0.25   9.26
+ Broyden_Mixing    tem_cal_coef        8.73   138      0.06   2.31
+ ModuleIO          ctrl_iter_lcao      5.80   150      0.04   1.53
+ Exx_LRI_Interface cal_exx_elec        4.05   11       0.37   1.07
+---------------------------------------------------------------------
+
+
+ NAME-------------------------|MEMORY(MB)------------------
+                         total           1704
+                    ORB::Jl(x)           1291
+                  SF::strucFac          76.34
+                      Chg::rho          44.49
+                 Chg::rho_save          44.49
+                 Chg::rho_core          44.49
+                 Pot::veff_fix          44.49
+                     Pot::veff          44.49
+              Pot::veff_smooth          44.49
+                     Chg::rhog          19.08
+                Chg::rhog_save          19.08
+                Chg::rhog_core          19.08
+                  PW_B_K::gcar          7.157
+                   PW_B_K::gk2          2.386
+
+ Start  Time  : Fri Dec 25 20:12:44 2026
+ Finish Time  : Fri Dec 25 20:19:02 2026
+ Total  Time  : 0 h 6 mins 18 secs

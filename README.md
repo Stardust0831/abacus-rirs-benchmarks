@@ -1,12 +1,12 @@
 # Variational RI-RS benchmarks for ABACUS
 
-This repository collects inputs and measured results for variational real-space resolution of the identity (RI-RS) in ABACUS. The original four suites contain 29 input decks. Ten additional studies cover accuracy, memory, parallel scaling, GPU derivatives, distributed multi-k exchange, linear-scaling O(N) local-domain RI-RS, and post-SCF virtual-band / band-gap projection. See [RFC #8649](https://github.com/deepmodeling/abacus-develop/issues/8649) and [draft #8650](https://github.com/deepmodeling/abacus-develop/pull/8650). Calculations used the [Open-SAI](https://www.open-sai.com/?lang=en-US) cluster.
+This repository collects inputs and measured results for variational real-space resolution of the identity (RI-RS) in ABACUS. The original four suites contain 29 input decks. Twelve additional studies cover accuracy, memory, parallel scaling, GPU derivatives, distributed multi-k exchange, linear-scaling O(N) local-domain RI-RS, post-SCF virtual bands, comparisons across 18 structures and three follow-up fixes. See [RFC #8649](https://github.com/deepmodeling/abacus-develop/issues/8649) and [draft #8650](https://github.com/deepmodeling/abacus-develop/pull/8650). Calculations used the [Open-SAI](https://www.open-sai.com/?lang=en-US) cluster.
 
 Start with the [shared files and preparation commands](pseudopotentials_orbitals/README.md) for suites 01–04. For the later studies, see [additional inputs](#additional-inputs) and [software](#software). The measurements below come from the development builds documented in each study. For historical reproduction, use the revision and settings from that study. Suites 01–08 predate the integrated range split, local fitting and virtual bands.
 
 ## Code version, mode switches, and log verification
 
-[Draft #8650](https://github.com/deepmodeling/abacus-develop/pull/8650) at [`327b4bee`](https://github.com/Stardust0831/abacus-develop/commit/327b4beef82bed025ffa8003e33895959e7d6eac) builds RI-RS into `abacus_std_gpu`. The separate `fine.so` plugin, `RIRS_LIB` and earlier SCF switches such as `ABACUS_POLARON`, `RIRS_ALPHA`, `RIRS_QUAD`, `RIRS_GAMMA` and `RIRS_LINEAR` have been removed. Select the exchange method in `INPUT`. Omitting `exx_rirs` or setting `exx_rirs off` keeps native LibRI.
+[Draft #8650](https://github.com/deepmodeling/abacus-develop/pull/8650) at [`e51fc1eb`](https://github.com/Stardust0831/abacus-develop/commit/e51fc1eb1e34bce6611050d943b5dae08c7a748a) builds RI-RS into `abacus_std_gpu`. The separate `fine.so` plugin, `RIRS_LIB` and earlier SCF switches such as `ABACUS_POLARON`, `RIRS_ALPHA`, `RIRS_QUAD`, `RIRS_GAMMA` and `RIRS_LINEAR` have been removed. Select the exchange method in `INPUT`. Omitting `exx_rirs` or setting `exx_rirs off` keeps native LibRI.
 
 For a real Γ HSE06 calculation with an LCAO basis, use a complete mesh and disable symmetry reduction. This example uses six interpolation points per orbital.
 
@@ -45,6 +45,8 @@ Local fitting also accepts `linear=cell` or `linear=cluster` for spatial groupin
 | [12 · Distributed multi-k exchange](12-multik-distributed-qgroup/README.md) | BTO-135 converged with forces and stress at 2×2×2 in 6 h 29 min 55 s (39.99 GiB host, 5,748 MiB peak per GPU). The cancelled 3×3×3 run completed five EXX rounds. Separate q-group tests cover single-GPU and distributed fits. |
 | [13 · Local-domain RI-RS](13-linear-scaling-on/README.md) | At [`aa80e103`](https://github.com/Stardust0831/abacus-develop/commit/aa80e103e527f7e447268f9f71a202bc714646ef), eight V100s completed SCF, forces and stress on 135, 320 and 500 atoms. The 720- and 1,000-atom capacity runs completed four and six EXX updates, respectively. The 1,000-atom run reached a sampled 109.40 GiB of 120 GiB before the time limit. Earlier dense comparisons and five-point stress checks remain archived. |
 | [14 · Band gap and virtual bands](14-bandgap-virtual-bands/README.md) | Same-NAO exact 4-center (`Scale 0`) band-gap benchmark on Si₈, MgO₈, and BTO₅ plus opt-in post-SCF virtual-band projection (`B` / `B+`), reducing CBM error to 0.002–0.013 meV, lowest-8 empty error to 0.012–0.039 meV, and BTO₅ degeneracy splitting from 5.4926 to 0.00016 meV with zero SCF perturbation. |
+| [15 · Diverse systems audit](15-diverse-systems-audit/README.md) | Compare `327b4bee` with native LibRI at `22aecb9c` in 102 runs. Both methods converged in 22 of 25 dense pairs. Five RI-RS derivative checks agreed with finite differences within 0.75 meV/Å or 0.11 kbar. |
+| [16 · RI-RS audit fixes](16-rirs-audit-fixes/README.md) | Through `e51fc1eb`, verify Γ projection with 84 physical bands, 1.03–1.47× multi-k speedups on five audit cases and strict cold-start PCG convergence on five supercells. |
 
 ## BTO40 grid accuracy
 
@@ -100,7 +102,7 @@ The optimized method remained slower than native LibRI. [BTO5 inputs](04-kpoints
 
 ## Software
 
-The data span development builds of ABACUS v3.11.0-beta15. See the [RI-RS module guide](https://github.com/Stardust0831/abacus-develop/blob/327b4beef82bed025ffa8003e33895959e7d6eac/source/source_lcao/module_ri/ri_rs/README.md) for current runtime options. Earlier suite guides record their original launch settings. Diagnostic probes and binaries are omitted.
+The data span development builds of ABACUS v3.11.0-beta15. See the [RI-RS module guide](https://github.com/Stardust0831/abacus-develop/blob/e51fc1eb1e34bce6611050d943b5dae08c7a748a/source/source_lcao/module_ri/ri_rs/README.md) for current runtime options. Earlier suite guides record their original launch settings. Diagnostic probes and binaries are omitted.
 
 For the public build use CUDA with cuBLAS and cuSOLVER, MPI, ScaLAPACK, Libxc, LibRI with GPU support, LibComm and the corresponding DDLA dependency. From the ABACUS source root, configure dependency paths for the local installation and build for V100 (SM 70).
 
@@ -121,7 +123,9 @@ For distributed dense operations add `-DENABLE_CUBLASMP=ON -DENABLE_CUSOLVERMP=O
 
 ## Additional inputs
 
-Stage a fresh directory with `INPUT`, `STRU` and `KPT` from the chosen case. The filenames in `STRU` specify all required species. Suites 05 and 07 use relative paths. Suite 06 reuses the distorted cells in 01 and 03. Suite 08 shares the small-cell geometries in 05 and the large-cell geometries in 01 and 03. The original preparation script targets suites 01–04.
+For studies 15 and 16, [stage an archived run](pseudopotentials_orbitals/README.md#studies-15-and-16) with the StandardOrbitals archive or, for both BaTiO₃ cells, AllOrbitals.
+
+Stage a fresh directory with `INPUT`, `STRU` and `KPT` from the chosen case. The filenames in `STRU` specify all required species. Suites 05 and 07 use relative paths. Suite 06 reuses the distorted cells in 01 and 03. Suite 08 shares the small-cell geometries in 05 and the large-cell geometries in 01 and 03.
 
 * For Si₂, Si₈ and the eight-atom MgO cell, take the named UPFs and orbitals from [ABACUS tests/PP_ORB](https://github.com/deepmodeling/abacus-develop/tree/783045c/tests/PP_ORB). Use the repository's 8 bohr Mg and O orbitals for MgO. The USTC archive contains different files with the same names.
 * For BaTiO₃ in these additional studies, take the three UPFs from [pseudopotentials_orbitals](pseudopotentials_orbitals/) and the three 10 bohr DZP orbitals from the [USTC archive](pseudopotentials_orbitals/README.md). Use the ordinary Ba, Ti and O entries in [files.csv](pseudopotentials_orbitals/files.csv), including for the five-atom cell here. The `bto5/` variants belong to suite 04.
