@@ -1,0 +1,964 @@
+                                                                                     
+                              ABACUS v3.11.0-beta15
+
+               Atomic-orbital Based Ab-initio Computation at UStc                    
+
+                     Website: http://abacus.ustc.edu.cn/                             
+               Documentation: https://abacus.deepmodeling.com/                       
+                  Repository: https://github.com/abacusmodeling/abacus-develop       
+                              https://github.com/deepmodeling/abacus-develop         
+                      Commit: unknown
+
+    Start Time is Fri Dec 25 12:25:13 2026
+                                                                                     
+ ------------------------------------------------------------------------------------
+
+ READING GENERAL INFORMATION
+                           global_out_dir = OUT.cal/
+                           global_in_card = INPUT
+ Write Input parameters to file: OUT.cal/INPUT.info
+                               pseudo_dir = ./
+                              orbital_dir = ./
+                                    DRANK = 1
+                                    DSIZE = 1
+                                   DCOLOR = 1
+                                    GRANK = 1
+                                    GSIZE = 1
+
+ #ENERGY SOLVER# ksdft_lcao
+ RUNNING WITH DEVICE  : CPU / AMD Ryzen Threadripper PRO 5995WX 64-Cores (x1)
+                        GPU / Tesla V100-SXM2-16GB (x1)
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |                        #Setup Unitcell#                            |
+ | From the input file and the structure file we know the number of   |
+ | different elements in this unitcell, then we list the detail       |
+ | information for each element, especially the zeta and polar atomic |
+ | orbital number for each element. The total atom number is counted. |
+ | We calculate the nearest atom distance for each atom and show the  |
+ | Cartesian and Direct coordinates for each atom. We list the file   |
+ | address for atomic orbitals. The volume and the lattice vectors    |
+ | in real and reciprocal space is also shown.                        |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+ READING UNITCELL INFORMATION
+                       Number of elements = 3
+                  Lattice constant (Bohr) = 15.1
+              Lattice constant (Angstrom) = 7.99057
+
+ READING ATOM TYPE 1
+                               Atom label = Ba
+                      L=0, number of zeta = 4
+                      L=1, number of zeta = 2
+                      L=2, number of zeta = 2
+                      L=3, number of zeta = 1
+            Number of atoms for this type = 8
+
+ READING ATOM TYPE 2
+                               Atom label = Ti
+                      L=0, number of zeta = 4
+                      L=1, number of zeta = 2
+                      L=2, number of zeta = 2
+                      L=3, number of zeta = 1
+            Number of atoms for this type = 8
+
+ READING ATOM TYPE 3
+                               Atom label = O
+                      L=0, number of zeta = 2
+                      L=1, number of zeta = 2
+                      L=2, number of zeta = 1
+            Number of atoms for this type = 24
+
+                        TOTAL ATOM NUMBER = 40
+
+ DIRECT COORDINATES
+ atom                  x                  y                  z     mag
+   Ba     0.000000000000     0.000000000000     0.000000000000  0.0000
+   Ba     0.000000000000     0.000000000000     0.500000000000  0.0000
+   Ba     0.000000000000     0.500000000000     0.000000000000  0.0000
+   Ba     0.000000000000     0.500000000000     0.500000000000  0.0000
+   Ba     0.500000000000     0.000000000000     0.000000000000  0.0000
+   Ba     0.500000000000     0.000000000000     0.500000000000  0.0000
+   Ba     0.500000000000     0.500000000000     0.000000000000  0.0000
+   Ba     0.500000000000     0.500000000000     0.500000000000  0.0000
+   Ti     0.257225389978     0.257225389978     0.257225389978  0.0000
+   Ti     0.257225389978     0.257225389978     0.757225389978  0.0000
+   Ti     0.257225389978     0.757225389978     0.257225389978  0.0000
+   Ti     0.257225389978     0.757225389978     0.757225389978  0.0000
+   Ti     0.757225389978     0.257225389978     0.257225389978  0.0000
+   Ti     0.757225389978     0.257225389978     0.757225389978  0.0000
+   Ti     0.757225389978     0.757225389978     0.257225389978  0.0000
+   Ti     0.757225389978     0.757225389978     0.757225389978  0.0000
+    O     0.250000000000     0.250000000000     0.488736731708  0.0000
+    O     0.250000000000     0.250000000000     0.988736731708  0.0000
+    O     0.250000000000     0.750000000000     0.488736731708  0.0000
+    O     0.250000000000     0.750000000000     0.988736731708  0.0000
+    O     0.750000000000     0.250000000000     0.488736731708  0.0000
+    O     0.750000000000     0.250000000000     0.988736731708  0.0000
+    O     0.750000000000     0.750000000000     0.488736731708  0.0000
+    O     0.750000000000     0.750000000000     0.988736731708  0.0000
+    O     0.250000000000     0.488736731708     0.250000000000  0.0000
+    O     0.250000000000     0.488736731708     0.750000000000  0.0000
+    O     0.250000000000     0.988736731708     0.250000000000  0.0000
+    O     0.250000000000     0.988736731708     0.750000000000  0.0000
+    O     0.750000000000     0.488736731708     0.250000000000  0.0000
+    O     0.750000000000     0.488736731708     0.750000000000  0.0000
+    O     0.750000000000     0.988736731708     0.250000000000  0.0000
+    O     0.750000000000     0.988736731708     0.750000000000  0.0000
+    O     0.488736731708     0.250000000000     0.250000000000  0.0000
+    O     0.488736731708     0.250000000000     0.750000000000  0.0000
+    O     0.488736731708     0.750000000000     0.250000000000  0.0000
+    O     0.488736731708     0.750000000000     0.750000000000  0.0000
+    O     0.988736731708     0.250000000000     0.250000000000  0.0000
+    O     0.988736731708     0.250000000000     0.750000000000  0.0000
+    O     0.988736731708     0.750000000000     0.250000000000  0.0000
+    O     0.988736731708     0.750000000000     0.750000000000  0.0000
+
+ ATOMIC VELOCITIES
+ atom                 vx                 vy                 vz
+   Ba                  0                  0                  0
+   Ba                  0                  0                  0
+   Ba                  0                  0                  0
+   Ba                  0                  0                  0
+   Ba                  0                  0                  0
+   Ba                  0                  0                  0
+   Ba                  0                  0                  0
+   Ba                  0                  0                  0
+   Ti                  0                  0                  0
+   Ti                  0                  0                  0
+   Ti                  0                  0                  0
+   Ti                  0                  0                  0
+   Ti                  0                  0                  0
+   Ti                  0                  0                  0
+   Ti                  0                  0                  0
+   Ti                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+
+                     Cell volume (Bohr^3) = 3442.95
+                        Cell volume (A^3) = 510.192
+
+ Lattice vectors: (Cartesian coordinate: in unit of a_0)
+                   +1                  +0                  +0
+                   +0                  +1                  +0
+                   +0                  +0                  +1
+ Reciprocal vectors: (Cartesian coordinate: in unit of 2 pi/a_0)
+                   +1                  -0                  +0
+                   -0                  +1                  -0
+                   +0                  -0                  +1
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |                 #Read Pseudopotentials Files#                      |
+ | ABACUS supports norm-conserving (NC) pseudopotentials for both     |
+ | plane wave basis set and numerical atomic orbital basis set.       |
+ | In addition, ABACUS supports ultrasoft pseudopotentials (USPP)     |
+ | for plane wave basis set.                                          |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+                PAO radial cut off (Bohr) = 15
+
+                     Pseudopotential file = Ba_ONCV_PBE-1.0.upf
+                     Pseudopotential type = NC
+          Exchange-correlation functional = PBE
+                Nonlinear core correction = 0
+                        Valence electrons = 10
+                                     Lmax = 3
+                           Number of zeta = 0
+                     Number of projectors = 8
+                           L of projector = 0
+                           L of projector = 0
+                           L of projector = 1
+                           L of projector = 1
+                           L of projector = 2
+                           L of projector = 2
+                           L of projector = 3
+                           L of projector = 3
+                    DFT functional set to = HSE
+                PAO radial cut off (Bohr) = 15
+
+                     Pseudopotential file = Ti_ONCV_PBE-1.0.upf
+                     Pseudopotential type = NC
+          Exchange-correlation functional = PBE
+                Nonlinear core correction = 0
+                        Valence electrons = 12
+                                     Lmax = 2
+                           Number of zeta = 0
+                     Number of projectors = 6
+                           L of projector = 0
+                           L of projector = 0
+                           L of projector = 1
+                           L of projector = 1
+                           L of projector = 2
+                           L of projector = 2
+                    DFT functional set to = HSE
+                PAO radial cut off (Bohr) = 15
+
+                     Pseudopotential file = O_ONCV_PBE-1.0.upf
+                     Pseudopotential type = NC
+          Exchange-correlation functional = PBE
+                Nonlinear core correction = 0
+                        Valence electrons = 6
+                                     Lmax = 1
+                           Number of zeta = 0
+                     Number of projectors = 4
+                           L of projector = 0
+                           L of projector = 0
+                           L of projector = 1
+                           L of projector = 1
+                    DFT functional set to = HSE
+         Number of pseudo atomic orbitals = 0
+            Electron number of element Ba = 10
+      Total electron number of element Ba = 80
+            Electron number of element Ti = 12
+      Total electron number of element Ti = 96
+             Electron number of element O = 6
+       Total electron number of element O = 144
+          Autoset the number of electrons = 320
+               Occupied electronic states = 160
+                 Number of basis (NLOCAL) = 744
+     Number of electronic states (NBANDS) = 176
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ Warning: the number of valence electrons in pseudopotential > 2 for Ba: [Xe] 6s2
+ Warning: the number of valence electrons in pseudopotential > 4 for Ti: [Ar] 3d2 4s2
+ Pseudopotentials with additional electrons can yield (more) accurate outcomes, but may be less efficient.
+ If you're confident that your chosen pseudopotential is appropriate, you can safely ignore this warning.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+                  
+ Libxc v7.2.1
+	S. Lehtola, C. Steigemann, M. J. T. Oliveira, and M. A. L. Marques,  SoftwareX 7, 1–5 (2018)
+ XC: HSE06
+	J. Heyd, G. E. Scuseria, and M. Ernzerhof,  J. Chem. Phys. 118, 8207 (2003)
+	J. Heyd, G. E. Scuseria, and M. Ernzerhof,  J. Chem. Phys. 124, 219906 (2006)
+	A. V. Krukau, O. A. Vydrov, A. F. Izmaylov, and G. E. Scuseria,  J. Chem. Phys. 125, 224106 (2006)
+
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |           #Setup Plane Waves of Charge/Potential#                  |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+ SETUP PLANE WAVES FOR CHARGE/POTENTIAL
+ FFT DIMENSIONS ARE FROM INPUT
+  Energy cutoff for charge/potential (Ry) = 400
+            FFT grid for charge/potential = [ 108, 108, 108 ]
+           Number of FFT grids this proc. = 1259712
+                Division for big FFT grid = [ 4, 4, 4 ]
+      FFT (big) grid for charge/potential = [ 27, 27, 27 ]
+     Number of FFT (big) grids this proc. = 19683
+                    Number of plane waves = 465301
+        Number of sticks on FFT x-y plane = 7253
+
+ PARALLEL PW FOR CHARGE/POTENTIAL
+     PROC   COLUMNS(POT)             PW
+        1           7253         465301
+ --------------- SUM -------------------
+        1           7253         465301
+
+                            Number of |g| = 1928
+                                  Max |g| = 2310
+                                  Min |g| = 0
+ DONE : SETUP UNITCELL Time : 0.325554 (SEC)
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |                       #Setup K-points#                             |
+ | We setup the k-points according to input parameters.               |
+ | The reduced k-points are set according to symmetry operations.     |
+ | We treat the spin as another set of k-points.                      |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+
+ SETUP K-POINTS
+                                    nspin = 1
+                   Input type of k points = Monkhorst-Pack(Gamma)
+                                   nkstot = 1
+ K-POINTS DIRECT COORDINATES
+ KPOINTS    DIRECT_X    DIRECT_Y    DIRECT_Z  WEIGHT
+       1  0.00000000  0.00000000  0.00000000  1.0000
+
+ Write K-point information to file: OUT.cal/KPT.info
+
+       Number of k-points in this process = 1
+       Minimum distributed k-point number = 1
+
+ K-POINTS CARTESIAN COORDINATES
+ KPOINTS CARTESIAN_X CARTESIAN_Y CARTESIAN_Z  WEIGHT
+       1  0.00000000  0.00000000  0.00000000  2.0000
+
+
+ K-POINTS DIRECT COORDINATES
+ KPOINTS    DIRECT_X    DIRECT_Y    DIRECT_Z  WEIGHT
+       1  0.00000000  0.00000000  0.00000000  2.0000
+
+ DONE : INIT K-POINTS Time : 0.326763 (SEC)
+
+
+ *** Memory Allocation Warning ***  SF::strucFac 21.2998 MB
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ | Setup charge mixing parameters                                     |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+                              mixing_type = broyden
+                              mixing_beta = 0.4
+                               mixing_gg0 = 1
+                           mixing_gg0_min = 0.1
+                              mixing_ndim = 8
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |              #Setup Plane Waves of Wave Functions#                 |
+ | Use the kinetic energy cutoff and the lattice vectors to generate  |
+ | the dimensions of FFT grid, which is used to represent the wave    |
+ | functions of electrons.                                            |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+ SETUP PLANE WAVES FOR WAVE FUNCTIONS
+     Energy cutoff for wavefunc (unit:Ry) = 100
+              FFT grid for wave functions = [ 108, 108, 108 ]
+              Number of total plane waves = 57873
+        Number of sticks on FFT x-y plane = 1801
+
+ PARALLEL PW FOR WAVE FUNCTIONS
+     PROC   COLUMNS(POT)             PW
+        1           1801          57873
+ --------------- sum -------------------
+        1           1801          57873
+ DONE : INIT PLANEWAVE Time : 0.71223 (SEC)
+
+                                 init_chg = atomic
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 23.0256 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 30.7008 MB
+ SET NONLOCAL PSEUDOPOTENTIAL PROJECTORS FOR ELEMENT Ba
+ SET NONLOCAL PSEUDOPOTENTIAL PROJECTORS FOR ELEMENT Ti
+ SET NONLOCAL PSEUDOPOTENTIAL PROJECTORS FOR ELEMENT O
+ Max number of nonlocal projectors (all elements) = 8
+
+ ABACUS: LCAO dense-matrix memory estimate (lower bound)
+   NLOCAL=744  nbands=176  nspin=1  nks=1  gamma_only=false  solver=scalapack_gvx
+   required (full matrices, one copy): H 8.45 MB + S 8.45 MB + DMK 8.45 MB + Psi 2.00 MB
+     = 27.34 MB total
+
+ DONE : CHARGE Time : 1.14859 (SEC)
+
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 30.7085 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 61.4169 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 92.1254 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 122.834 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 153.542 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 184.251 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 214.959 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 245.668 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 276.376 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 307.085 MB
+ Auxiliary basis functions
+		Ba		10 s		7 p		7 d		6 f		5 g		2 h		1 i		
+		Ti		9 s		6 p		7 d		5 f		4 g		2 h		1 i		
+		O		6 s		5 p		5 d		2 f		1 g		
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 387 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 516.001 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 645.001 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 774.001 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 903.001 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 2237.21 MB
+ DONE : POTENTIALS Time : 22.3456 (SEC)
+
+ ================================================================
+ SELF-CONSISTENT
+ ================================================================
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |                    #Search Adjacent Atoms#                         |
+ | Set the adjacent atoms for each atom and set the periodic boundary |
+ | condition for the atoms on real space FFT grid. For k-dependent    |
+ | algorithm, we also need to set the sparse H and S matrix element   |
+ | for each atom.                                                     |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+ SETUP SEARCHING RADIUS
+         Orbital max radius cutoff (Bohr) = 10
+  Nonlocal proj. max radius cutoff (Bohr) = 3.04
+                     Search radius (Bohr) = 26.1
+ SEARCH ADJACENT ATOMS
+                  searching radius (Bohr) = 26.1
+          Radius (unit: lattice constant) = 1.73
+                      Max number of cells = [ 3, 3, 3 ]
+                      Min number of cells = [ 2, 2, 2 ]
+                 Min coordinates of atoms = [ -2, -2, -2 ]
+                 Max coordinates of atoms = [ 2.99, 2.99, 2.99 ]
+                   Number of needed cells = [ 5, 5, 5 ]
+                                ParaV.nnr = 8850312
+
+ *** Memory Allocation Warning ***  HamiltLCAO::hR 69.3 MB
+
+ *** Memory Allocation Warning ***  HamiltLCAO::sR 43 MB
+
+ *** Memory Allocation Warning ***  DensityMatrix::DMR 69.3 MB
+ DONE : INIT SCF Time : 79.4623 (SEC)
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         1
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 0.0835133
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -2107.8456157708     -28678.7108788015    
+  E_Harris       -2223.9064188208     -30257.7991147375    
+  E_Fermi        0.6919208810         9.4140665462         
+  E_gap(k)       0.2794792767         3.8025106357         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         2
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 0.112692
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -2110.9380365200     -28720.7854216047    
+  E_Harris       -2094.4419843493     -28496.3451175776    
+  E_Fermi        0.5071847174         6.9006020953         
+  E_gap(k)       0.5284843345         7.1903982530         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         3
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 0.136009
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -2100.0998589403     -28573.3244505840    
+  E_Harris       -2080.4972313955     -28306.6170202038    
+  E_Fermi        0.4639058816         6.3117633260         
+  E_gap(k)       0.5981016828         8.1375908697         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         4
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 0.276822
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -2110.3414691558     -28712.6687062101    
+  E_Harris       -2079.4461604224     -28292.3164659670    
+  E_Fermi        0.9314919477         12.6735981295        
+  E_gap(k)       0.0062254235         0.0847012320         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         5
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 0.167952
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -2110.6687211239     -28717.1211976574    
+  E_Harris       -2106.0894448476     -28654.8169475847    
+  E_Fermi        0.8745309302         11.8986037286        
+  E_gap(k)       0.0110461644         0.1502907775         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         6
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 0.151562
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -2107.0643222945     -28668.0808357143    
+  E_Harris       -2104.8901472915     -28638.4996672233    
+  E_Fermi        0.8610799802         11.7155941642        
+  E_gap(k)       0.0273489669         0.3721017842         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         7
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 0.0740083
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -2106.7330132488     -28663.5731448931    
+  E_Harris       -2111.3056569196     -28725.7871537394    
+  E_Fermi        0.7881760569         10.7236854004        
+  E_gap(k)       0.1306758623         1.7779363190         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         8
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 0.0297018
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -2106.8467752990     -28665.1209569926    
+  E_Harris       -2110.8803133595     -28720.0000577143    
+  E_Fermi        0.7347761390         9.9971422443         
+  E_gap(k)       0.2160494201         2.9395031636         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         9
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 0.0127551
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -2106.8552053391     -28665.2356535718    
+  E_Harris       -2109.9336453000     -28707.1199779906    
+  E_Fermi        0.7114021306         9.6791225461         
+  E_gap(k)       0.2551745784         3.4718282512         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        10
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 0.00500606
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -2106.8625743733     -28665.3359144254    
+  E_Harris       -2109.4421501737     -28700.4328437339    
+  E_Fermi        0.6993074436         9.5145658872         
+  E_gap(k)       0.2764480591         3.7612688048         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        11
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 0.00442172
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -2106.8674224261     -28665.4018755673    
+  E_Harris       -2108.8279346146     -28692.0760123296    
+  E_Fermi        0.6894173371         9.3800040841         
+  E_gap(k)       0.2928380808         3.9842664907         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        12
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 0.00305183
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -2106.8671728980     -28665.3984805642    
+  E_Harris       -2108.7016824664     -28690.3582637299    
+  E_Fermi        0.6908026423         9.3988521293         
+  E_gap(k)       0.2897075360         3.9416732427         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        13
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 0.00281257
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -2106.8677522155     -28665.4063625836    
+  E_Harris       -2108.5293476070     -28688.0135276778    
+  E_Fermi        0.6907557155         9.3982136574         
+  E_gap(k)       0.2890038538         3.9320991562         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        14
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 0.00308429
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -2106.8646733746     -28665.3644728037    
+  E_Harris       -2108.6801185055     -28690.0648709905    
+  E_Fermi        0.6906760732         9.3971300684         
+  E_gap(k)       0.2898433842         3.9435215532         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        15
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 0.00166918
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -2106.8641846293     -28665.3578230821    
+  E_Harris       -2107.7654190908     -28677.6197469927    
+  E_Fermi        0.6911157681         9.4031124237         
+  E_gap(k)       0.2849288993         3.8766565551         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        16
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 0.000681951
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -2106.8641327313     -28665.3571169742    
+  E_Harris       -2107.2287725197     -28670.3182958141    
+  E_Fermi        0.6915554033         9.4090939670         
+  E_gap(k)       0.2817091879         3.8328501338         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        17
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 6.06354e-05
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -2106.8642477501     -28665.3586818854    
+  E_Harris       -2106.8551400945     -28665.2347658728    
+  E_Fermi        0.6919205356         9.4140618469         
+  E_gap(k)       0.2794082503         3.8015442720         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        18
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 1.42848e-05
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -2106.8642478550     -28665.3586833117    
+  E_Harris       -2106.8638265340     -28665.3529509466    
+  E_Fermi        0.6919160828         9.4140012642         
+  E_gap(k)       0.2794803469         3.8025251969         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        19
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 4.29369e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -2106.8642478692     -28665.3586835050    
+  E_Harris       -2106.8640379515     -28665.3558274287    
+  E_Fermi        0.6919223386         9.4140863786         
+  E_gap(k)       0.2794755486         3.8024599133         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        20
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 2.04287e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -2106.8642478133     -28665.3586827456    
+  E_Harris       -2106.8643909097     -28665.3606296714    
+  E_Fermi        0.6919218188         9.4140793062         
+  E_gap(k)       0.2794786426         3.8025020085         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        21
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 1.02316e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -2106.8642478132     -28665.3586827439    
+  E_Harris       -2106.8644083039     -28665.3608663312    
+  E_Fermi        0.6919214154         9.4140738173         
+  E_gap(k)       0.2794792852         3.8025107519         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        22
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 2.49114e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -2106.8642478133     -28665.3586827444    
+  E_Harris       -2106.8642655042     -28665.3589234422    
+  E_Fermi        0.6919209597         9.4140676180         
+  E_gap(k)       0.2794792927         3.8025108536         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        23
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 8.11876e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -2106.8642478133     -28665.3586827445    
+  E_Harris       -2106.8642507618     -28665.3587228612    
+  E_Fermi        0.6919209085         9.4140669213         
+  E_gap(k)       0.2794792780         3.8025106537         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        24
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 2.20312e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -2106.8642478133     -28665.3586827448    
+  E_Harris       -2106.8642476131     -28665.3586800205    
+  E_Fermi        0.6919208852         9.4140666037         
+  E_gap(k)       0.2794792664         3.8025104956         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        25
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 1.13997e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -2106.8642478133     -28665.3586827443    
+  E_Harris       -2106.8642485468     -28665.3586927247    
+  E_Fermi        0.6919208849         9.4140665996         
+  E_gap(k)       0.2794792704         3.8025105503         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        26
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 5.36542e-09
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -2106.8642478133     -28665.3586827446    
+  E_Harris       -2106.8642485101     -28665.3586922249    
+  E_Fermi        0.6919208853         9.4140666054         
+  E_gap(k)       0.2794792703         3.8025105491         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        27
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 1.37177e-09
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -2106.8642478132     -28665.3586827442    
+  E_Harris       -2106.8642481135     -28665.3586868288    
+  E_Fermi        0.6919208838         9.4140665847         
+  E_gap(k)       0.2794792723         3.8025105761         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        28
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ Write Charge density restart file to file: OUT.cal/cal-CHARGE-DENSITY.restart
+               Electron density deviation = 4.5312e-10
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -2106.8642478133     -28665.3586827444    
+  E_KS(sigma->0) -2106.8642478133     -28665.3586827444    
+  E_Harris       -2106.8642477466     -28665.3586818378    
+  E_band         -128.2536373682      -1744.9802574327     
+  E_one_elec     -587.5467188744      -7993.9832178962     
+  E_Hartree      477.0917724942       6491.1665748407      
+  E_xc           -275.0788004319      -3742.6390848781     
+  E_Ewald        -1651.0470182796     -22463.6471145121    
+  E_entropy(-TS) 0.0000000000         0.0000000000         
+  E_descf        0.0000000000         0.0000000000         
+  E_localpp      -1493.0675393504     -20314.2260340044    
+  E_exx          -70.2834827216       -956.2558402987      
+  E_Fermi        0.6919208833         9.4140665786         
+  E_gap(k)       0.2794792713         3.8025105621         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         1
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ Write Charge density restart file to file: OUT.cal/cal-CHARGE-DENSITY.restart
+               Electron density deviation = 3.19979e-10
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -2106.8642478132     -28665.3586827440    
+  E_KS(sigma->0) -2106.8642478132     -28665.3586827440    
+  E_Harris       -2106.8642479070     -28665.3586840195    
+  E_band         -128.2536373123      -1744.9802566732     
+  E_one_elec     -587.5467187970      -7993.9832168434     
+  E_Hartree      477.0917724449       6491.1665741699      
+  E_xc           -275.0788004435      -3742.6390850364     
+  E_Ewald        -1651.0470182796     -22463.6471145121    
+  E_entropy(-TS) 0.0000000000         0.0000000000         
+  E_descf        0.0000000000         0.0000000000         
+  E_localpp      -1493.0675393499     -20314.2260339980    
+  E_exx          -70.2834827380       -956.2558405220      
+  E_Fermi        0.6919208831         9.4140665753         
+  E_gap(k)       0.2794792722         3.8025105744         
+ ----------------------------------------------------------
+
+ #SCF IS CONVERGED#
+ #TOTAL ENERGY# -28665.358683 eV
+ #FERMI ENERGY# 9.4140665753 eV
+ Write Eigenvalues and occupations to file: OUT.cal/eig_occ.txt
+ Write Eigenvalues to file: OUT.cal/band.txt
+ Write LCAO wavefunction coefficients to file: OUT.cal/wfk1_nao.dat
+
+ --------------------------------------------
+ !FINAL_ETOT_IS -28665.35868274397 eV
+ --------------------------------------------
+
+
+
+ TIME STATISTICS
+-----------------------------------------------------------------------
+     CLASS_NAME             NAME         TIME/s  CALLS   AVG/s  PER/%  
+-----------------------------------------------------------------------
+                     total               292.10 13       22.47  100.00 
+ Driver              atomic_world        292.10 1        292.10 100.00 
+ ESolver_KS_LCAO     before_all_runners  22.13  1        22.13  7.58   
+ PW_Basis_Sup        recip2real          4.54   190      0.02   1.55   
+ Exx_LRI             init                21.16  1        21.16  7.24   
+ Exx_LRI             refresh_coulomb     14.04  1        14.04  4.81   
+ LRI_CV              set_orbitals        12.54  1        12.54  4.29   
+ Matrix_Orbs11       init_radial_table   3.90   1        3.90   1.34   
+ Center2_Orb         init_radial_table   8.47   2        4.24   2.90   
+ Center2_Orb         build_radial_tables 8.47   2        4.24   2.90   
+ Matrix_Orbs21       init_radial_table   7.76   1        7.76   2.66   
+ Relax_Driver        relax_driver        269.60 1        269.60 92.30  
+ ESolver_KS          runner              234.90 1        234.90 80.42  
+ ESolver_KS_LCAO     before_scf          57.12  1        57.12  19.55  
+ Potential           cal_veff            11.91  32       0.37   4.08   
+ PW_Basis_Sup        real2recip          3.99   189      0.02   1.37   
+ PotXC               cal_veff            10.13  32       0.32   3.47   
+ XC_Functional_Libxc v_xc_libxc          10.08  32       0.32   3.45   
+ ESolver_KS          scf_loop            177.68 1        177.68 60.83  
+ LCAO_domain         dm2rho              24.86  30       0.83   8.51   
+ Gint                cal_gint_rho        24.74  30       0.82   8.47   
+ HSolverLCAO         solve               75.06  29       2.59   25.69  
+ HamiltLCAO          updateHk            44.24  29       1.53   15.15  
+ OperatorLCAO        init                44.24  203      0.22   15.15  
+ Veff                contributeHR        23.23  29       0.80   7.95   
+ Gint                cal_gint_vl         23.23  29       0.80   7.95   
+ Overlap             calculate_SR        7.72   1        7.72   2.64   
+ EKinetic            contributeHR        7.76   29       0.27   2.66   
+ EKinetic            calculate_HR        7.74   1        7.74   2.65   
+ Nonlocal            contributeHR        4.70   29       0.16   1.61   
+ Nonlocal            calculate_HR        4.37   1        4.37   1.50   
+ HSolverLCAO         hamiltSolvePsiK     5.81   29       0.20   1.99   
+ ModuleIO            ctrl_iter_lcao      44.10  29       1.52   15.10  
+ ESolver_KS_LCAO     after_all_runners   34.70  1        34.70  11.88  
+-----------------------------------------------------------------------
+
+
+ NAME-------------------------|MEMORY(MB)------------------
+                         total           2555
+                    ORB::Jl(x)           2237
+                HamiltLCAO::hR          69.33
+            DensityMatrix::DMR          69.29
+                HamiltLCAO::sR          43.04
+                  SF::strucFac           21.3
+       TwoCenterTable: Kinetic           11.6
+       TwoCenterTable: Overlap           11.6
+                      Chg::rho          9.611
+                 Chg::rho_save          9.611
+                 Chg::rho_core          9.611
+                 Pot::veff_fix          9.611
+                     Pot::veff          9.611
+              Pot::veff_smooth          9.611
+      TwoCenterTable: Nonlocal          9.478
+            DensityMatrix::DMK          8.446
+                     Chg::rhog           3.55
+                Chg::rhog_save           3.55
+                Chg::rhog_core           3.55
+  ModuleIO::write_wfc_nao::glb          1.998
+                  PW_B_K::gcar          1.325
+
+ Start  Time  : Fri Dec 25 12:25:12 2026
+ Finish Time  : Fri Dec 25 12:30:05 2026
+ Total  Time  : 0 h 4 mins 53 secs 

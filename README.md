@@ -1,6 +1,6 @@
 # Variational RI-RS benchmarks for ABACUS
 
-This repository collects inputs and measured results for variational real-space resolution of the identity (RI-RS) in ABACUS. The original four suites contain 29 input decks. Nine additional studies cover accuracy, memory, parallel scaling, GPU derivatives, distributed multi-k exchange and linear-scaling O(N) local-domain RI-RS. See [RFC #8649](https://github.com/deepmodeling/abacus-develop/issues/8649) and [draft #8650](https://github.com/deepmodeling/abacus-develop/pull/8650). Calculations used the [Open-SAI](https://www.open-sai.com/?lang=en-US) cluster.
+This repository collects inputs and measured results for variational real-space resolution of the identity (RI-RS) in ABACUS. The original four suites contain 29 input decks. Ten additional studies cover accuracy, memory, parallel scaling, GPU derivatives, distributed multi-k exchange, linear-scaling O(N) local-domain RI-RS, and post-SCF virtual-band / band-gap projection. See [RFC #8649](https://github.com/deepmodeling/abacus-develop/issues/8649) and [draft #8650](https://github.com/deepmodeling/abacus-develop/pull/8650). Calculations used the [Open-SAI](https://www.open-sai.com/?lang=en-US) cluster.
 
 Start with the [shared files and preparation commands](pseudopotentials_orbitals/README.md) for suites 01–04. For the later studies, see [additional inputs](#additional-inputs) and [software](#software). Each study identifies its measurement scope. Earlier timings and physical comparisons predate the integrated draft.
 
@@ -15,6 +15,7 @@ Start with the [shared files and preparation commands](pseudopotentials_orbitals
 | [11 · GPU forces and stress](11-force-stress-gpu/README.md) | At Γ the shared final stage sped up by 1.62×, 1.40× and 1.34× on BTO-40, 135 and 320. Compare fixed-state derivatives and independent SCF results. |
 | [12 · Distributed multi-k exchange](12-multik-distributed-qgroup/README.md) | BTO-135 converged with forces and stress at 2×2×2 in 6 h 29 min 55 s (39.99 GiB host, 5,748 MiB peak per GPU). The cancelled 3×3×3 run completed five EXX rounds. Separate q-group tests cover single-GPU and distributed fits. |
 | [13 · Linear-scaling O(N) RI-RS](13-linear-scaling-on/README.md) | Opt-in `RIRS_LINEAR` path on distorted BTO-135, 320 and 500 maintains 0.054 mHa/atom energy error and 0.56–0.65 meV/Å max force error while cutting BTO-500 peak host RSS (115.3→73.5 GiB), peak GPU VRAM (15,088→8,434 MiB) and force time (1.79× faster), and enabling 720-atom EXX on 8× 16 GiB V100s. |
+| [14 · Band gap and virtual bands](14-bandgap-virtual-bands/README.md) | Same-NAO exact 4-center (`Scale 0`) band-gap benchmark on Si₈, MgO₈, and BTO₅ plus opt-in post-SCF virtual-band projection (`B` / `B+`), reducing CBM error to 0.002–0.013 meV, lowest-8 empty error to 0.012–0.039 meV, and BTO₅ degeneracy splitting from 5.4926 to 0.00016 meV with zero SCF perturbation. |
 
 ## BTO40 grid accuracy
 
