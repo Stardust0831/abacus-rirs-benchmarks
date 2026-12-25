@@ -2,7 +2,20 @@
 
 This repository collects inputs and measured results for variational real-space resolution of the identity (RI-RS) in ABACUS. The original four suites contain 29 input decks. Ten additional studies cover accuracy, memory, parallel scaling, GPU derivatives, distributed multi-k exchange, linear-scaling O(N) local-domain RI-RS, and post-SCF virtual-band / band-gap projection. See [RFC #8649](https://github.com/deepmodeling/abacus-develop/issues/8649) and [draft #8650](https://github.com/deepmodeling/abacus-develop/pull/8650). Calculations used the [Open-SAI](https://www.open-sai.com/?lang=en-US) cluster.
 
-Start with the [shared files and preparation commands](pseudopotentials_orbitals/README.md) for suites 01–04. For the later studies, see [additional inputs](#additional-inputs) and [software](#software). Each study identifies its measurement scope. Earlier timings and physical comparisons predate the integrated draft.
+Start with the [shared files and preparation commands](pseudopotentials_orbitals/README.md) for suites 01–04. For the later studies, see [additional inputs](#additional-inputs) and [software](#software). Studies **09–14** reflect the current integrated draft ([PR #8650](https://github.com/deepmodeling/abacus-develop/pull/8650), current HEAD **`4bb49d14`** on `experiment/outer-ri-inner-rirs-20261222`); studies **01–08** are preserved as historical development archives and predate the integrated range-split / linear-scaling / virtual-band implementation.
+
+## Code version, mode switches, and log verification (`4bb49d14`)
+
+Always build `abacus_std_gpu` and `rirs_quadrature` (`fine.so`) from the **same** ABACUS commit (`4bb49d14` on `experiment/outer-ri-inner-rirs-20261222`) and set `RIRS_LIB=/path/to/build/fine.so`. All RI-RS modes require the same base switches (`ABACUS_POLARON=bilateral`, `RIRS_RAW=II`, `RIRS_ADAPT=1`, `RIRS_ALPHA=6`); if these are unset, ABACUS silently runs native LibRI instead. **Always check stdout for the mode fingerprint below** to verify that the intended code path actually ran.
+
+| Mode (current draft `4bb49d14`) | Additional switches (on top of base `ABACUS_POLARON=bilateral RIRS_RAW=II RIRS_ADAPT=1 RIRS_ALPHA=6 RIRS_LIB=...`) | Required stdout fingerprint | Studies |
+|---|---|---|---|
+| **Γ-point global dense RI-RS** (HSE06 / PBE0 / HF) | `RIRS_GAMMA=0.45`, `RIRS_QUAD="60x974:0:1e-12:pruned:becke2:equal:tail=3.8"`, `RIRS_EXTENT=4.2`, `RIRS_FINE=1`, `RIRS_COMPACT=1`, `RIRS_KS_RELEASE=1` (unset `RIRS_LINEAR`) | `RIRS_GAMMA,n=...,p=...` and `RIRS_IO,exchange,...` | [09](09-gamma-split/README.md), [10](10-force-stress-scaling/README.md), [11](11-force-stress-gpu/README.md) |
+| **Multi-k distributed Bloch RI-RS + q-groups** | Same range-split & quadrature switches as above; `RIRS_Q_GROUP_SIZE=auto\|all\|<divisor>` (default `auto`), `RIRS_Q_REUSE=0` only to disable cross-q sample reuse | `RIRS_BLOCH,N=...`, `RIRS_Q,...`, `RIRS_BATCH,...` | [12](12-multik-distributed-qgroup/README.md) |
+| **Opt-in O(N) linear-scaling Γ RI-RS** | Add `RIRS_LINEAR="atom:rq=18:ro=18:it=128:tol=1e-5:ftol=1e-6:tail=3.8"` to the Γ-point dense switches | `RIRS_LINEAR_FIT,nblocks=...,active=...,resident=...` | [13](13-linear-scaling-on/README.md) |
+| **Opt-in post-SCF virtual-band projection** (`B` / `B+`) | Add `RIRS_VIRTUAL_BANDS="16"` (or `"200"` for full virtual space; `out_band 1 8`, single-rank); for Γ HSE06 `B+` also add `RIRS_VIRTUAL_RESIDUAL="56 8 16"` | `RIRS_VIRTUAL_BEGIN`, `RIRS_VIRTUAL,B...`, `RIRS_VIRTUAL_STATE,0,0,0`, `RIRS_VIRTUAL_END` | [14](14-bandgap-virtual-bands/README.md) |
+
+> **Deprecated switches (do NOT set on current draft `4bb49d14`)**: legacy early-prototype variables `RIRS_DISTRIBUTED`, `RIRS_SHARED_FIT`, `RIRS_STRIPE_SOLVE`, `RIRS_GRID_SOCKET`, and `RIRS_IDEAL` (along with the legacy `03-bto-scale-135-320-500/scripts/` launcher/parser scripts) have been retired. Set `OPENBLAS_NUM_THREADS=1` and match `OMP_NUM_THREADS` to the physical cores per MPI rank (e.g., `OMP_NUM_THREADS=4` for `--map-by ppr:8:node:pe=4`).
 
 | Study | What the measurements establish |
 |---|---|

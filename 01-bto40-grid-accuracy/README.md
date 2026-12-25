@@ -2,24 +2,25 @@
 
 The ideal 2×2×2 BaTiO₃ supercell, the distorted cell and its rigid translation are in [ideal](ideal/), [distorted](distorted/) and [translated](translated/). Each has 320 valence electrons. The cell length is 15.10 bohr. The translated geometry adds 0.023 Å along Cartesian x to every site of the distorted cell. The original inputs use one Γ point, LCAO, 100 Ry, HSE (0.25, 0.11), real exchange, disabled symmetry, density threshold 10⁻⁸, and `scalapack_gvx`.
 
-## Run a pair
+> **Historical archive note**: This early prototype study predates the integrated range-split draft ([PR #8650](https://github.com/deepmodeling/abacus-develop/pull/8650)). The legacy `paired.py` socket driver has been retired from this repository; to run current Γ-point RI-RS directly on these inputs, follow the [root mode-switch and log-verification table](../README.md#code-version-mode-switches-and-log-verification-4bb49d14).
 
-Start with the [shared preparation instructions](../pseudopotentials_orbitals/README.md). Use four MPI ranks with one V100 each on a single Linux node. Set `ABACUS` to the absolute path of the matching GPU executable and `RIRS_LIB` to the paired CUDA library. See the [build notes](../README.md#software). The public draft can run this class of Γ-point test. The measurements span earlier development builds and the cleaned draft has not been timed as a replacement.
+## Run a pair (historical reference)
+
+Start with the [shared preparation instructions](../pseudopotentials_orbitals/README.md). Use four MPI ranks with one V100 each on a single Linux node. Set `ABACUS` to the absolute path of the matching GPU executable and `RIRS_LIB` to the paired CUDA library. See the [build notes](../README.md#software). The public draft can run this class of Γ-point test directly without any socket driver; the archived CSVs below span earlier development builds (`e7f1d3f`).
 
 ```bash
 cd "$ROOT"
 suite=01-bto40-grid-accuracy
 pair="$WORK/grid-974"
-python3 "$PREP" --zip "$ORBS" "$suite/ideal" "$pair/ideal"
 python3 "$PREP" --zip "$ORBS" "$suite/distorted" "$pair/distorted"
-export OMP_NUM_THREADS=7 OPENBLAS_NUM_THREADS=1
+export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1
 export ABACUS_POLARON=bilateral RIRS_RAW=II RIRS_ADAPT=1 RIRS_ALPHA=6
-export RIRS_QUAD=60x974:0:1e-12 RIRS_COMPACT=1
-python3 03-bto-scale-135-320-500/scripts/paired.py "$pair/ideal" "$pair/distorted" \
-  mpirun -np 4 "$ABACUS"
+export RIRS_GAMMA=0.45 RIRS_QUAD="60x974:0:1e-12:pruned:becke2:equal:tail=3.8"
+export RIRS_EXTENT=4.2 RIRS_FINE=1 RIRS_COMPACT=1 RIRS_KS_RELEASE=1
+cd "$pair/distorted" && mpirun -np 4 "$ABACUS"
 ```
 
-The [paired driver](../03-bto-scale-135-320-500/scripts/paired.py) transfers ideal atom-centered Cartesian interpolation offsets in memory. Both SCFs start independently. Use fresh directories for each row. Substitute `translated` as the second input for the shift control. For LibRI, remove `exx_ccp_rmesh_times 4.2` from each staged INPUT to restore the default 1.5. Remove `cal_force 1` for the energy-only pair and retain it for the distorted and translated force runs. Unset `ABACUS_POLARON`, `RIRS_RAW` and `RIRS_ADAPT`, then run `mpirun -np 4 "$ABACUS"` separately in each directory without the paired driver.
+Use fresh directories for each row. Substitute `translated` as the second input for the shift control. For native LibRI, remove `exx_ccp_rmesh_times 4.2` from each staged INPUT to restore the default 1.5, unset `ABACUS_POLARON`, `RIRS_RAW` and `RIRS_ADAPT`, then run `mpirun -np 4 "$ABACUS"` separately in each directory.
 
 ## Reading the scan
 
