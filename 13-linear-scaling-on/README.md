@@ -1,10 +1,32 @@
 # Linear-scaling O(N) local-domain variational RI-RS
 
-This study evaluates the opt-in O(N) block-sparse variational RI-RS path (`RIRS_LINEAR`) at the Γ point on distorted BaTiO₃ supercells from 135 to 720 atoms (plus a 1,000-atom single-node host-memory boundary check) on eight 16 GiB V100 GPUs (120 GiB host memory per allocation) using the [Open-SAI](https://www.open-sai.com/?lang=en-US) cluster.
+This study covers local-domain variational RI-RS at Γ on distorted BaTiO₃. The [current mode table](../README.md#code-version-mode-switches-and-log-verification) describes the integrated `exx_rirs` input. Measurements below identify the code used for each series.
 
-All calculations use HSE06 (`exx_erfc_alpha = 0.25`, `exx_erfc_omega = 0.11` bohr⁻¹), 100 Ry, 10 bohr DZP LCAO orbitals, `symmetry = -1`, `scf_thr = 1e-8`, `ks_solver = cusolvermp`, `RIRS_ALPHA = 6`, `RIRS_GAMMA = 0.45`, and `RIRS_QUAD = 60x974:0:1e-12:pruned:becke2:equal:tail=3.8`. The default global dense path is unchanged when `RIRS_LINEAR` is unset.
+## Shared density and coefficients on eight V100s
 
-## End-to-end scaling and accuracy (135–720 atoms)
+The [five-size data](shared-node/scaling_summary.csv) were collected on **one Open-SAI node** at [`aa80e103`](https://github.com/Stardust0831/abacus-develop/commit/aa80e103e527f7e447268f9f71a202bc714646ef), before integration into the draft. Each run used eight MPI ranks, eight 16 GiB V100s, one OpenBLAS thread per rank and a 120 GiB job memory limit. These timings belong to that development build. The integrated code checks the true PCG residual before accepting a fit, so a historical run that reached its iteration cap need not complete with the same cap today.
+
+| Atoms | Initial charge | OMP / rank | Full EXX cycles | EXX median (s) | Sampled cgroup peak (GiB) | Peak GPU (MiB/card) | Ionic step (s) | Outcome |
+|---:|---|---:|---:|---:|---:|---:|---:|---|
+| [135](shared-node/bto135/) | Atomic | 7 | 10 | 43.89 | 37.53 | 3,502 | 826.31 | SCF, forces and stress |
+| [320](shared-node/bto320/) | Atomic | 4 | 11 | 281.95 | 42.59 | 6,722 | 4,556.22 | SCF, forces and stress |
+| [500](shared-node/bto500/) | Atomic | 4 | 10 | 352.94 | 56.25 | 8,426 | 5,544.06 | SCF, forces and stress |
+| [720](shared-node/bto720/) | Atomic | 4 | 4 | 710.75 | 70.27 | 8,710 | — | Capacity only, stopped after four cycles |
+| [1,000](shared-node/bto1000/) | Charge file | 7 | 6 | 1,668.30 | 109.40 | 11,944 | — | Capacity only, four-hour time limit |
+
+For 135–500 atoms, the median covers complete warm-start EXX updates from cycle 5 to the last cycle, each requiring zero PCG iterations. The 720- and 1,000-atom rows use full updates 3 and 4, with forces and stress disabled. Neither larger case reached a final SCF result. At 1,000 atoms those updates took 1,810.42 and 1,526.19 s with three and one PCG iterations. The seventh update was incomplete. The charge restart file is outside this data set. Physical affinity was verified for the four-thread runs only. The different starting states, thread counts and convergence stages limit direct scaling comparisons.
+
+**Memory interpretation.** The required density support saturated for all five periodic cells. At 1,000 atoms, 18,600² doubles occupy 2.58 GiB per copy, or 20.62 GiB for eight copies. Sharing one copy saves about 18.04 GiB for D alone. This is a storage estimate. The table reports the largest observed job cgroup usage, which counts shared pages once. Summing per-process RSS can count them repeatedly. No reduction in the logical size of D is assumed.
+
+The calculation used HSE06, 100 Ry, 10 bohr DZP orbitals, `symmetry -1`, `scf_thr 1e-8`, cuSOLVERMp and real Γ. The historical settings were `RIRS_ALPHA=6`, `RIRS_QUAD=60x974:0:1e-12:pruned:becke2:equal:tail=3.8` and `RIRS_LINEAR=atom:rq=18:ro=18:it=128:tol=1e-5:ftol=1e-6:tail=3.8`. These legacy variables describe the archived build. Use `linear` without `gamma` in the current input.
+
+Each size directory contains the original `INPUT`, `STRU` and `KPT`, along with cycle times, cgroup samples, device samples and observed block counts. In `cycles.csv`, a blank `exchange_s` marks a derivative-only fit or a partial update. Take the median of the selected complete rank-zero exchange times, the maximum of `memory.csv`'s `current` bytes divided by 2³⁰, and the maximum of `resources.csv`'s `gpu_max_MiB`. Exchange includes its grid and fit stages. The completed cases also include force vectors and the three rows of the stress tensor as printed by ABACUS.
+
+## Earlier dense and local comparisons
+
+The earlier comparisons use HSE06 (`exx_erfc_alpha = 0.25`, `exx_erfc_omega = 0.11` bohr⁻¹), 100 Ry, 10 bohr DZP LCAO orbitals, `symmetry = -1`, `scf_thr = 1e-8`, `ks_solver = cusolvermp`, `RIRS_ALPHA = 6`, `RIRS_GAMMA = 0.45`, and `RIRS_QUAD = 60x974:0:1e-12:pruned:becke2:equal:tail=3.8`. These are the launch settings for the archived experiments.
+
+### End-to-end scaling and accuracy (135–720 atoms)
 
 [Scaling summary](scaling_summary.csv) compares the global dense Γ RI-RS baseline (`767e132`) with the opt-in linear-scaling path (`RIRS_LINEAR=atom:rq=18:ro=18:it=128:tol=1e-5:ftol=1e-6:tail=3.8`). Steady-state exchange times report the median of warm-started outer loops after initial PCG convergence (0 PCG iterations on converged SCF steps for 135–500 atoms; loops 3–4 for 720 atoms).
 
