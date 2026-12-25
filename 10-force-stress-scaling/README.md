@@ -82,3 +82,14 @@ The following results come from earlier research builds. This scaling study did 
 HSE06 subtracts the [same-NAO four-center FFT-Poisson reference without RI](../05-nao-force-waterfall/README.md) from the [equal-radius long-table RI-RS result](../08-quadrature-tail/forces.csv). These signed differences cover only the selected total force components.
 
 [Study 09](../09-gamma-split/README.md) used an earlier range-split build. Its PBE0 residuals are analytic RI-RS values minus [five-point derivatives](../09-gamma-split/five_point.csv) with a 0.001 Å displacement and 0.0002 strain. The five-atom cell used an 80³ charge mesh. At 144³ only the force residual was measured (−0.123115 meV/Å). Native PBE0 failed to converge for this cell with either mixing choice. Its Si₈ and MgO₈ xx stresses were anomalous at about −3,357 and −33,607 kbar, respectively, compared with +95 and +139 kbar for RI-RS.
+## Raw inputs and outputs
+
+Sanitized ABACUS input decks (`INPUT`, `KPT`, `STRU`) and full `running_scf.log` outputs for all five converged RI-RS supercell runs (excluding large binary restarts/wavefunctions):
+
+| Case | Raw directory |
+|---|---|
+| BTO-40 HSE06 (`p1202`, 4×V100) | [runs/bto40-hse06-p1202](runs/bto40-hse06-p1202) |
+| BTO-40 PBE0 (`u974`, 4×V100) | [runs/bto40-pbe0-u974](runs/bto40-pbe0-u974) |
+| BTO-135 HSE06 (`p1202`, 4×V100) | [runs/bto135-hse06-p1202](runs/bto135-hse06-p1202) |
+| BTO-135 HSE06 (`u974`, 4×V100) | [runs/bto135-hse06-u974](runs/bto135-hse06-u974) |
+| BTO-320 HSE06 (`p1202`, 8×V100) | [runs/bto320-hse06-p1202](runs/bto320-hse06-p1202) |

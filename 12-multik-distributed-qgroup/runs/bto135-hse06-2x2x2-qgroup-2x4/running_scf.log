@@ -1,0 +1,3113 @@
+                                                                                     
+                              ABACUS v3.11.0-beta15
+
+               Atomic-orbital Based Ab-initio Computation at UStc                    
+
+                     Website: http://abacus.ustc.edu.cn/                             
+               Documentation: https://abacus.deepmodeling.com/                       
+                  Repository: https://github.com/abacusmodeling/abacus-develop       
+                              https://github.com/deepmodeling/abacus-develop         
+                      Commit: unknown
+
+    Start Time is Fri Dec 25 02:58:42 2026
+                                                                                     
+ ------------------------------------------------------------------------------------
+
+ READING GENERAL INFORMATION
+                           global_out_dir = OUT.ABACUS/
+                           global_in_card = INPUT
+ Write Input parameters to file: OUT.ABACUS/INPUT.info
+                               pseudo_dir = <cluster-path>
+                              orbital_dir = <cluster-path>
+                                    DRANK = 1
+                                    DSIZE = 8
+                                   DCOLOR = 1
+                                    GRANK = 1
+                                    GSIZE = 1
+
+ #ENERGY SOLVER# ksdft_lcao
+ RUNNING WITH DEVICE  : CPU / AMD Ryzen Threadripper PRO 5995WX 64-Cores (x1)
+                        GPU / Tesla V100-SXM2-16GB (x8)
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |                        #Setup Unitcell#                            |
+ | From the input file and the structure file we know the number of   |
+ | different elements in this unitcell, then we list the detail       |
+ | information for each element, especially the zeta and polar atomic |
+ | orbital number for each element. The total atom number is counted. |
+ | We calculate the nearest atom distance for each atom and show the  |
+ | Cartesian and Direct coordinates for each atom. We list the file   |
+ | address for atomic orbitals. The volume and the lattice vectors    |
+ | in real and reciprocal space is also shown.                        |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+ READING UNITCELL INFORMATION
+                       Number of elements = 3
+                  Lattice constant (Bohr) = 7.55
+              Lattice constant (Angstrom) = 3.99529
+
+ READING ATOM TYPE 1
+                               Atom label = Ba
+                      L=0, number of zeta = 4
+                      L=1, number of zeta = 2
+                      L=2, number of zeta = 2
+                      L=3, number of zeta = 1
+            Number of atoms for this type = 27
+
+ READING ATOM TYPE 2
+                               Atom label = Ti
+                      L=0, number of zeta = 4
+                      L=1, number of zeta = 2
+                      L=2, number of zeta = 2
+                      L=3, number of zeta = 1
+            Number of atoms for this type = 27
+
+ READING ATOM TYPE 3
+                               Atom label = O
+                      L=0, number of zeta = 2
+                      L=1, number of zeta = 2
+                      L=2, number of zeta = 1
+            Number of atoms for this type = 81
+
+                        TOTAL ATOM NUMBER = 135
+
+ DIRECT COORDINATES
+ atom                  x                  y                  z     mag
+   Ba     0.000000000000     0.000000000000     0.000000000000  0.0000
+   Ba     0.000000000000     0.000000000000     0.333333333334  0.0000
+   Ba     0.000000000000     0.000000000000     0.666666666666  0.0000
+   Ba     0.000000000000     0.333333333334     0.000000000000  0.0000
+   Ba     0.000000000000     0.333333333334     0.333333333334  0.0000
+   Ba     0.000000000000     0.333333333334     0.666666666666  0.0000
+   Ba     0.000000000000     0.666666666666     0.000000000000  0.0000
+   Ba     0.000000000000     0.666666666666     0.333333333334  0.0000
+   Ba     0.000000000000     0.666666666666     0.666666666666  0.0000
+   Ba     0.333333333334     0.000000000000     0.000000000000  0.0000
+   Ba     0.333333333334     0.000000000000     0.333333333334  0.0000
+   Ba     0.333333333334     0.000000000000     0.666666666666  0.0000
+   Ba     0.333333333334     0.333333333334     0.000000000000  0.0000
+   Ba     0.333333333334     0.333333333334     0.333333333334  0.0000
+   Ba     0.333333333334     0.333333333334     0.666666666666  0.0000
+   Ba     0.333333333334     0.666666666666     0.000000000000  0.0000
+   Ba     0.333333333334     0.666666666666     0.333333333334  0.0000
+   Ba     0.333333333334     0.666666666666     0.666666666666  0.0000
+   Ba     0.666666666666     0.000000000000     0.000000000000  0.0000
+   Ba     0.666666666666     0.000000000000     0.333333333334  0.0000
+   Ba     0.666666666666     0.000000000000     0.666666666666  0.0000
+   Ba     0.666666666666     0.333333333334     0.000000000000  0.0000
+   Ba     0.666666666666     0.333333333334     0.333333333334  0.0000
+   Ba     0.666666666666     0.333333333334     0.666666666666  0.0000
+   Ba     0.666666666666     0.666666666666     0.000000000000  0.0000
+   Ba     0.666666666666     0.666666666666     0.333333333334  0.0000
+   Ba     0.666666666666     0.666666666666     0.666666666666  0.0000
+   Ti     0.171483593320     0.171483593320     0.171483593320  0.0000
+   Ti     0.166666666666     0.166666666666     0.500000000000  0.0000
+   Ti     0.166666666666     0.166666666666     0.833333333334  0.0000
+   Ti     0.166666666666     0.500000000000     0.166666666666  0.0000
+   Ti     0.166666666666     0.500000000000     0.500000000000  0.0000
+   Ti     0.166666666666     0.500000000000     0.833333333334  0.0000
+   Ti     0.166666666666     0.833333333334     0.166666666666  0.0000
+   Ti     0.166666666666     0.833333333334     0.500000000000  0.0000
+   Ti     0.166666666666     0.833333333334     0.833333333334  0.0000
+   Ti     0.500000000000     0.166666666666     0.166666666666  0.0000
+   Ti     0.500000000000     0.166666666666     0.500000000000  0.0000
+   Ti     0.500000000000     0.166666666666     0.833333333334  0.0000
+   Ti     0.500000000000     0.500000000000     0.166666666666  0.0000
+   Ti     0.500000000000     0.500000000000     0.500000000000  0.0000
+   Ti     0.500000000000     0.500000000000     0.833333333334  0.0000
+   Ti     0.500000000000     0.833333333334     0.166666666666  0.0000
+   Ti     0.500000000000     0.833333333334     0.500000000000  0.0000
+   Ti     0.500000000000     0.833333333334     0.833333333334  0.0000
+   Ti     0.833333333334     0.166666666666     0.166666666666  0.0000
+   Ti     0.833333333334     0.166666666666     0.500000000000  0.0000
+   Ti     0.833333333334     0.166666666666     0.833333333334  0.0000
+   Ti     0.833333333334     0.500000000000     0.166666666666  0.0000
+   Ti     0.833333333334     0.500000000000     0.500000000000  0.0000
+   Ti     0.833333333334     0.500000000000     0.833333333334  0.0000
+   Ti     0.833333333334     0.833333333334     0.166666666666  0.0000
+   Ti     0.833333333334     0.833333333334     0.500000000000  0.0000
+   Ti     0.833333333334     0.833333333334     0.833333333334  0.0000
+    O     0.166666666666     0.166666666666     0.992491154471  0.0000
+    O     0.166666666666     0.992491154471     0.166666666666  0.0000
+    O     0.992491154471     0.166666666666     0.166666666666  0.0000
+    O     0.166666666666     0.166666666666     0.340842178861  0.0000
+    O     0.166666666666     0.000000000000     0.500000000000  0.0000
+    O     0.000000000000     0.166666666666     0.500000000000  0.0000
+    O     0.166666666666     0.166666666666     0.666666666666  0.0000
+    O     0.166666666666     0.000000000000     0.833333333334  0.0000
+    O     0.000000000000     0.166666666666     0.833333333334  0.0000
+    O     0.166666666666     0.500000000000     0.000000000000  0.0000
+    O     0.166666666666     0.340842178861     0.166666666666  0.0000
+    O     0.000000000000     0.500000000000     0.166666666666  0.0000
+    O     0.166666666666     0.500000000000     0.333333333334  0.0000
+    O     0.166666666666     0.333333333334     0.500000000000  0.0000
+    O     0.000000000000     0.500000000000     0.500000000000  0.0000
+    O     0.166666666666     0.500000000000     0.666666666666  0.0000
+    O     0.166666666666     0.333333333334     0.833333333334  0.0000
+    O     0.000000000000     0.500000000000     0.833333333334  0.0000
+    O     0.166666666666     0.833333333334     0.000000000000  0.0000
+    O     0.166666666666     0.666666666666     0.166666666666  0.0000
+    O     0.000000000000     0.833333333334     0.166666666666  0.0000
+    O     0.166666666666     0.833333333334     0.333333333334  0.0000
+    O     0.166666666666     0.666666666666     0.500000000000  0.0000
+    O     0.000000000000     0.833333333334     0.500000000000  0.0000
+    O     0.166666666666     0.833333333334     0.666666666666  0.0000
+    O     0.166666666666     0.666666666666     0.833333333334  0.0000
+    O     0.000000000000     0.833333333334     0.833333333334  0.0000
+    O     0.500000000000     0.166666666666     0.000000000000  0.0000
+    O     0.500000000000     0.000000000000     0.166666666666  0.0000
+    O     0.340842178861     0.166666666666     0.166666666666  0.0000
+    O     0.500000000000     0.166666666666     0.333333333334  0.0000
+    O     0.500000000000     0.000000000000     0.500000000000  0.0000
+    O     0.333333333334     0.166666666666     0.500000000000  0.0000
+    O     0.500000000000     0.166666666666     0.666666666666  0.0000
+    O     0.500000000000     0.000000000000     0.833333333334  0.0000
+    O     0.333333333334     0.166666666666     0.833333333334  0.0000
+    O     0.500000000000     0.500000000000     0.000000000000  0.0000
+    O     0.500000000000     0.333333333334     0.166666666666  0.0000
+    O     0.333333333334     0.500000000000     0.166666666666  0.0000
+    O     0.500000000000     0.500000000000     0.333333333334  0.0000
+    O     0.500000000000     0.333333333334     0.500000000000  0.0000
+    O     0.333333333334     0.500000000000     0.500000000000  0.0000
+    O     0.500000000000     0.500000000000     0.666666666666  0.0000
+    O     0.500000000000     0.333333333334     0.833333333334  0.0000
+    O     0.333333333334     0.500000000000     0.833333333334  0.0000
+    O     0.500000000000     0.833333333334     0.000000000000  0.0000
+    O     0.500000000000     0.666666666666     0.166666666666  0.0000
+    O     0.333333333334     0.833333333334     0.166666666666  0.0000
+    O     0.500000000000     0.833333333334     0.333333333334  0.0000
+    O     0.500000000000     0.666666666666     0.500000000000  0.0000
+    O     0.333333333334     0.833333333334     0.500000000000  0.0000
+    O     0.500000000000     0.833333333334     0.666666666666  0.0000
+    O     0.500000000000     0.666666666666     0.833333333334  0.0000
+    O     0.333333333334     0.833333333334     0.833333333334  0.0000
+    O     0.833333333334     0.166666666666     0.000000000000  0.0000
+    O     0.833333333334     0.000000000000     0.166666666666  0.0000
+    O     0.666666666666     0.166666666666     0.166666666666  0.0000
+    O     0.833333333334     0.166666666666     0.333333333334  0.0000
+    O     0.833333333334     0.000000000000     0.500000000000  0.0000
+    O     0.666666666666     0.166666666666     0.500000000000  0.0000
+    O     0.833333333334     0.166666666666     0.666666666666  0.0000
+    O     0.833333333334     0.000000000000     0.833333333334  0.0000
+    O     0.666666666666     0.166666666666     0.833333333334  0.0000
+    O     0.833333333334     0.500000000000     0.000000000000  0.0000
+    O     0.833333333334     0.333333333334     0.166666666666  0.0000
+    O     0.666666666666     0.500000000000     0.166666666666  0.0000
+    O     0.833333333334     0.500000000000     0.333333333334  0.0000
+    O     0.833333333334     0.333333333334     0.500000000000  0.0000
+    O     0.666666666666     0.500000000000     0.500000000000  0.0000
+    O     0.833333333334     0.500000000000     0.666666666666  0.0000
+    O     0.833333333334     0.333333333334     0.833333333334  0.0000
+    O     0.666666666666     0.500000000000     0.833333333334  0.0000
+    O     0.833333333334     0.833333333334     0.000000000000  0.0000
+    O     0.833333333334     0.666666666666     0.166666666666  0.0000
+    O     0.666666666666     0.833333333334     0.166666666666  0.0000
+    O     0.833333333334     0.833333333334     0.333333333334  0.0000
+    O     0.833333333334     0.666666666666     0.500000000000  0.0000
+    O     0.666666666666     0.833333333334     0.500000000000  0.0000
+    O     0.833333333334     0.833333333334     0.666666666666  0.0000
+    O     0.833333333334     0.666666666666     0.833333333334  0.0000
+    O     0.666666666666     0.833333333334     0.833333333334  0.0000
+
+ ATOMIC VELOCITIES
+ atom                 vx                 vy                 vz
+   Ba                  0                  0                  0
+   Ba                  0                  0                  0
+   Ba                  0                  0                  0
+   Ba                  0                  0                  0
+   Ba                  0                  0                  0
+   Ba                  0                  0                  0
+   Ba                  0                  0                  0
+   Ba                  0                  0                  0
+   Ba                  0                  0                  0
+   Ba                  0                  0                  0
+   Ba                  0                  0                  0
+   Ba                  0                  0                  0
+   Ba                  0                  0                  0
+   Ba                  0                  0                  0
+   Ba                  0                  0                  0
+   Ba                  0                  0                  0
+   Ba                  0                  0                  0
+   Ba                  0                  0                  0
+   Ba                  0                  0                  0
+   Ba                  0                  0                  0
+   Ba                  0                  0                  0
+   Ba                  0                  0                  0
+   Ba                  0                  0                  0
+   Ba                  0                  0                  0
+   Ba                  0                  0                  0
+   Ba                  0                  0                  0
+   Ba                  0                  0                  0
+   Ti                  0                  0                  0
+   Ti                  0                  0                  0
+   Ti                  0                  0                  0
+   Ti                  0                  0                  0
+   Ti                  0                  0                  0
+   Ti                  0                  0                  0
+   Ti                  0                  0                  0
+   Ti                  0                  0                  0
+   Ti                  0                  0                  0
+   Ti                  0                  0                  0
+   Ti                  0                  0                  0
+   Ti                  0                  0                  0
+   Ti                  0                  0                  0
+   Ti                  0                  0                  0
+   Ti                  0                  0                  0
+   Ti                  0                  0                  0
+   Ti                  0                  0                  0
+   Ti                  0                  0                  0
+   Ti                  0                  0                  0
+   Ti                  0                  0                  0
+   Ti                  0                  0                  0
+   Ti                  0                  0                  0
+   Ti                  0                  0                  0
+   Ti                  0                  0                  0
+   Ti                  0                  0                  0
+   Ti                  0                  0                  0
+   Ti                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+    O                  0                  0                  0
+
+                     Cell volume (Bohr^3) = 11620
+                        Cell volume (A^3) = 1721.9
+
+ Lattice vectors: (Cartesian coordinate: in unit of a_0)
+                   +3                  +0                  +0
+                   +0                  +3                  +0
+                   +0                  +0                  +3
+ Reciprocal vectors: (Cartesian coordinate: in unit of 2 pi/a_0)
+            +0.333333                  -0                  +0
+                   -0           +0.333333                  -0
+                   +0                  -0           +0.333333
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |                 #Read Pseudopotentials Files#                      |
+ | ABACUS supports norm-conserving (NC) pseudopotentials for both     |
+ | plane wave basis set and numerical atomic orbital basis set.       |
+ | In addition, ABACUS supports ultrasoft pseudopotentials (USPP)     |
+ | for plane wave basis set.                                          |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+                PAO radial cut off (Bohr) = 15
+
+                     Pseudopotential file = Ba_ONCV_PBE-1.0.upf
+                     Pseudopotential type = NC
+          Exchange-correlation functional = PBE
+                Nonlinear core correction = 0
+                        Valence electrons = 10
+                                     Lmax = 3
+                           Number of zeta = 0
+                     Number of projectors = 8
+                           L of projector = 0
+                           L of projector = 0
+                           L of projector = 1
+                           L of projector = 1
+                           L of projector = 2
+                           L of projector = 2
+                           L of projector = 3
+                           L of projector = 3
+                    DFT functional set to = HSE
+                PAO radial cut off (Bohr) = 15
+
+                     Pseudopotential file = Ti_ONCV_PBE-1.0.upf
+                     Pseudopotential type = NC
+          Exchange-correlation functional = PBE
+                Nonlinear core correction = 0
+                        Valence electrons = 12
+                                     Lmax = 2
+                           Number of zeta = 0
+                     Number of projectors = 6
+                           L of projector = 0
+                           L of projector = 0
+                           L of projector = 1
+                           L of projector = 1
+                           L of projector = 2
+                           L of projector = 2
+                    DFT functional set to = HSE
+                PAO radial cut off (Bohr) = 15
+
+                     Pseudopotential file = O_ONCV_PBE-1.0.upf
+                     Pseudopotential type = NC
+          Exchange-correlation functional = PBE
+                Nonlinear core correction = 0
+                        Valence electrons = 6
+                                     Lmax = 1
+                           Number of zeta = 0
+                     Number of projectors = 4
+                           L of projector = 0
+                           L of projector = 0
+                           L of projector = 1
+                           L of projector = 1
+                    DFT functional set to = HSE
+         Number of pseudo atomic orbitals = 0
+            Electron number of element Ba = 10
+      Total electron number of element Ba = 270
+            Electron number of element Ti = 12
+      Total electron number of element Ti = 324
+             Electron number of element O = 6
+       Total electron number of element O = 486
+          Autoset the number of electrons = 1080
+               Occupied electronic states = 540
+                 Number of basis (NLOCAL) = 2511
+     Number of electronic states (NBANDS) = 649
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ Warning: the number of valence electrons in pseudopotential > 2 for Ba: [Xe] 6s2
+ Warning: the number of valence electrons in pseudopotential > 4 for Ti: [Ar] 3d2 4s2
+ Pseudopotentials with additional electrons can yield (more) accurate outcomes, but may be less efficient.
+ If you're confident that your chosen pseudopotential is appropriate, you can safely ignore this warning.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+                  
+ Libxc v7.2.1
+	S. Lehtola, C. Steigemann, M. J. T. Oliveira, and M. A. L. Marques,  SoftwareX 7, 1–5 (2018)
+ XC: HSE06
+	J. Heyd, G. E. Scuseria, and M. Ernzerhof,  J. Chem. Phys. 118, 8207 (2003)
+	J. Heyd, G. E. Scuseria, and M. Ernzerhof,  J. Chem. Phys. 124, 219906 (2006)
+	A. V. Krukau, O. A. Vydrov, A. F. Izmaylov, and G. E. Scuseria,  J. Chem. Phys. 125, 224106 (2006)
+
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |           #Setup Plane Waves of Charge/Potential#                  |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+ SETUP PLANE WAVES FOR CHARGE/POTENTIAL
+  Energy cutoff for charge/potential (Ry) = 400
+            FFT grid for charge/potential = [ 150, 150, 150 ]
+           Number of FFT grids this proc. = 450000
+                Division for big FFT grid = [ 5, 5, 5 ]
+      FFT (big) grid for charge/potential = [ 30, 30, 30 ]
+     Number of FFT (big) grids this proc. = 3600
+                    Number of plane waves = 1569833
+        Number of sticks on FFT x-y plane = 16321
+
+ PARALLEL PW FOR CHARGE/POTENTIAL
+     PROC   COLUMNS(POT)             PW
+        1           2040         196230
+        2           2040         196230
+        3           2040         196230
+        4           2040         196230
+        5           2040         196228
+        6           2040         196228
+        7           2041         196229
+        8           2040         196228
+ --------------- SUM -------------------
+        8          16321        1569833
+
+                            Number of |g| = 4327
+                                  Max |g| = 577.556
+                                  Min |g| = 0
+ DONE : SETUP UNITCELL Time : 0.910586 (SEC)
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |                       #Setup K-points#                             |
+ | We setup the k-points according to input parameters.               |
+ | The reduced k-points are set according to symmetry operations.     |
+ | We treat the spin as another set of k-points.                      |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+
+ SETUP K-POINTS
+                                    nspin = 1
+                   Input type of k points = Monkhorst-Pack(Gamma)
+                                   nkstot = 8
+ K-POINTS DIRECT COORDINATES
+ KPOINTS    DIRECT_X    DIRECT_Y    DIRECT_Z  WEIGHT
+       1  0.00000000  0.00000000  0.00000000  0.1250
+       2  0.50000000  0.00000000  0.00000000  0.1250
+       3  0.00000000  0.50000000  0.00000000  0.1250
+       4  0.50000000  0.50000000  0.00000000  0.1250
+       5  0.00000000  0.00000000  0.50000000  0.1250
+       6  0.50000000  0.00000000  0.50000000  0.1250
+       7  0.00000000  0.50000000  0.50000000  0.1250
+       8  0.50000000  0.50000000  0.50000000  0.1250
+
+ Write K-point information to file: OUT.ABACUS/KPT.info
+
+       Number of k-points in this process = 8
+       Minimum distributed k-point number = 8
+
+ K-POINTS CARTESIAN COORDINATES
+ KPOINTS CARTESIAN_X CARTESIAN_Y CARTESIAN_Z  WEIGHT
+       1  0.00000000  0.00000000  0.00000000  0.2500
+       2  0.16666667  0.00000000  0.00000000  0.2500
+       3  0.00000000  0.16666667  0.00000000  0.2500
+       4  0.16666667  0.16666667  0.00000000  0.2500
+       5  0.00000000  0.00000000  0.16666667  0.2500
+       6  0.16666667  0.00000000  0.16666667  0.2500
+       7  0.00000000  0.16666667  0.16666667  0.2500
+       8  0.16666667  0.16666667  0.16666667  0.2500
+
+
+ K-POINTS DIRECT COORDINATES
+ KPOINTS    DIRECT_X    DIRECT_Y    DIRECT_Z  WEIGHT
+       1  0.00000000  0.00000000  0.00000000  0.2500
+       2  0.50000000  0.00000000  0.00000000  0.2500
+       3  0.00000000  0.50000000  0.00000000  0.2500
+       4  0.50000000  0.50000000  0.00000000  0.2500
+       5  0.00000000  0.00000000  0.50000000  0.2500
+       6  0.50000000  0.00000000  0.50000000  0.2500
+       7  0.00000000  0.50000000  0.50000000  0.2500
+       8  0.50000000  0.50000000  0.50000000  0.2500
+
+ DONE : INIT K-POINTS Time : 0.911589 (SEC)
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ | Setup charge mixing parameters                                     |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+                              mixing_type = broyden
+                              mixing_beta = 0.8
+                               mixing_gg0 = 1
+                           mixing_gg0_min = 0.1
+                              mixing_ndim = 8
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |              #Setup Plane Waves of Wave Functions#                 |
+ | Use the kinetic energy cutoff and the lattice vectors to generate  |
+ | the dimensions of FFT grid, which is used to represent the wave    |
+ | functions of electrons.                                            |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+ SETUP PLANE WAVES FOR WAVE FUNCTIONS
+     Energy cutoff for wavefunc (unit:Ry) = 100
+              FFT grid for wave functions = [ 150, 150, 150 ]
+              Number of total plane waves = 210769
+        Number of sticks on FFT x-y plane = 4281
+
+ PARALLEL PW FOR WAVE FUNCTIONS
+     PROC   COLUMNS(POT)             PW
+        1            535          26347
+        2            535          26347
+        3            535          26347
+        4            536          26348
+        5            535          26345
+        6            535          26345
+        7            535          26345
+        8            535          26345
+ --------------- sum -------------------
+        8           4281         210769
+ DONE : INIT PLANEWAVE Time : 1.06639 (SEC)
+
+                                 init_chg = atomic
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 23.0256 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 30.7008 MB
+ SET NONLOCAL PSEUDOPOTENTIAL PROJECTORS FOR ELEMENT Ba
+ SET NONLOCAL PSEUDOPOTENTIAL PROJECTORS FOR ELEMENT Ti
+ SET NONLOCAL PSEUDOPOTENTIAL PROJECTORS FOR ELEMENT O
+ Max number of nonlocal projectors (all elements) = 8
+
+ ABACUS: LCAO dense-matrix memory estimate (lower bound)
+   NLOCAL=2511  nbands=649  nspin=1  nks=8  gamma_only=false  solver=cusolvermp
+   required (full matrices, one copy): H 96.21 MB + S 96.21 MB + DMK 769.67 MB + Psi 198.93 MB
+     = 1.13 GB total
+
+
+ *** Memory Allocation Warning ***  DensityMatrix::DMK 100 MB
+ DONE : CHARGE Time : 1.61827 (SEC)
+
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 30.7085 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 61.4169 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 92.1254 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 122.834 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 153.542 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 184.251 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 214.959 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 245.668 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 276.376 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 307.085 MB
+ Auxiliary basis functions
+		Ba		10 s		7 p		7 d		6 f		5 g		2 h		1 i		
+		Ti		9 s		6 p		7 d		5 f		4 g		2 h		1 i		
+		O		6 s		5 p		5 d		2 f		1 g		
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 387 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 516.001 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 645.001 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 774.001 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 903.001 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 2237.21 MB
+ DONE : POTENTIALS Time : 23.6536 (SEC)
+
+ ================================================================
+ SELF-CONSISTENT
+ ================================================================
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |                    #Search Adjacent Atoms#                         |
+ | Set the adjacent atoms for each atom and set the periodic boundary |
+ | condition for the atoms on real space FFT grid. For k-dependent    |
+ | algorithm, we also need to set the sparse H and S matrix element   |
+ | for each atom.                                                     |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+ SETUP SEARCHING RADIUS
+         Orbital max radius cutoff (Bohr) = 10
+  Nonlocal proj. max radius cutoff (Bohr) = 3.04
+                     Search radius (Bohr) = 26.1
+ SEARCH ADJACENT ATOMS
+                  searching radius (Bohr) = 26.1
+          Radius (unit: lattice constant) = 3.45
+                      Max number of cells = [ 3, 3, 3 ]
+                      Min number of cells = [ 2, 2, 2 ]
+                 Min coordinates of atoms = [ -6, -6, -6 ]
+                 Max coordinates of atoms = [ 8.98, 8.98, 8.98 ]
+                   Number of needed cells = [ 5, 5, 5 ]
+                                ParaV.nnr = 3767661
+
+ *** Memory Allocation Warning ***  HamiltLCAO::hR 53.9 MB
+
+ *** Memory Allocation Warning ***  DensityMatrix::DMR 53.9 MB
+ DONE : INIT SCF Time : 31.8807 (SEC)
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         1
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 0.164019
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7078.8992854447     -96313.3658501761    
+  E_Harris       -7018.4111924417     -95490.3831241810    
+  E_Fermi        0.7243742795         9.8556176860         
+  E_gap(k)       0.4502424277         6.1258624987         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         2
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 0.374767
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7002.5913348348     -95275.1429191798    
+  E_Harris       -6760.3170101143     -91978.8316238779    
+  E_Fermi        0.9405828667         12.7972864280        
+  E_gap(k)       0.0006432863         0.0087523596         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         3
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 0.068976
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7112.7575910903     -96774.0317315827    
+  E_Harris       -7279.0701460753     -99036.8301283166    
+  E_Fermi        0.9503544440         12.9302355576        
+  E_gap(k)       0.3084607689         4.1968240664         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         4
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 0.0454307
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7111.0692271902     -96751.0603622439    
+  E_Harris       -7207.9104769940     -98068.6531610162    
+  E_Fermi        0.8941854498         12.1660171854        
+  E_gap(k)       0.2620572540         3.5654718568         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         5
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 0.0227953
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7110.8130583493     -96747.5750063572    
+  E_Harris       -7156.3312285046     -97366.8814830022    
+  E_Fermi        0.8599525029         11.7002540493        
+  E_gap(k)       0.1746123376         2.3757227319         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         6
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 0.00742305
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7111.0081383076     -96750.2292053553    
+  E_Harris       -7121.8687718116     -96897.9957048991    
+  E_Fermi        0.8414751628         11.4488569395        
+  E_gap(k)       0.1376286011         1.8725331832         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         7
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 0.00371425
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7111.0472244491     -96750.7609995927    
+  E_Harris       -7104.2826811843     -96658.7246668239    
+  E_Fermi        0.8143435676         11.0797126486        
+  E_gap(k)       0.0865025510         1.1769275851         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         8
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 0.00280822
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7111.0524611445     -96750.8322484883    
+  E_Harris       -7105.2823986292     -96672.3265204644    
+  E_Fermi        0.8265769614         11.2461565103        
+  E_gap(k)       0.1119927932         1.5237401221         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         9
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 0.00148359
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7111.0512980930     -96750.8164243617    
+  E_Harris       -7107.9652798006     -96708.8289914524    
+  E_Fermi        0.8282440125         11.2688379041        
+  E_gap(k)       0.1164380439         1.5842208614         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        10
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 0.000487476
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7111.0517713886     -96750.8228638784    
+  E_Harris       -7110.0974397191     -96737.8385153908    
+  E_Fermi        0.8292553068         11.2825972694        
+  E_gap(k)       0.1188032957         1.6164017631         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        11
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 0.000132002
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7111.0518677331     -96750.8241747131    
+  E_Harris       -7110.8589882395     -96748.1999145717    
+  E_Fermi        0.8294799371         11.2856535219        
+  E_gap(k)       0.1193047449         1.6232243286         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        12
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 3.16836e-05
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7111.0518826905     -96750.8243782187    
+  E_Harris       -7111.0561248043     -96750.8820951381    
+  E_Fermi        0.8296825776         11.2884105861        
+  E_gap(k)       0.1198696543         1.6309103152         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        13
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 1.16488e-05
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7111.0518837914     -96750.8243931973    
+  E_Harris       -7111.0475400265     -96750.7652932430    
+  E_Fermi        0.8296856643         11.2884525830        
+  E_gap(k)       0.1198609675         1.6307921253         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        14
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 6.52407e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7111.0518839399     -96750.8243952172    
+  E_Harris       -7111.0526239910     -96750.8344641292    
+  E_Fermi        0.8296695878         11.2882338515        
+  E_gap(k)       0.1198271099         1.6303314701         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        15
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 1.71941e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7111.0518839822     -96750.8243957929    
+  E_Harris       -7111.0527038363     -96750.8355504797    
+  E_Fermi        0.8296691223         11.2882275177        
+  E_gap(k)       0.1198200773         1.6302357859         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        16
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 7.85303e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7111.0518839844     -96750.8243958224    
+  E_Harris       -7111.0513022649     -96750.8164811227    
+  E_Fermi        0.8296662513         11.2881884566        
+  E_gap(k)       0.1198182679         1.6302111674         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        17
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 5.97905e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7111.0518839850     -96750.8243958306    
+  E_Harris       -7111.0518534115     -96750.8239798577    
+  E_Fermi        0.8296663947         11.2881904064        
+  E_gap(k)       0.1198172600         1.6301974546         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        18
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 2.29071e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7111.0518839853     -96750.8243958346    
+  E_Harris       -7111.0519565157     -96750.8253826617    
+  E_Fermi        0.8296676631         11.2882076649        
+  E_gap(k)       0.1198194013         1.6302265882         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        19
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 8.04215e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7111.0518839854     -96750.8243958357    
+  E_Harris       -7111.0518832897     -96750.8243863704    
+  E_Fermi        0.8296667344         11.2881950284        
+  E_gap(k)       0.1198183902         1.6302128319         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        20
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 6.13268e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7111.0518839853     -96750.8243958355    
+  E_Harris       -7111.0518411942     -96750.8238136327    
+  E_Fermi        0.8296666858         11.2881943681        
+  E_gap(k)       0.1198182056         1.6302103209         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        21
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 4.05192e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7111.0518839854     -96750.8243958361    
+  E_Harris       -7111.0519090231     -96750.8247364921    
+  E_Fermi        0.8296667640         11.2881954316        
+  E_gap(k)       0.1198182934         1.6302115142         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        22
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 1.12858e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7111.0518839854     -96750.8243958362    
+  E_Harris       -7111.0518848232     -96750.8244072358    
+  E_Fermi        0.8296666859         11.2881943685        
+  E_gap(k)       0.1198181159         1.6302091003         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        23
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ Write Charge density restart file to file: OUT.ABACUS/ABACUS-CHARGE-DENSITY.restart
+               Electron density deviation = 4.62828e-09
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7111.0518839853     -96750.8243958357    
+  E_KS(sigma->0) -7111.0518839845     -96750.8243958245    
+  E_Harris       -7111.0518812015     -96750.8243579594    
+  E_band         -271.3244418681      -3691.5584160760     
+  E_one_elec     -1924.4948276990     -26184.0954282340    
+  E_Hartree      1582.5018703964      21531.0425330485     
+  E_xc           -1162.6583271961     -15818.7780770155    
+  E_Ewald        -5606.4005994850     -76278.9934236123    
+  E_entropy(-TS) -0.0000000016        -0.0000000224        
+  E_descf        0.0000000000         0.0000000000         
+  E_localpp      -4978.6714441698     -67738.3001105987    
+  E_exx          0.0000000000         0.0000000000         
+  E_Fermi        0.8296667100         11.2881946969        
+  E_gap(k)       0.1198181967         1.6302101989         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         1
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 0.0199128
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7108.4069594518     -96714.8383513997    
+  E_Harris       -7597.1518751438     -103364.5540733400   
+  E_Fermi        0.8316290547         11.3148937660        
+  E_gap(k)       0.2790998303         3.7973480025         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         2
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 0.0314562
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7108.5084715056     -96716.2194937466    
+  E_Harris       -7098.6510386802     -96582.1022396693    
+  E_Fermi        0.7918301393         10.7734017427        
+  E_gap(k)       0.1139420055         1.5502605170         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         3
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 0.00174184
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7109.1151452264     -96724.4737131761    
+  E_Harris       -7107.3794976682     -96700.8590166652    
+  E_Fermi        0.7799274985         10.6114580062        
+  E_gap(k)       0.2124351497         2.8903284912         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         4
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 0.000982017
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7109.1142343838     -96724.4613205265    
+  E_Harris       -7109.2945408139     -96726.9145153625    
+  E_Fermi        0.7779926751         10.5851333838        
+  E_gap(k)       0.1941601232         2.6416840004         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         5
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 0.000394463
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7109.1201238210     -96724.5414504307    
+  E_Harris       -7109.2504206661     -96726.3142299565    
+  E_Fermi        0.7815318554         10.6332864023        
+  E_gap(k)       0.2095889431         2.8516038642         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         6
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 0.000103428
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7109.1201542764     -96724.5418647974    
+  E_Harris       -7109.0205285314     -96723.1863869985    
+  E_Fermi        0.7814264656         10.6318525006        
+  E_gap(k)       0.2101680783         2.8594834023         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         7
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 4.16035e-05
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7109.1201834550     -96724.5422617929    
+  E_Harris       -7109.0744106601     -96723.9194909693    
+  E_Fermi        0.7813752166         10.6311552218        
+  E_gap(k)       0.2094080128         2.8491421809         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         8
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 1.45429e-05
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7109.1201838749     -96724.5422675063    
+  E_Harris       -7109.1053712354     -96724.3407312070    
+  E_Fermi        0.7813855550         10.6312958835        
+  E_gap(k)       0.2093544411         2.8484133011         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         9
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 5.66364e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7109.1201839702     -96724.5422688027    
+  E_Harris       -7109.1279221675     -96724.6475523789    
+  E_Fermi        0.7814300774         10.6319016411        
+  E_gap(k)       0.2094103510         2.8491739935         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        10
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 2.17526e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7109.1201839596     -96724.5422686588    
+  E_Harris       -7109.1239296323     -96724.5932311510    
+  E_Fermi        0.7814263217         10.6318505424        
+  E_gap(k)       0.2094144177         2.8492293238         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        11
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 6.46005e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7109.1201839763     -96724.5422688866    
+  E_Harris       -7109.1205716531     -96724.5475434989    
+  E_Fermi        0.7814211641         10.6317803693        
+  E_gap(k)       0.2094058589         2.8491128753         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        12
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 4.23509e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7109.1201839707     -96724.5422688092    
+  E_Harris       -7109.1201125250     -96724.5412967408    
+  E_Fermi        0.7814194690         10.6317573064        
+  E_gap(k)       0.2094036293         2.8490825405         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        13
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 1.29773e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7109.1201839766     -96724.5422688898    
+  E_Harris       -7109.1201994251     -96724.5424790778    
+  E_Fermi        0.7814197194         10.6317607135        
+  E_gap(k)       0.2094035832         2.8490819131         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        14
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 4.68466e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7109.1201839766     -96724.5422688898    
+  E_Harris       -7109.1202074603     -96724.5425884025    
+  E_Fermi        0.7814196188         10.6317593447        
+  E_gap(k)       0.2094031087         2.8490754573         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        15
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+               Electron density deviation = 1.75686e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7109.1201839766     -96724.5422688899    
+  E_Harris       -7109.1201848948     -96724.5422813828    
+  E_Fermi        0.7814195298         10.6317581338        
+  E_gap(k)       0.2094028729         2.8490722492         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        16
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ Write Charge density restart file to file: OUT.ABACUS/ABACUS-CHARGE-DENSITY.restart
+               Electron density deviation = 4.70889e-09
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -7109.1201839766     -96724.5422688899    
+  E_KS(sigma->0) -7109.1201839766     -96724.5422688899    
+  E_Harris       -7109.1201833191     -96724.5422599444    
+  E_band         -431.2420904935      -5867.3496481429     
+  E_one_elec     -1914.6935434095     -26050.7421141802    
+  E_Hartree      1571.6146600968      21382.9144376495     
+  E_xc           -926.2858038374      -12602.7649086991    
+  E_Ewald        -5606.4005994850     -76278.9934236123    
+  E_entropy(-TS) -0.0000000000        -0.0000000000        
+  E_descf        0.0000000000         0.0000000000         
+  E_localpp      -4959.2558048420     -67474.1367854274    
+  E_exx          -233.3548973414      -3174.9562600478     
+  E_Fermi        0.7814194956         10.6317576678        
+  E_gap(k)       0.2094028376         2.8490717688         
+ ----------------------------------------------------------
+
+ #SCF IS CONVERGED#
+ #TOTAL ENERGY# -96724.542269 eV
+ #FERMI ENERGY# 10.631757668 eV
+ Write Eigenvalues and occupations to file: OUT.ABACUS/eig_occ.txt
+
+ PARTS OF FORCE: 
+
+
+ #OVERLAP    FORCE#
+ -------------------------------------------------------------------------
+     Atoms              Force_x              Force_y              Force_z 
+ -------------------------------------------------------------------------
+       Ba1         0.0954573324         0.0955510594         0.0957492170 
+       Ba2         0.0686841272         0.0687062265        -0.0499170443 
+       Ba3         0.0051624028         0.0051759507         0.0036455232 
+       Ba4         0.0687595691        -0.0498565186         0.0686831721 
+       Ba5         0.0376819574        -0.0242243429        -0.0239311519 
+       Ba6         0.0060124101        -0.0075449174         0.0028398500 
+       Ba7         0.0052524674         0.0037306871         0.0052794886 
+       Ba8         0.0062046868         0.0028747103        -0.0074685301 
+       Ba9        -0.0014795356         0.0029818273         0.0030250879 
+      Ba10        -0.0497989652         0.0686832832         0.0687013501 
+      Ba11        -0.0243578073         0.0377222664        -0.0239813450 
+      Ba12        -0.0074650031         0.0060149877         0.0027735274 
+      Ba13        -0.0242676404        -0.0242629919         0.0376876066 
+      Ba14         0.0038712913         0.0037646119         0.0037779890 
+      Ba15        -0.0087807053        -0.0086559544         0.0020333519 
+      Ba16        -0.0073879490         0.0027852408         0.0060777453 
+      Ba17        -0.0085701480         0.0019213257        -0.0086509095 
+      Ba18         0.0015110614         0.0029170500         0.0029679406 
+      Ba19         0.0037083563         0.0052863368         0.0052603801 
+      Ba20         0.0028921388         0.0061265863        -0.0074320400 
+      Ba21         0.0030195939        -0.0013757252         0.0029610859 
+      Ba22         0.0028999880        -0.0075015997         0.0060582876 
+      Ba23         0.0020191904        -0.0085556017        -0.0086351042 
+      Ba24         0.0029170595         0.0014817595         0.0029446764 
+      Ba25         0.0029659582         0.0028899685        -0.0012914520 
+      Ba26         0.0029430227         0.0029751257         0.0014897170 
+      Ba27         0.0027027495         0.0026478669         0.0027149531 
+       Ti1        -0.6847166757        -0.6846581609        -0.6844861709 
+       Ti2        -0.0217878426        -0.0218539806         1.1170092640 
+       Ti3        -0.0224539596        -0.0225556580        -0.6742728331 
+       Ti4        -0.0218158340         1.1171133379        -0.0219751452 
+       Ti5        -0.0085691072         0.0321047605         0.0322864767 
+       Ti6        -0.0082904728        -0.0210852816        -0.0129392021 
+       Ti7        -0.0222835836        -0.6740320437        -0.0222404669 
+       Ti8        -0.0082435030        -0.0131279591        -0.0210523651 
+       Ti9        -0.0081227441         0.0410139881         0.0408775824 
+      Ti10         1.1168763542        -0.0220383024        -0.0218951943 
+      Ti11         0.0324906991        -0.0083404335         0.0323187533 
+      Ti12        -0.0211435819        -0.0082817845        -0.0130884274 
+      Ti13         0.0325272801         0.0323819222        -0.0085325752 
+      Ti14         0.0229804145         0.0225684920         0.0233389907 
+      Ti15         0.0090691483         0.0092750375        -0.0074787165 
+      Ti16        -0.0212276865        -0.0126945535        -0.0085136010 
+      Ti17         0.0092052326        -0.0072080056         0.0089987719 
+      Ti18        -0.0033968127         0.0052488906         0.0054961460 
+      Ti19        -0.6740065358        -0.0222854152        -0.0221886194 
+      Ti20        -0.0130424746        -0.0082356633        -0.0211345873 
+      Ti21         0.0410246648        -0.0081590418         0.0409955798 
+      Ti22        -0.0128361662        -0.0211159404        -0.0084990674 
+      Ti23        -0.0072647262         0.0091917238         0.0090331856 
+      Ti24         0.0054142110        -0.0034696614         0.0053519679 
+      Ti25         0.0408176333         0.0410696184        -0.0080608744 
+      Ti26         0.0051651452         0.0053411289        -0.0035668007 
+      Ti27         0.0164415927         0.0164695789         0.0165037116 
+        O1         0.0344709377         0.0344329274         2.3798493160 
+        O2         0.0342803779         2.3797466292         0.0343942379 
+        O3         2.3797960995         0.0342789102         0.0343611431 
+        O4         0.0241803778         0.0239946660        -2.1223353793 
+        O5         0.0080364984        -0.0100390372        -0.0126768072 
+        O6        -0.0101221429         0.0080551179        -0.0126525424 
+        O7         0.0073052741         0.0073951410        -0.0681290390 
+        O8         0.0077124654        -0.0934510258        -0.0614700932 
+        O9        -0.0934405731         0.0077146883        -0.0614882465 
+       O10         0.0079800934        -0.0127385312        -0.0100295251 
+       O11         0.0240424521        -2.1223110535         0.0239202639 
+       O12        -0.0102160466        -0.0126888757         0.0079514762 
+       O13         0.0082504422        -0.0161794110         0.0343567744 
+       O14         0.0082378497         0.0344756470        -0.0161830039 
+       O15         0.0077540210        -0.0146191190        -0.0148075619 
+       O16         0.0038627766         0.0015283898        -0.0219681990 
+       O17         0.0079493051         0.1185466038        -0.0583686240 
+       O18         0.0017437256        -0.0069008544         0.0074585739 
+       O19         0.0077133280        -0.0615484620        -0.0936134948 
+       O20         0.0073137724        -0.0683684406         0.0073295596 
+       O21        -0.0934179693        -0.0614973720         0.0076726555 
+       O22         0.0079401834        -0.0583217169         0.1183601439 
+       O23         0.0038460647        -0.0215758810         0.0016191226 
+       O24         0.0018547989         0.0074740899        -0.0068620401 
+       O25         0.0038742189        -0.0099146030        -0.0219571034 
+       O26         0.0037776052        -0.0218407783        -0.0098862165 
+       O27        -0.0044575259        -0.0003489893        -0.0004272129 
+       O28        -0.0127219760         0.0079583085        -0.0100456939 
+       O29        -0.0126066375        -0.0101811103         0.0079286634 
+       O30        -2.1222973411         0.0240395063         0.0239397756 
+       O31        -0.0161665325         0.0082679900         0.0343945608 
+       O32        -0.0145864946         0.0076951774        -0.0147499630 
+       O33         0.0339981650         0.0082288699        -0.0161951362 
+       O34         0.0016444219         0.0039120983        -0.0219394470 
+       O35        -0.0069110001         0.0017974358         0.0074138509 
+       O36         0.1185432364         0.0080057867        -0.0583512846 
+       O37        -0.0146873803        -0.0146888688         0.0077601546 
+       O38        -0.0161710030         0.0341019439         0.0082670589 
+       O39         0.0339671659        -0.0162335372         0.0083233207 
+       O40        -0.0239174463        -0.0238504796         0.0020563336 
+       O41        -0.0238371849         0.0024611987        -0.0238908276 
+       O42         0.0022247409        -0.0238383532        -0.0237943134 
+       O43        -0.0024598185        -0.0023518657        -0.0075349829 
+       O44        -0.0159138134         0.0077816402         0.0165363842 
+       O45         0.0079734781        -0.0159312691         0.0165085647 
+       O46        -0.0068733895         0.0073297271         0.0016895687 
+       O47         0.0015060137        -0.0218541143         0.0037508850 
+       O48         0.1185460559        -0.0584162318         0.0079195218 
+       O49        -0.0158328967         0.0164406862         0.0080433051 
+       O50        -0.0024860707        -0.0070044859        -0.0024611852 
+       O51         0.0077690297         0.0165581858        -0.0158081409 
+       O52         0.0000031404        -0.0010728758        -0.0069730820 
+       O53        -0.0000148840        -0.0071547531        -0.0010840554 
+       O54         0.0136953945         0.0088251247         0.0087701397 
+       O55        -0.0614776213         0.0077145171        -0.0935822052 
+       O56        -0.0614914644        -0.0934289711         0.0077023655 
+       O57        -0.0683354881         0.0073462353         0.0073369163 
+       O58        -0.0582918717         0.0079156212         0.1183589952 
+       O59         0.0074558768         0.0017471654        -0.0069000576 
+       O60        -0.0220493528         0.0038230604         0.0015815523 
+       O61        -0.0099138169         0.0038636558        -0.0218737315 
+       O62        -0.0004403085        -0.0043899378        -0.0004676469 
+       O63        -0.0218411600         0.0037667920        -0.0099702699 
+       O64         0.0073571931        -0.0068477966         0.0016986824 
+       O65        -0.0583439753         0.1185054366         0.0079493775 
+       O66        -0.0220169090         0.0015084721         0.0038483766 
+       O67         0.0164789545        -0.0159040664         0.0079808349 
+       O68         0.0165966282         0.0077654310        -0.0158424340 
+       O69        -0.0071942340        -0.0025008941        -0.0024925610 
+       O70        -0.0011103892        -0.0000058178        -0.0069412177 
+       O71         0.0087851683         0.0137033894         0.0087348313 
+       O72        -0.0069431590        -0.0000297123        -0.0010418491 
+       O73        -0.0004003776        -0.0005367152        -0.0042360021 
+       O74        -0.0099024323        -0.0218961354         0.0037645715 
+       O75        -0.0219268038        -0.0098621034         0.0037763056 
+       O76         0.0088331802         0.0087424813         0.0136151612 
+       O77        -0.0009595154        -0.0071889594         0.0000088000 
+       O78        -0.0071686209        -0.0009707699         0.0000442656 
+       O79        -0.0034412224        -0.0035384237        -0.0066379681 
+       O80        -0.0034690529        -0.0068157832        -0.0034679652 
+       O81        -0.0068128884        -0.0035063777        -0.0034884370 
+ -------------------------------------------------------------------------
+
+ #TVNL_DPHI  force#
+ -------------------------------------------------------------------------
+     Atoms              Force_x              Force_y              Force_z 
+ -------------------------------------------------------------------------
+       Ba1         0.1101260609         0.1101739575         0.1100927825 
+       Ba2         0.2555480903         0.2556574136        -0.0419174265 
+       Ba3        -0.0218412190        -0.0218151651        -0.0423934760 
+       Ba4         0.2554978910        -0.0418761548         0.2556316608 
+       Ba5         0.4110175739        -0.1909403453        -0.1909217339 
+       Ba6        -0.0132539990         0.0332176671        -0.0427699100 
+       Ba7        -0.0217160812        -0.0424080750        -0.0217744825 
+       Ba8        -0.0133165245        -0.0428511750         0.0333459047 
+       Ba9        -0.0005837413        -0.0148105451        -0.0148216897 
+      Ba10        -0.0418862275         0.2555356285         0.2555424882 
+      Ba11        -0.1909285197         0.4110986401        -0.1909446353 
+      Ba12         0.0331588934        -0.0133059848        -0.0428004824 
+      Ba13        -0.1909414486        -0.1909119897         0.4110855288 
+      Ba14        -0.3532913471        -0.3532728872        -0.3534344297 
+      Ba15         0.0248073441         0.0248381218        -0.0433680144 
+      Ba16         0.0333376396        -0.0428284596        -0.0133277483 
+      Ba17         0.0251186451        -0.0432087112         0.0247191137 
+      Ba18         0.0073694836        -0.0149905821        -0.0148479571 
+      Ba19        -0.0423832952        -0.0218089450        -0.0217425637 
+      Ba20        -0.0428577695        -0.0133088945         0.0333612448 
+      Ba21        -0.0147842121        -0.0005661186        -0.0148117724 
+      Ba22        -0.0429051278         0.0333262535        -0.0133664472 
+      Ba23        -0.0432840840         0.0249950008         0.0247262359 
+      Ba24        -0.0148326353         0.0073246222        -0.0148707128 
+      Ba25        -0.0148251324        -0.0148382007        -0.0005070299 
+      Ba26        -0.0147967893        -0.0147588324         0.0072825799 
+      Ba27        -0.0099551438        -0.0100831139        -0.0099924963 
+       Ti1        -1.3944636410        -1.3944911190        -1.3946398924 
+       Ti2         0.0441859731         0.0438247653         1.0636477426 
+       Ti3         0.0421563214         0.0422797685        -2.2904707472 
+       Ti4         0.0439744989         1.0637556542         0.0435855863 
+       Ti5         0.0229377553        -0.0703864048        -0.0701690968 
+       Ti6         0.0227906850         0.0453392951         0.0449741288 
+       Ti7         0.0419668924        -2.2903376703         0.0421808069 
+       Ti8         0.0228095344         0.0450420103         0.0455878223 
+       Ti9         0.0226726794        -0.0710291923        -0.0710495745 
+      Ti10         1.0638324156         0.0439692077         0.0435215242 
+      Ti11        -0.0698879274         0.0229696097        -0.0702230376 
+      Ti12         0.0454786814         0.0227444664         0.0448747592 
+      Ti13        -0.0699642256        -0.0701753638         0.0228960683 
+      Ti14        -0.0400089744        -0.0400331973        -0.0396825603 
+      Ti15        -0.0176596577        -0.0174314170         0.0143460057 
+      Ti16         0.0455621538         0.0447010337         0.0226361180 
+      Ti17        -0.0172924095         0.0143199964        -0.0176817028 
+      Ti18         0.0032276098        -0.0066618255        -0.0068312414 
+      Ti19        -2.2902751335         0.0419280281         0.0422001994 
+      Ti20         0.0451442010         0.0227515028         0.0455230447 
+      Ti21        -0.0710715083         0.0227496560        -0.0711205547 
+      Ti22         0.0448550981         0.0453895349         0.0226965576 
+      Ti23         0.0143625401        -0.0174035812        -0.0176730023 
+      Ti24        -0.0067611666         0.0032754630        -0.0066728432 
+      Ti25        -0.0709427310        -0.0711105155         0.0225826927 
+      Ti26        -0.0064695202        -0.0065879354         0.0033223584 
+      Ti27        -0.0263317143        -0.0263198206        -0.0266194325 
+        O1        -0.2964799317        -0.2964882101         3.2384610025 
+        O2        -0.2962766921         3.2383804873        -0.2964802692 
+        O3         3.2383776950        -0.2962793492        -0.2964072758 
+        O4        -0.3858732039        -0.3856483559        -0.1295887760 
+        O5        -0.0184055691        -0.0048925522         0.0683766553 
+        O6        -0.0049407193        -0.0184913597         0.0683481114 
+        O7        -0.0133645291        -0.0134829119         0.2514618379 
+        O8        -0.0175119184         0.2290040252         0.0516675843 
+        O9         0.2289852306        -0.0175169548         0.0517197669 
+       O10        -0.0183506969         0.0683900158        -0.0048845731 
+       O11        -0.3856531169        -0.1296092313        -0.3854001476 
+       O12        -0.0049733522         0.0683593884        -0.0182849947 
+       O13        -0.0192042969         0.0964596139        -0.0485115805 
+       O14        -0.0191535294        -0.0484117973         0.0965533644 
+       O15        -0.0195212592         0.0353237739         0.0355769539 
+       O16        -0.0068470675        -0.0059489857         0.0546643761 
+       O17        -0.0182661880        -0.2839822743         0.0266330210 
+       O18         0.0054890470         0.0149784700        -0.0155770311 
+       O19        -0.0175388905         0.0517860231         0.2288890510 
+       O20        -0.0132926705         0.2513321589        -0.0132763271 
+       O21         0.2289912413         0.0517291041        -0.0174992451 
+       O22        -0.0182485372         0.0265894940        -0.2841901571 
+       O23        -0.0067078008         0.0550086130        -0.0059726410 
+       O24         0.0056670707        -0.0155865823         0.0149355782 
+       O25        -0.0067537020         0.0193051529         0.0539266334 
+       O26        -0.0066009238         0.0540181279         0.0193069279 
+       O27         0.0302169581         0.0037962348         0.0039200525 
+       O28         0.0684125941        -0.0182800062        -0.0050085964 
+       O29         0.0682506577        -0.0049713540        -0.0182392418 
+       O30        -0.1295877512        -0.3856742865        -0.3853956229 
+       O31         0.0964617769        -0.0192400664        -0.0485113340 
+       O32         0.0352972216        -0.0195699491         0.0355311169 
+       O33        -0.0488613379        -0.0191687820         0.0965532663 
+       O34        -0.0060698988        -0.0069392627         0.0547838056 
+       O35         0.0149714070         0.0054510988        -0.0154803333 
+       O36        -0.2839532726        -0.0182416749         0.0266288918 
+       O37         0.0354072242         0.0354515824        -0.0194675698 
+       O38         0.0964291171        -0.0485718059        -0.0192420966 
+       O39        -0.0487733422         0.0965248211        -0.0193366367 
+       O40         0.0568983330         0.0568128852        -0.0019866676 
+       O41         0.0568616664        -0.0016143278         0.0569758728 
+       O42        -0.0018375523         0.0567887944         0.0568194096 
+       O43         0.0028843091         0.0025973308         0.0200460235 
+       O44         0.0355553522        -0.0261968456        -0.0362099751 
+       O45        -0.0260588537         0.0355984931        -0.0361433108 
+       O46         0.0148714330        -0.0152680513         0.0055289549 
+       O47        -0.0059273648         0.0547625114        -0.0066105192 
+       O48        -0.2839552595         0.0266833096        -0.0180981977 
+       O49         0.0355459683        -0.0362836741        -0.0260636352 
+       O50         0.0028403844         0.0204523288         0.0028614614 
+       O51        -0.0262501352        -0.0363975167         0.0354918844 
+       O52        -0.0010863129         0.0038266902         0.0197478701 
+       O53        -0.0010687776         0.0197708449         0.0039267507 
+       O54        -0.0507392732        -0.0161724642        -0.0160589364 
+       O55         0.0517130428        -0.0175267715         0.2288605181 
+       O56         0.0517149493         0.2288734348        -0.0175497373 
+       O57         0.2513804646        -0.0132963672        -0.0132746548 
+       O58         0.0265888527        -0.0182440172        -0.2841645466 
+       O59        -0.0155775327         0.0055708031         0.0150116352 
+       O60         0.0546734907        -0.0067162853        -0.0059586582 
+       O61         0.0193801733        -0.0067218518         0.0539000660 
+       O62         0.0039086088         0.0301739690         0.0039642507 
+       O63         0.0539780939        -0.0065762984         0.0194903881 
+       O64        -0.0153555929         0.0148355063         0.0054617172 
+       O65         0.0265940060        -0.2839564859        -0.0181894325 
+       O66         0.0545862178        -0.0058920409        -0.0067152898 
+       O67        -0.0362367238         0.0356034824        -0.0260435988 
+       O68        -0.0364399318        -0.0261564535         0.0355124068 
+       O69         0.0202830601         0.0028585701         0.0029002050 
+       O70         0.0038841040        -0.0010985591         0.0198096740 
+       O71        -0.0161264814        -0.0506937351        -0.0160121854 
+       O72         0.0198889443        -0.0010683198         0.0038221779 
+       O73         0.0037444389         0.0040521156         0.0302518565 
+       O74         0.0193347643         0.0539922903        -0.0065754026 
+       O75         0.0539384503         0.0193248418        -0.0066023783 
+       O76        -0.0162165147        -0.0160263713        -0.0507242297 
+       O77         0.0036392014         0.0195903289        -0.0010740255 
+       O78         0.0196141621         0.0036428971        -0.0011292407 
+       O79         0.0074066811         0.0075542934         0.0196577167 
+       O80         0.0074608184         0.0195425892         0.0075030334 
+       O81         0.0195325370         0.0074506185         0.0075409411 
+ -------------------------------------------------------------------------
+
+ #VNL_DBETA  force#
+ -------------------------------------------------------------------------
+     Atoms              Force_x              Force_y              Force_z 
+ -------------------------------------------------------------------------
+       Ba1        -0.0132032783        -0.0131718339        -0.0131511378 
+       Ba2         0.0210246401         0.0210777586         0.0061732237 
+       Ba3        -0.0001973189        -0.0001970695         0.0004497628 
+       Ba4         0.0209977973         0.0062047594         0.0210340659 
+       Ba5         0.0583120035        -0.0292604249        -0.0292868021 
+       Ba6        -0.0005101937        -0.0002340496         0.0002109607 
+       Ba7        -0.0001917539         0.0004702274        -0.0001965622 
+       Ba8        -0.0005308436         0.0002006982        -0.0002300192 
+       Ba9        -0.0011988220         0.0005009355         0.0004883219 
+      Ba10         0.0061676167         0.0210423059         0.0210124431 
+      Ba11        -0.0292881852         0.0583539685        -0.0292476799 
+      Ba12        -0.0002258008        -0.0005269262         0.0001980151 
+      Ba13        -0.0292766663        -0.0293115904         0.0582915098 
+      Ba14        -0.0676748971        -0.0676965988        -0.0677516513 
+      Ba15         0.0000704648         0.0000622586        -0.0001593481 
+      Ba16        -0.0001662324         0.0002268799        -0.0005288185 
+      Ba17         0.0000950834        -0.0001532828         0.0000360057 
+      Ba18         0.0003826567         0.0004392904         0.0004805369 
+      Ba19         0.0004782406        -0.0001671895        -0.0001693366 
+      Ba20         0.0001880502        -0.0005311593        -0.0001995740 
+      Ba21         0.0005228556        -0.0011668800         0.0004616101 
+      Ba22         0.0002110178        -0.0001825158        -0.0005633565 
+      Ba23        -0.0001623529         0.0001276375         0.0000586401 
+      Ba24         0.0004866817         0.0003918927         0.0005200628 
+      Ba25         0.0005022678         0.0004709308        -0.0012086474 
+      Ba26         0.0004685828         0.0004756453         0.0003934903 
+      Ba27         0.0004889536         0.0004730281         0.0004910011 
+       Ti1         0.0222424434         0.0222712654         0.0222533629 
+       Ti2        -0.0136069994        -0.0136840418         0.2172547874 
+       Ti3        -0.0130123605        -0.0130527261        -0.0500630179 
+       Ti4        -0.0136669438         0.2173861503        -0.0136225214 
+       Ti5        -0.0023303509         0.0005610661         0.0006589759 
+       Ti6        -0.0025178134        -0.0095747276         0.0023439533 
+       Ti7        -0.0129703466        -0.0501839090        -0.0129596391 
+       Ti8        -0.0024637266         0.0022593545        -0.0094977911 
+       Ti9        -0.0026401480         0.0130418059         0.0130119604 
+      Ti10         0.2172920935        -0.0137896771        -0.0136107092 
+      Ti11         0.0007016985        -0.0023395043         0.0006586742 
+      Ti12        -0.0095495278        -0.0024453796         0.0023872838 
+      Ti13         0.0007825212         0.0006835829        -0.0022479357 
+      Ti14         0.0069205293         0.0068493693         0.0070366157 
+      Ti15         0.0036892447         0.0037136058        -0.0030429758 
+      Ti16        -0.0096306370         0.0024464070        -0.0024749223 
+      Ti17         0.0037161382        -0.0031223519         0.0036615057 
+      Ti18         0.0004919479         0.0001256043         0.0000868442 
+      Ti19        -0.0501153193        -0.0129632531        -0.0129657044 
+      Ti20         0.0023372501        -0.0024308157        -0.0095415409 
+      Ti21         0.0130103783        -0.0026486619         0.0130375344 
+      Ti22         0.0024114553        -0.0095882556        -0.0024463598 
+      Ti23        -0.0030439034         0.0036979905         0.0036586569 
+      Ti24         0.0001001151         0.0004470320         0.0000954343 
+      Ti25         0.0129847630         0.0130473409        -0.0026435973 
+      Ti26        -0.0000297231         0.0000371480         0.0003508515 
+      Ti27         0.0031987783         0.0032674218         0.0033131947 
+        O1         0.0129372566         0.0128981761         0.2735254047 
+        O2         0.0128592076         0.2735391305         0.0129075845 
+        O3         0.2734913341         0.0128572324         0.0128855759 
+        O4         0.0164183188         0.0163179178        -0.3682250762 
+        O5         0.0015622132         0.0038989758        -0.0030188711 
+        O6         0.0038896453         0.0015527878        -0.0030084798 
+        O7         0.0013555880         0.0014014160        -0.0309207474 
+        O8         0.0014851969        -0.0225457405        -0.0107910352 
+        O9        -0.0225330400         0.0014802645        -0.0107890986 
+       O10         0.0015505733        -0.0030380536         0.0038960841 
+       O11         0.0163406017        -0.3682614963         0.0163033582 
+       O12         0.0038750089        -0.0030230448         0.0015329681 
+       O13         0.0016662018        -0.0041755962         0.0035854126 
+       O14         0.0016475415         0.0035982682        -0.0041672899 
+       O15         0.0017770747        -0.0020119821        -0.0020680510 
+       O16         0.0004293740         0.0015508374        -0.0063187734 
+       O17         0.0015911869         0.0298101165        -0.0099137431 
+       O18        -0.0012131908        -0.0004062013         0.0004682812 
+       O19         0.0014617183        -0.0108195001        -0.0225391011 
+       O20         0.0013498315        -0.0310154667         0.0013793265 
+       O21        -0.0225072924        -0.0108059603         0.0014397802 
+       O22         0.0015946760        -0.0098857863         0.0296796817 
+       O23         0.0004310356        -0.0061492122         0.0015836013 
+       O24        -0.0011517310         0.0004598961        -0.0003850150 
+       O25         0.0004676403        -0.0024438161        -0.0062905833 
+       O26         0.0004356908        -0.0062330180        -0.0024521572 
+       O27        -0.0043540226        -0.0013465304        -0.0013706213 
+       O28        -0.0030242171         0.0015394781         0.0038383031 
+       O29        -0.0029904886         0.0038826824         0.0015248487 
+       O30        -0.3682250162         0.0163426356         0.0163006631 
+       O31        -0.0041701965         0.0016755504         0.0035993402 
+       O32        -0.0020255419         0.0017490827        -0.0020562393 
+       O33         0.0033789658         0.0016508318        -0.0041718235 
+       O34         0.0015778846         0.0004523036        -0.0062772453 
+       O35        -0.0004109513        -0.0012404611         0.0004427344 
+       O36         0.0297821945         0.0016114730        -0.0099134286 
+       O37        -0.0020336150        -0.0020288801         0.0017946255 
+       O38        -0.0041484518         0.0035343923         0.0016790404 
+       O39         0.0034169334        -0.0041561185         0.0016842002 
+       O40        -0.0031944729        -0.0031716050         0.0000268434 
+       O41        -0.0031768342         0.0001440919        -0.0031853286 
+       O42         0.0000866568        -0.0031618927        -0.0031528818 
+       O43        -0.0005487474        -0.0004955437        -0.0025126313 
+       O44        -0.0014854385         0.0030243143         0.0016219886 
+       O45         0.0031100359        -0.0015031068         0.0015911375 
+       O46        -0.0003741735         0.0004099515        -0.0012102744 
+       O47         0.0015100656        -0.0062753582         0.0004075829 
+       O48         0.0297935319        -0.0099298869         0.0015841942 
+       O49        -0.0014360706         0.0015752095         0.0030768026 
+       O50        -0.0005363683        -0.0023729268        -0.0005533411 
+       O51         0.0029712093         0.0016181415        -0.0014667118 
+       O52         0.0000517212        -0.0002143580        -0.0024097622 
+       O53         0.0000409419        -0.0024137407        -0.0002283600 
+       O54         0.0060263823        -0.0002071746        -0.0002033936 
+       O55        -0.0107945844         0.0014699642        -0.0225526176 
+       O56        -0.0107947559        -0.0225560566         0.0014480540 
+       O57        -0.0309965744         0.0013521143         0.0013682542 
+       O58        -0.0098706420         0.0015661633         0.0297082122 
+       O59         0.0004693478        -0.0011995112        -0.0004063716 
+       O60        -0.0062811810         0.0004168157         0.0015580428 
+       O61        -0.0024528544         0.0004677861        -0.0062996971 
+       O62        -0.0013826176        -0.0043843786        -0.0013944277 
+       O63        -0.0062474529         0.0004377703        -0.0024701125 
+       O64         0.0004240219        -0.0003686202        -0.0012593908 
+       O65        -0.0098909165         0.0298323196         0.0015973287 
+       O66        -0.0063103985         0.0015224110         0.0004353566 
+       O67         0.0015919847        -0.0014938948         0.0031000715 
+       O68         0.0016260182         0.0030289581        -0.0014823828 
+       O69        -0.0024579775        -0.0005508402        -0.0005609921 
+       O70        -0.0002177532         0.0000484082        -0.0024066636 
+       O71        -0.0002328309         0.0060222637        -0.0002194688 
+       O72        -0.0023891611         0.0000263473        -0.0002012177 
+       O73        -0.0013612078        -0.0014213908        -0.0043573189 
+       O74        -0.0024547954        -0.0062335368         0.0004572347 
+       O75        -0.0062535077        -0.0024419556         0.0004365441 
+       O76        -0.0001960456        -0.0002341553         0.0060534294 
+       O77        -0.0001768062        -0.0024592196         0.0000667326 
+       O78        -0.0024283424        -0.0001839317         0.0000745080 
+       O79        -0.0007430831        -0.0007610813        -0.0022447984 
+       O80        -0.0007477202        -0.0023136384        -0.0007421785 
+       O81        -0.0023258669        -0.0007623472        -0.0007650662 
+ -------------------------------------------------------------------------
+
+ #T_VNL      FORCE#
+ -------------------------------------------------------------------------
+     Atoms              Force_x              Force_y              Force_z 
+ -------------------------------------------------------------------------
+       Ba1         0.0969227827         0.0970021236         0.0969416447 
+       Ba2         0.2765727304         0.2767351721        -0.0357442027 
+       Ba3        -0.0220385379        -0.0220122346        -0.0419437131 
+       Ba4         0.2764956883        -0.0356713954         0.2766657266 
+       Ba5         0.4693295774        -0.2202007702        -0.2202085360 
+       Ba6        -0.0137641926         0.0329836175        -0.0425589494 
+       Ba7        -0.0219078351        -0.0419378476        -0.0219710447 
+       Ba8        -0.0138473681        -0.0426504768         0.0331158855 
+       Ba9        -0.0017825633        -0.0143096096        -0.0143333678 
+      Ba10        -0.0357186108         0.2765779344         0.2765549313 
+      Ba11        -0.2202167050         0.4694526086        -0.2201923152 
+      Ba12         0.0329330927        -0.0138329110        -0.0426024673 
+      Ba13        -0.2202181149        -0.2202235800         0.4693770386 
+      Ba14        -0.4209662442        -0.4209694860        -0.4211860810 
+      Ba15         0.0248778089         0.0249003805        -0.0435273625 
+      Ba16         0.0331714072        -0.0426015797        -0.0138565667 
+      Ba17         0.0252137285        -0.0433619940         0.0247551193 
+      Ba18         0.0077521403        -0.0145512916        -0.0143674202 
+      Ba19        -0.0419050546        -0.0219761345        -0.0219119004 
+      Ba20        -0.0426697194        -0.0138400537         0.0331616709 
+      Ba21        -0.0142613565        -0.0017329987        -0.0143501623 
+      Ba22        -0.0426941099         0.0331437377        -0.0139298037 
+      Ba23        -0.0434464369         0.0251226382         0.0247848760 
+      Ba24        -0.0143459536         0.0077165148        -0.0143506500 
+      Ba25        -0.0143228646        -0.0143672699        -0.0017156774 
+      Ba26        -0.0143282065        -0.0142831871         0.0076760702 
+      Ba27        -0.0094661902        -0.0096100858        -0.0095014952 
+       Ti1        -1.3722211977        -1.3722198537        -1.3723865295 
+       Ti2         0.0305789737         0.0301407235         1.2809025300 
+       Ti3         0.0291439609         0.0292270424        -2.3405337651 
+       Ti4         0.0303075551         1.2811418044         0.0299630649 
+       Ti5         0.0206074044        -0.0698253388        -0.0695101209 
+       Ti6         0.0202728715         0.0357645675         0.0473180821 
+       Ti7         0.0289965459        -2.3405215792         0.0292211678 
+       Ti8         0.0203458078         0.0473013647         0.0360900313 
+       Ti9         0.0200325314        -0.0579873864        -0.0580376141 
+      Ti10         1.2811245091         0.0301795306         0.0299108151 
+      Ti11        -0.0691862290         0.0206301053        -0.0695643634 
+      Ti12         0.0359291537         0.0202990868         0.0472620430 
+      Ti13        -0.0691817044        -0.0694917808         0.0206481326 
+      Ti14        -0.0330884451        -0.0331838280        -0.0326459446 
+      Ti15        -0.0139704129        -0.0137178113         0.0113030299 
+      Ti16         0.0359315168         0.0471474407         0.0201611957 
+      Ti17        -0.0135762713         0.0111976445        -0.0140201971 
+      Ti18         0.0037195578        -0.0065362212        -0.0067443971 
+      Ti19        -2.3403904528         0.0289647751         0.0292344950 
+      Ti20         0.0474814511         0.0203206870         0.0359815038 
+      Ti21        -0.0580611300         0.0201009941        -0.0580830203 
+      Ti22         0.0472665533         0.0358012794         0.0202501978 
+      Ti23         0.0113186367        -0.0137055907        -0.0140143454 
+      Ti24        -0.0066610515         0.0037224950        -0.0065774089 
+      Ti25        -0.0579579679        -0.0580631746         0.0199390954 
+      Ti26        -0.0064992433        -0.0065507875         0.0036732098 
+      Ti27        -0.0231329360        -0.0230523989        -0.0233062378 
+        O1        -0.2835426751        -0.2835900341         3.5119864073 
+        O2        -0.2834174845         3.5119196178        -0.2835726847 
+        O3         3.5118690291        -0.2834221168        -0.2835216999 
+        O4        -0.3694548851        -0.3693304381        -0.4978138522 
+        O5        -0.0168433558        -0.0009935764         0.0653577842 
+        O6        -0.0010510740        -0.0169385718         0.0653396315 
+        O7        -0.0120089410        -0.0120814959         0.2205410905 
+        O8        -0.0160267214         0.2064582847         0.0408765491 
+        O9         0.2064521906        -0.0160366904         0.0409306683 
+       O10        -0.0168001236         0.0653519622        -0.0009884890 
+       O11        -0.3693125153        -0.4978707275        -0.3690967895 
+       O12        -0.0010983433         0.0653363437        -0.0167520267 
+       O13        -0.0175380951         0.0922840177        -0.0449261679 
+       O14        -0.0175059879        -0.0448135292         0.0923860745 
+       O15        -0.0177441845         0.0333117918         0.0335089028 
+       O16        -0.0064176935        -0.0043981483         0.0483456027 
+       O17        -0.0166750011        -0.2541721578         0.0167192780 
+       O18         0.0042758562         0.0145722688        -0.0151087499 
+       O19        -0.0160771722         0.0409665230         0.2063499498 
+       O20        -0.0119428390         0.2203166922        -0.0118970006 
+       O21         0.2064839489         0.0409231439        -0.0160594649 
+       O22        -0.0166538612         0.0167037078        -0.2545104753 
+       O23        -0.0062767651         0.0488594008        -0.0043890396 
+       O24         0.0045153397        -0.0151266862         0.0145505632 
+       O25        -0.0062860618         0.0168613368         0.0476360501 
+       O26        -0.0061652330         0.0477851099         0.0168547707 
+       O27         0.0258629356         0.0024497045         0.0025494312 
+       O28         0.0653883770        -0.0167405281        -0.0011702933 
+       O29         0.0652601691        -0.0010886716        -0.0167143931 
+       O30        -0.4978127674        -0.3693316509        -0.3690949598 
+       O31         0.0922915804        -0.0175645161        -0.0449119938 
+       O32         0.0332716797        -0.0178208664         0.0334748776 
+       O33        -0.0454823721        -0.0175179502         0.0923814428 
+       O34        -0.0044920142        -0.0064869590         0.0485065604 
+       O35         0.0145604556         0.0042106377        -0.0150375989 
+       O36        -0.2541710781        -0.0166302019         0.0167154632 
+       O37         0.0333736093         0.0334227023        -0.0176729442 
+       O38         0.0922806652        -0.0450374137        -0.0175630561 
+       O39        -0.0453564088         0.0923687026        -0.0176524365 
+       O40         0.0537038601         0.0536412802        -0.0019598242 
+       O41         0.0536848323        -0.0014702360         0.0537905442 
+       O42        -0.0017508955         0.0536269017         0.0536665278 
+       O43         0.0023355617         0.0021017871         0.0175333923 
+       O44         0.0340699137        -0.0231725312        -0.0345879864 
+       O45        -0.0229488178         0.0340953863        -0.0345521732 
+       O46         0.0144972595        -0.0148580998         0.0043186804 
+       O47        -0.0044172992         0.0484871532        -0.0062029363 
+       O48        -0.2541617276         0.0167534226        -0.0165140035 
+       O49         0.0341098977        -0.0347084647        -0.0229868326 
+       O50         0.0023040162         0.0180794020         0.0023081203 
+       O51        -0.0232789259        -0.0347793751         0.0340251726 
+       O52        -0.0010345917         0.0036123322         0.0173381079 
+       O53        -0.0010278358         0.0173571042         0.0036983907 
+       O54        -0.0447128909        -0.0163796387        -0.0162623300 
+       O55         0.0409184585        -0.0160568073         0.2063079005 
+       O56         0.0409201934         0.2063173781        -0.0161016833 
+       O57         0.2203838902        -0.0119442529        -0.0119064006 
+       O58         0.0167182108        -0.0166778539        -0.2544563344 
+       O59        -0.0151081849         0.0043712919         0.0146052635 
+       O60         0.0483923097        -0.0062994696        -0.0044006154 
+       O61         0.0169273189        -0.0062540658         0.0476003689 
+       O62         0.0025259912         0.0257895904         0.0025698230 
+       O63         0.0477306410        -0.0061385281         0.0170202756 
+       O64        -0.0149315710         0.0144668861         0.0042023264 
+       O65         0.0167030894        -0.2541241664        -0.0165921039 
+       O66         0.0482758193        -0.0043696299        -0.0062799332 
+       O67        -0.0346447391         0.0341095876        -0.0229435273 
+       O68        -0.0348139136        -0.0231274954         0.0340300240 
+       O69         0.0178250826         0.0023077299         0.0023392128 
+       O70         0.0036663508        -0.0010501509         0.0174030104 
+       O71        -0.0163593123        -0.0446714714        -0.0162316542 
+       O72         0.0174997833        -0.0010419725         0.0036209602 
+       O73         0.0023832312         0.0026307248         0.0258945376 
+       O74         0.0168799689         0.0477587535        -0.0061181678 
+       O75         0.0476849426         0.0168828862        -0.0061658342 
+       O76        -0.0164125603        -0.0162605266        -0.0446708003 
+       O77         0.0034623953         0.0171311093        -0.0010072929 
+       O78         0.0171858197         0.0034589655        -0.0010547327 
+       O79         0.0066635980         0.0067932121         0.0174129183 
+       O80         0.0067130982         0.0172289508         0.0067608549 
+       O81         0.0172066700         0.0066882713         0.0067758749 
+ -------------------------------------------------------------------------
+
+ #VL_dPHI    FORCE#
+ -------------------------------------------------------------------------
+     Atoms              Force_x              Force_y              Force_z 
+ -------------------------------------------------------------------------
+       Ba1        -0.1189041234        -0.1190364003        -0.1191669031 
+       Ba2        -0.2099156378        -0.2100616166         0.0459690395 
+       Ba3         0.0052139843         0.0051552986         0.0180016477 
+       Ba4        -0.2099269315         0.0458546121        -0.2100246010 
+       Ba5        -0.3095045737         0.1436149591         0.1433954727 
+       Ba6        -0.0002925501        -0.0083021267         0.0190994148 
+       Ba7         0.0049962558         0.0178989167         0.0050412051 
+       Ba8        -0.0004473419         0.0191570505        -0.0085192303 
+       Ba9         0.0013903270         0.0051279390         0.0051190313 
+      Ba10         0.0458210836        -0.2099347219        -0.2099658015 
+      Ba11         0.1437637803        -0.3096431592         0.1434013485 
+      Ba12        -0.0083335561        -0.0002430738         0.0191949506 
+      Ba13         0.1436800788         0.1436725288        -0.3095183304 
+      Ba14         0.2530625250         0.2531577010         0.2533121473 
+      Ba15        -0.0026149546        -0.0027523693         0.0204822947 
+      Ba16        -0.0086139338         0.0191818162        -0.0003279982 
+      Ba17        -0.0030457362         0.0205114625        -0.0026696548 
+      Ba18        -0.0041640216         0.0053643912         0.0051360553 
+      Ba19         0.0178811986         0.0050220579         0.0049826636 
+      Ba20         0.0191499291        -0.0003584333        -0.0085930914 
+      Ba21         0.0050952209         0.0012608364         0.0051852649 
+      Ba22         0.0191604367        -0.0084752150        -0.0002412053 
+      Ba23         0.0204935331        -0.0030268966        -0.0026909010 
+      Ba24         0.0052191393        -0.0040813515         0.0051380153 
+      Ba25         0.0052119507         0.0053065027         0.0011389200 
+      Ba26         0.0051123438         0.0050567300        -0.0041116247 
+      Ba27         0.0024663087         0.0026198879         0.0024863571 
+       Ti1         1.9625046954         1.9624732946         1.9624809721 
+       Ti2         0.0010540223         0.0014341484        -2.3620507618 
+       Ti3         0.0036289776         0.0036636888         2.7986245119 
+       Ti4         0.0012953190        -2.3623206419         0.0016755579 
+       Ti5        -0.0062921946         0.0141169132         0.0137022832 
+       Ti6        -0.0063360983        -0.0107235507        -0.0219229683 
+       Ti7         0.0035758952         2.7984714232         0.0033633327 
+       Ti8        -0.0063759490        -0.0217638254        -0.0110260066 
+       Ti9        -0.0063267486         0.0017826220         0.0019028133 
+      Ti10        -2.3620796679         0.0016032624         0.0016246914 
+      Ti11         0.0132521759        -0.0064911630         0.0137401445 
+      Ti12        -0.0107912130        -0.0063683834        -0.0217375718 
+      Ti13         0.0132097250         0.0136413152        -0.0062773944 
+      Ti14        -0.0024084514        -0.0019651515        -0.0030836262 
+      Ti15        -0.0005105545        -0.0008746449         0.0004724656 
+      Ti16        -0.0107153785        -0.0220249597        -0.0059835052 
+      Ti17        -0.0009947589         0.0003325410        -0.0003872862 
+      Ti18         0.0009025058        -0.0011434810        -0.0011109263 
+      Ti19         2.7983122040         0.0036017953         0.0033068915 
+      Ti20        -0.0220100151        -0.0063709785        -0.0108496513 
+      Ti21         0.0018137573        -0.0063079732         0.0018206800 
+      Ti22        -0.0220487922        -0.0107037525        -0.0060793624 
+      Ti23         0.0003115971        -0.0009033416        -0.0004519533 
+      Ti24        -0.0011821898         0.0009950903        -0.0011251638 
+      Ti25         0.0019369459         0.0017584400        -0.0062866340 
+      Ti26        -0.0010613108        -0.0012342580         0.0011550947 
+      Ti27        -0.0021063377        -0.0021820548        -0.0020436424 
+        O1         1.0390457439         1.0386391393        -3.0344067832 
+        O2         1.0380403973        -3.0338495912         1.0389186091 
+        O3        -3.0340351182         1.0381203334         1.0386243049 
+        O4         1.2064217959         1.2057355422        -2.1174282993 
+        O5         0.0811639943         0.0843171125        -0.3212310745 
+        O6         0.0842733580         0.0813098345        -0.3211819011 
+        O7         0.0520345198         0.0524127106        -0.6494644312 
+        O8         0.0779390745        -0.3982517050        -0.1607290003 
+        O9        -0.3984260590         0.0780046091        -0.1608032251 
+       O10         0.0811173070        -0.3212259528         0.0840856877 
+       O11         1.2054219460        -2.1171961448         1.2050266419 
+       O12         0.0842099301        -0.3211784037         0.0808151039 
+       O13         0.0841374451        -0.4695826207         0.0153534838 
+       O14         0.0840746944         0.0151946475        -0.4695251285 
+       O15         0.0369382713        -0.1513499240        -0.1518669721 
+       O16         0.0267528109         0.0184566594        -0.1055777346 
+       O17         0.0808241804         0.4978450294        -0.0203421331 
+       O18        -0.0200484779        -0.0646978062         0.0675478189 
+       O19         0.0780025917        -0.1610940753        -0.3981798523 
+       O20         0.0517930459        -0.6494595796         0.0517189654 
+       O21        -0.3983909354        -0.1609025142         0.0779554041 
+       O22         0.0807853386        -0.0202869005         0.4978759625 
+       O23         0.0262797566        -0.1057020237         0.0190030789 
+       O24        -0.0201216341         0.0676607218        -0.0646119813 
+       O25         0.0262556483        -0.0716252980        -0.1039277720 
+       O26         0.0260987876        -0.1041740250        -0.0717648949 
+       O27        -0.0754445673        -0.0158920450        -0.0161996190 
+       O28        -0.3211446605         0.0809899838         0.0837768178 
+       O29        -0.3209212501         0.0841633950         0.0807305614 
+       O30        -2.1173548424         1.2055250632         1.2050288179 
+       O31        -0.4696624603         0.0841257626         0.0151817191 
+       O32        -0.1513536846         0.0370075564        -0.1517810177 
+       O33         0.0152281366         0.0841946236        -0.4695868848 
+       O34         0.0187087759         0.0268750019        -0.1059999753 
+       O35        -0.0645235260        -0.0199435973         0.0672729411 
+       O36         0.4976510795         0.0808051344        -0.0202181650 
+       O37        -0.1517129226        -0.1516757856         0.0368734135 
+       O38        -0.4692306997         0.0152334556         0.0843928529 
+       O39         0.0150533489        -0.4695266719         0.0843869507 
+       O40        -0.2304006817        -0.2301551569         0.0036464804 
+       O41        -0.2305223144         0.0033713377        -0.2304532683 
+       O42         0.0036446328        -0.2302506662        -0.2302219666 
+       O43        -0.0109196730        -0.0102435179        -0.0428626776 
+       O44        -0.1392785216         0.0599264880         0.1428247769 
+       O45         0.0599872400        -0.1394864378         0.1424559747 
+       O46        -0.0642268864         0.0668598398        -0.0200171219 
+       O47         0.0183905233        -0.1056528940         0.0262823234 
+       O48         0.4978550340        -0.0205607954         0.0805306922 
+       O49        -0.1391049627         0.1428119616         0.0597093964 
+       O50        -0.0105570836        -0.0429579964        -0.0106246987 
+       O51         0.0600710010         0.1428676481        -0.1390440331 
+       O52         0.0041168332        -0.0165006676        -0.0423429246 
+       O53         0.0038692491        -0.0422345782        -0.0166731670 
+       O54         0.1154303507         0.0560938196         0.0559893007 
+       O55        -0.1609152995         0.0780099020        -0.3982080204 
+       O56        -0.1609763478        -0.3983721573         0.0779247660 
+       O57        -0.6496250945         0.0517105261         0.0516992129 
+       O58        -0.0201499816         0.0807640535         0.4978236722 
+       O59         0.0676871049        -0.0200226953        -0.0648652913 
+       O60        -0.1053888859         0.0262234391         0.0187028860 
+       O61        -0.0719176174         0.0261921941        -0.1038899713 
+       O62        -0.0163136172        -0.0754144622        -0.0161966790 
+       O63        -0.1041501740         0.0260988099        -0.0719241741 
+       O64         0.0671478699        -0.0640515919        -0.0199713611 
+       O65        -0.0202635917         0.4977466150         0.0806823220 
+       O66        -0.1054838688         0.0182275900         0.0265130603 
+       O67         0.1426553713        -0.1393649175         0.0597039439 
+       O68         0.1430042558         0.0599667485        -0.1391162202 
+       O69        -0.0430944934        -0.0106497144        -0.0107352610 
+       O70        -0.0165220681         0.0041425804        -0.0422626062 
+       O71         0.0559999063         0.1154656733         0.0558415699 
+       O72        -0.0425177709         0.0038462987        -0.0164088099 
+       O73        -0.0155721413        -0.0165645396        -0.0757436506 
+       O74        -0.0717845292        -0.1043111995         0.0260604919 
+       O75        -0.1038641117        -0.0717009736         0.0258602515 
+       O76         0.0561804173         0.0557246020         0.1155227259 
+       O77        -0.0161116354        -0.0419477541         0.0043392827 
+       O78        -0.0418663309        -0.0161013164         0.0043776119 
+       O79        -0.0302278403        -0.0306506113        -0.0417591083 
+       O80        -0.0304151433        -0.0417671443        -0.0305208933 
+       O81        -0.0416902135        -0.0304054413        -0.0305895146 
+ -------------------------------------------------------------------------
+
+ #VL_dVL     FORCE#
+ -------------------------------------------------------------------------
+     Atoms              Force_x              Force_y              Force_z 
+ -------------------------------------------------------------------------
+       Ba1       -10.4281808093       -10.4281776776       -10.4281863576 
+       Ba2        -6.1991475497        -6.1991444482        10.1151751741 
+       Ba3         0.5715581832         0.5715591089        -1.0722497389 
+       Ba4        -6.1991578698        10.1151622337        -6.1991445688 
+       Ba5        -1.5382331260         5.7196282358         5.7196044851 
+       Ba6         0.8466949756        -0.1726146998        -1.1039896567 
+       Ba7         0.5715590500        -1.0722587330         0.5715448331 
+       Ba8         0.8466977689        -1.1039917521        -0.1725983795 
+       Ba9         0.1716482679        -0.4079905346        -0.4080031876 
+      Ba10        10.1151665216        -6.1991514453        -6.1991432043 
+      Ba11         5.7196312289        -1.5382293822         5.7196079993 
+      Ba12        -0.1726183639         0.8467000656        -1.1039879698 
+      Ba13         5.7196281431         5.7196215998        -1.5382348262 
+      Ba14         0.8587828460         0.8587935174         0.8587877415 
+      Ba15        -0.4414416252        -0.4414541150        -1.1370091400 
+      Ba16        -0.1726062911        -1.1039865815         0.8466867154 
+      Ba17        -0.4414644475        -1.1370014876        -0.4414462156 
+      Ba18         0.0628789293        -0.4148524130        -0.4148615807 
+      Ba19        -1.0722539670         0.5715498844         0.5715625793 
+      Ba20        -1.1039813162         0.8466887141        -0.1726115444 
+      Ba21        -0.4079911473         0.1716522948        -0.4080009898 
+      Ba22        -1.1039850178        -0.1726125436         0.8466898584 
+      Ba23        -1.1370078059        -0.4414631491        -0.4414558125 
+      Ba24        -0.4148575473         0.0628758285        -0.4148578982 
+      Ba25        -0.4080066481        -0.4080092009         0.1716502694 
+      Ba26        -0.4148575570        -0.4148496194         0.0628702802 
+      Ba27        -0.2349885943        -0.2349950414        -0.2349936774 
+       Ti1        25.1236910041        25.1236852577        25.1236412085 
+       Ti2         1.7869761495         1.7870167085       -21.9837474455 
+       Ti3         1.6352512837         1.6352726850        14.0980640542 
+       Ti4         1.7869733755       -21.9837466000         1.7869842438 
+       Ti5         0.6047598864        -1.1163502877        -1.1163548476 
+       Ti6         0.5807434189         0.2667299626        -0.3652053116 
+       Ti7         1.6352573247        14.0980077508         1.6352522942 
+       Ti8         0.5807076927        -0.3651949145         0.2667317769 
+       Ti9         0.5583479518        -1.6511147594        -1.6511025225 
+      Ti10       -21.9837450532         1.7869591078         1.7869942022 
+      Ti11        -1.1163447111         0.6047557760        -1.1163611371 
+      Ti12         0.2667219505         0.5807334605        -0.3652081096 
+      Ti13        -1.1163437864        -1.1163867616         0.6047096886 
+      Ti14        -0.5920052263        -0.5919912394        -0.5919901684 
+      Ti15        -0.1645467379        -0.1645547883         0.0085447124 
+      Ti16         0.2667262074        -0.3652030277         0.5806837541 
+      Ti17        -0.1645243277         0.0085445144        -0.1645598392 
+      Ti18         0.2396217878        -0.3973866735        -0.3974066400 
+      Ti19        14.0980226960         1.6352487484         1.6352546418 
+      Ti20        -0.3651834952         0.5807114556         0.2667210059 
+      Ti21        -1.6511111157         0.5583326865        -1.6511091645 
+      Ti22        -0.3651778689         0.2667236979         0.5807053500 
+      Ti23         0.0085443686        -0.1645249750        -0.1645209798 
+      Ti24        -0.3973891387         0.2396091979        -0.3974046520 
+      Ti25        -1.6511209494        -1.6510967535         0.5583427016 
+      Ti26        -0.3973764488        -0.3973482242         0.2395883189 
+      Ti27        -0.7813724065        -0.7813667578        -0.7813522468 
+        O1         5.1984252347         5.1988950796       -86.6342169679 
+        O2         5.1995077862       -86.6346226689         5.1986437174 
+        O3       -86.6344304742         5.1994312615         5.1989297733 
+        O4         6.2114850618         6.2122396171        61.9190390521 
+        O5         0.5589306474         2.6428418765         0.3504607144 
+        O6         2.6430020502         0.5588367658         0.3503999323 
+        O7         0.3371779558         0.3367563478        -0.8148749602 
+        O8         0.5205900259         1.4585723344        -2.3108616775 
+        O9         1.4587445770         0.5205293212        -2.3108066203 
+       O10         0.5590057288         0.3505282113         2.6430576757 
+       O11         6.2124974916        61.9188334819         6.2128455153 
+       O12         2.6431801861         0.3504447919         0.5593007156 
+       O13         0.5806076055        -1.0569574982        -2.3810965433 
+       O14         0.5806669151        -2.3811165383        -1.0570722601 
+       O15         0.4176803705        -0.1024352362        -0.1018768362 
+       O16         0.1829946964        -0.3163797354        -0.4089479787 
+       O17         0.5396015033        -1.1883641727        -1.0459306760 
+       O18         0.1475305604         0.3387865213        -0.3916317918 
+       O19         0.5205739366        -2.3104797352         1.4587320204 
+       O20         0.3373663976        -0.8145139051         0.3373914040 
+       O21         1.4586660162        -2.3106883906         0.5206453958 
+       O22         0.5396421810        -1.0460187436        -1.1879545097 
+       O23         0.1833843355        -0.4095808302        -0.3170083771 
+       O24         0.1473137664        -0.3917450737         0.3386754341 
+       O25         0.1782473338        -0.0096814067        -0.3911791365 
+       O26         0.1784234320        -0.3911703297        -0.0095564660 
+       O27        -0.1037395538        -0.8039778617        -0.8036652567 
+       O28         0.3504003873         0.5591131274         2.6435171651 
+       O29         0.3501616814         2.6431835381         0.5593815157 
+       O30        61.9189318536         6.2124073018         6.2128325988 
+       O31        -1.0568933413         0.5806185848        -2.3809668196 
+       O32        -0.1024326777         0.4177232748        -0.1019944445 
+       O33        -2.3802122807         0.5805531045        -1.0570017590 
+       O34        -0.3166846354         0.1828757257        -0.4086857272 
+       O35         0.3386321010         0.1474320491        -0.3913640533 
+       O36        -1.1881648646         0.5395350896        -1.0460680217 
+       O37        -0.1020572666        -0.1021273556         0.4176678979 
+       O38        -1.0573090350        -2.3806634078         0.5803595751 
+       O39        -2.3801336781        -1.0570217837         0.5803729337 
+       O40        -0.3491299028        -0.3494003955        -0.2060745433 
+       O41        -0.3490873675        -0.2065194461        -0.3491586518 
+       O42        -0.2063609970        -0.3493178548        -0.3494022600 
+       O43        -0.1566683425        -0.1572935377        -0.2197496199 
+       O44         0.1090327720         0.0589646060        -0.1601386853 
+       O45         0.0585733077         0.1092478604        -0.1597654565 
+       O46         0.3383524757        -0.3909905694         0.1475067373 
+       O47        -0.3162684687        -0.4090949131         0.1834319942 
+       O48        -1.1883736162        -1.0456914281         0.5398232147 
+       O49         0.1087490699        -0.1599675635         0.0588152054 
+       O50        -0.1569724608        -0.2205252351        -0.1569238520 
+       O51         0.0589281670        -0.1600867815         0.1087326753 
+       O52        -0.0521132925        -0.0241991944        -0.2138731108 
+       O53        -0.0518692921        -0.2138331375        -0.0240661844 
+       O54         0.3050846525        -0.5891408155        -0.5890734600 
+       O55        -2.3106956906         0.5205504480         1.4587674291 
+       O56        -2.3106216472         1.4587863165         0.5206802735 
+       O57        -0.8144263164         0.3374122570         0.3374041617 
+       O58        -1.0461948596         0.5397050117        -1.1879510957 
+       O59        -0.3917655063         0.1474229888         0.3389309375 
+       O60        -0.4091091494         0.1834788953        -0.3166691205 
+       O61        -0.0094395171         0.1782962932        -0.3912669269 
+       O62        -0.8035305230        -0.1037668605        -0.8036405466 
+       O63        -0.3911396967         0.1784119699        -0.0094281166 
+       O64        -0.3912531364         0.3381704468         0.1475589449 
+       O65        -1.0460272977        -1.1882661395         0.5396862336 
+       O66        -0.4089396729        -0.3161485405         0.1831529861 
+       O67        -0.1598865173         0.1090956612         0.0588397873 
+       O68        -0.1602340190         0.0589013581         0.1088264584 
+       O69        -0.2200505460        -0.1568720562        -0.1568119484 
+       O70        -0.0241717321        -0.0521222547        -0.2140321825 
+       O71        -0.5890228115         0.3050167906        -0.5889096071 
+       O72        -0.2138479319        -0.0518219463        -0.0243169517 
+       O73        -0.8041896605        -0.8032490433        -0.1036614531 
+       O74        -0.0095422892        -0.3909728084         0.1784342006 
+       O75        -0.3913059440        -0.0096621328         0.1786602200 
+       O76        -0.5892134916        -0.5887754947         0.3050416219 
+       O77        -0.0245980535        -0.2138951747        -0.0523736008 
+       O78        -0.2140390153        -0.0245962593        -0.0524039006 
+       O79        -0.1248885147        -0.1244816289        -0.2083958407 
+       O80        -0.1247120456        -0.2081125513        -0.1246336806 
+       O81        -0.2081638809        -0.1246671638        -0.1245530321 
+ -------------------------------------------------------------------------
+
+ #EWALD      FORCE#
+ -------------------------------------------------------------------------
+     Atoms              Force_x              Force_y              Force_z 
+ -------------------------------------------------------------------------
+       Ba1        10.3529839751        10.3529839751        10.3529839751 
+       Ba2         5.9591415018         5.9591415018       -10.0468722883 
+       Ba3        -0.5501138122        -0.5501138122         1.1108495877 
+       Ba4         5.9591415018       -10.0468722883         5.9591415018 
+       Ba5         1.1212302208        -5.4786023114        -5.4786023114 
+       Ba6        -0.8305954178         0.1381081984         1.1428243214 
+       Ba7        -0.5501138122         1.1108495877        -0.5501138122 
+       Ba8        -0.8305954178         1.1428243214         0.1381081984 
+       Ba9        -0.1681232219         0.4211559067         0.4211559067 
+      Ba10       -10.0468722883         5.9591415018         5.9591415018 
+      Ba11        -5.4786023114         1.1212302208        -5.4786023114 
+      Ba12         0.1381081984        -0.8305954178         1.1428243214 
+      Ba13        -5.4786023114        -5.4786023114         1.1212302208 
+      Ba14        -0.4303868040        -0.4303868040        -0.4303868040 
+      Ba15         0.4121380023         0.4121380023         1.1761071966 
+      Ba16         0.1381081984         1.1428243214        -0.8305954178 
+      Ba17         0.4121380023         1.1761071966         0.4121380023 
+      Ba18        -0.0740859488         0.4281760108         0.4281760108 
+      Ba19         1.1108495877        -0.5501138122        -0.5501138122 
+      Ba20         1.1428243214        -0.8305954178         0.1381081984 
+      Ba21         0.4211559067        -0.1681232219         0.4211559067 
+      Ba22         1.1428243214         0.1381081984        -0.8305954178 
+      Ba23         1.1761071966         0.4121380023         0.4121380023 
+      Ba24         0.4281760108        -0.0740859488         0.4281760108 
+      Ba25         0.4211559067         0.4211559067        -0.1681232219 
+      Ba26         0.4281760108         0.4281760108        -0.0740859488 
+      Ba27         0.2427576701         0.2427576701         0.2427576701 
+       Ti1       -25.7834458400       -25.7834458400       -25.7834458400 
+       Ti2        -1.8239901190        -1.8239901190        23.3942507761 
+       Ti3        -1.6721574628        -1.6721574628       -14.6659589417 
+       Ti4        -1.8239901190        23.3942507761        -1.8239901190 
+       Ti5        -0.6240243297         1.1761832774         1.1761832774 
+       Ti6        -0.5994434165        -0.3061209359         0.3467304793 
+       Ti7        -1.6721574628       -14.6659589417        -1.6721574628 
+       Ti8        -0.5994434165         0.3467304793        -0.3061209359 
+       Ti9        -0.5766586692         1.7307841819         1.7307841819 
+      Ti10        23.3942507761        -1.8239901190        -1.8239901190 
+      Ti11         1.1761832774        -0.6240243297         1.1761832774 
+      Ti12        -0.3061209359        -0.5994434165         0.3467304793 
+      Ti13         1.1761832774         1.1761832774        -0.6240243297 
+      Ti14         0.6249086149         0.6249086149         0.6249086149 
+      Ti15         0.1803852290         0.1803852290        -0.0204991892 
+      Ti16        -0.3061209359         0.3467304793        -0.5994434165 
+      Ti17         0.1803852290        -0.0204991892         0.1803852290 
+      Ti18        -0.2402789325         0.4019194605         0.4019194605 
+      Ti19       -14.6659589417        -1.6721574628        -1.6721574628 
+      Ti20         0.3467304793        -0.5994434165        -0.3061209359 
+      Ti21         1.7307841819        -0.5766586692         1.7307841819 
+      Ti22         0.3467304793        -0.3061209359        -0.5994434165 
+      Ti23        -0.0204991892         0.1803852290         0.1803852290 
+      Ti24         0.4019194605        -0.2402789325         0.4019194605 
+      Ti25         1.7307841819         1.7307841819        -0.5766586692 
+      Ti26         0.4019194605         0.4019194605        -0.2402789325 
+      Ti27         0.8019297507         0.8019297507         0.8019297507 
+        O1        -5.9243688913        -5.9243688913        86.2758363717 
+        O2        -5.9243688913        86.2758363717        -5.9243688913 
+        O3        86.2758363717        -5.9243688913        -5.9243688913 
+        O4        -7.0123679085        -7.0123679085       -59.6694135148 
+        O5        -0.6220436142        -2.7227569842        -0.1028991781 
+        O6        -2.7227569842        -0.6220436142        -0.1028991781 
+        O7        -0.3774158863        -0.3774158863         1.1909449482 
+        O8        -0.5813363246        -1.2849762757         2.4467397632 
+        O9        -1.2849762757        -0.5813363246         2.4467397632 
+       O10        -0.6220436142        -0.1028991781        -2.7227569842 
+       O11        -7.0123679085       -59.6694135148        -7.0123679085 
+       O12        -2.7227569842        -0.1028991781        -0.6220436142 
+       O13        -0.6458682932         1.4143093512         2.4080168704 
+       O14        -0.6458682932         2.4080168704         1.4143093512 
+       O15        -0.4366426337         0.2190618614         0.2190618614 
+       O16        -0.2038916044         0.3029994576         0.4635414515 
+       O17        -0.6025596092         0.9623617356         1.0768609859 
+       O18        -0.1366564548        -0.2881668487         0.3388296452 
+       O19        -0.5813363246         2.4467397632        -1.2849762757 
+       O20        -0.3774158863         1.1909449482        -0.3774158863 
+       O21        -1.2849762757         2.4467397632        -0.5813363246 
+       O22        -0.6025596092         1.0768609859         0.9623617356 
+       O23        -0.2038916044         0.4635414515         0.3029994576 
+       O24        -0.1366564548         0.3388296452        -0.2881668487 
+       O25        -0.1988178725         0.0647439686         0.4451707164 
+       O26        -0.1988178725         0.4451707164         0.0647439686 
+       O27         0.1436235054         0.8155000995         0.8155000995 
+       O28        -0.1028991781        -0.6220436142        -2.7227569842 
+       O29        -0.1028991781        -2.7227569842        -0.6220436142 
+       O30       -59.6694135148        -7.0123679085        -7.0123679085 
+       O31         1.4143093512        -0.6458682932         2.4080168704 
+       O32         0.2190618614        -0.4366426337         0.2190618614 
+       O33         2.4080168704        -0.6458682932         1.4143093512 
+       O34         0.3029994576        -0.2038916044         0.4635414515 
+       O35        -0.2881668487        -0.1366564548         0.3388296452 
+       O36         0.9623617356        -0.6025596092         1.0768609859 
+       O37         0.2190618614         0.2190618614        -0.4366426337 
+       O38         1.4143093512         2.4080168704        -0.6458682932 
+       O39         2.4080168704         1.4143093512        -0.6458682932 
+       O40         0.5254914336         0.5254914336         0.2030629147 
+       O41         0.5254914336         0.2030629147         0.5254914336 
+       O42         0.2030629147         0.5254914336         0.5254914336 
+       O43         0.1658526666         0.1658526666         0.2433784931 
+       O44        -0.0021579648        -0.0916437658         0.0503215235 
+       O45        -0.0916437658        -0.0021579648         0.0503215235 
+       O46        -0.2881668487         0.3388296452        -0.1366564548 
+       O47         0.3029994576         0.4635414515        -0.2038916044 
+       O48         0.9623617356         1.0768609859        -0.6025596092 
+       O49        -0.0021579648         0.0503215235        -0.0916437658 
+       O50         0.1658526666         0.2433784931         0.1658526666 
+       O51        -0.0916437658         0.0503215235        -0.0021579648 
+       O52         0.0493247928         0.0366377656         0.2368629323 
+       O53         0.0493247928         0.2368629323         0.0366377656 
+       O54        -0.3667818411         0.5458744984         0.5458744984 
+       O55         2.4467397632        -0.5813363246        -1.2849762757 
+       O56         2.4467397632        -1.2849762757        -0.5813363246 
+       O57         1.1909449482        -0.3774158863        -0.3774158863 
+       O58         1.0768609859        -0.6025596092         0.9623617356 
+       O59         0.3388296452        -0.1366564548        -0.2881668487 
+       O60         0.4635414515        -0.2038916044         0.3029994576 
+       O61         0.0647439686        -0.1988178725         0.4451707164 
+       O62         0.8155000995         0.1436235054         0.8155000995 
+       O63         0.4451707164        -0.1988178725         0.0647439686 
+       O64         0.3388296452        -0.2881668487        -0.1366564548 
+       O65         1.0768609859         0.9623617356        -0.6025596092 
+       O66         0.4635414515         0.3029994576        -0.2038916044 
+       O67         0.0503215235        -0.0021579648        -0.0916437658 
+       O68         0.0503215235        -0.0916437658        -0.0021579648 
+       O69         0.2433784931         0.1658526666         0.1658526666 
+       O70         0.0366377656         0.0493247928         0.2368629323 
+       O71         0.5458744984        -0.3667818411         0.5458744984 
+       O72         0.2368629323         0.0493247928         0.0366377656 
+       O73         0.8155000995         0.8155000995         0.1436235054 
+       O74         0.0647439686         0.4451707164        -0.1988178725 
+       O75         0.4451707164         0.0647439686        -0.1988178725 
+       O76         0.5458744984         0.5458744984        -0.3667818411 
+       O77         0.0366377656         0.2368629323         0.0493247928 
+       O78         0.2368629323         0.0366377656         0.0493247928 
+       O79         0.1482283567         0.1482283567         0.2306571424 
+       O80         0.1482283567         0.2306571424         0.1482283567 
+       O81         0.2306571424         0.1482283567         0.1482283567 
+ -------------------------------------------------------------------------
+
+ #NLCC       FORCE#
+ -------------------------------------------------------------------------
+     Atoms              Force_x              Force_y              Force_z 
+ -------------------------------------------------------------------------
+       Ba1         0.0000000000         0.0000000000         0.0000000000 
+       Ba2         0.0000000000         0.0000000000         0.0000000000 
+       Ba3         0.0000000000         0.0000000000         0.0000000000 
+       Ba4         0.0000000000         0.0000000000         0.0000000000 
+       Ba5         0.0000000000         0.0000000000         0.0000000000 
+       Ba6         0.0000000000         0.0000000000         0.0000000000 
+       Ba7         0.0000000000         0.0000000000         0.0000000000 
+       Ba8         0.0000000000         0.0000000000         0.0000000000 
+       Ba9         0.0000000000         0.0000000000         0.0000000000 
+      Ba10         0.0000000000         0.0000000000         0.0000000000 
+      Ba11         0.0000000000         0.0000000000         0.0000000000 
+      Ba12         0.0000000000         0.0000000000         0.0000000000 
+      Ba13         0.0000000000         0.0000000000         0.0000000000 
+      Ba14         0.0000000000         0.0000000000         0.0000000000 
+      Ba15         0.0000000000         0.0000000000         0.0000000000 
+      Ba16         0.0000000000         0.0000000000         0.0000000000 
+      Ba17         0.0000000000         0.0000000000         0.0000000000 
+      Ba18         0.0000000000         0.0000000000         0.0000000000 
+      Ba19         0.0000000000         0.0000000000         0.0000000000 
+      Ba20         0.0000000000         0.0000000000         0.0000000000 
+      Ba21         0.0000000000         0.0000000000         0.0000000000 
+      Ba22         0.0000000000         0.0000000000         0.0000000000 
+      Ba23         0.0000000000         0.0000000000         0.0000000000 
+      Ba24         0.0000000000         0.0000000000         0.0000000000 
+      Ba25         0.0000000000         0.0000000000         0.0000000000 
+      Ba26         0.0000000000         0.0000000000         0.0000000000 
+      Ba27         0.0000000000         0.0000000000         0.0000000000 
+       Ti1         0.0000000000         0.0000000000         0.0000000000 
+       Ti2         0.0000000000         0.0000000000         0.0000000000 
+       Ti3         0.0000000000         0.0000000000         0.0000000000 
+       Ti4         0.0000000000         0.0000000000         0.0000000000 
+       Ti5         0.0000000000         0.0000000000         0.0000000000 
+       Ti6         0.0000000000         0.0000000000         0.0000000000 
+       Ti7         0.0000000000         0.0000000000         0.0000000000 
+       Ti8         0.0000000000         0.0000000000         0.0000000000 
+       Ti9         0.0000000000         0.0000000000         0.0000000000 
+      Ti10         0.0000000000         0.0000000000         0.0000000000 
+      Ti11         0.0000000000         0.0000000000         0.0000000000 
+      Ti12         0.0000000000         0.0000000000         0.0000000000 
+      Ti13         0.0000000000         0.0000000000         0.0000000000 
+      Ti14         0.0000000000         0.0000000000         0.0000000000 
+      Ti15         0.0000000000         0.0000000000         0.0000000000 
+      Ti16         0.0000000000         0.0000000000         0.0000000000 
+      Ti17         0.0000000000         0.0000000000         0.0000000000 
+      Ti18         0.0000000000         0.0000000000         0.0000000000 
+      Ti19         0.0000000000         0.0000000000         0.0000000000 
+      Ti20         0.0000000000         0.0000000000         0.0000000000 
+      Ti21         0.0000000000         0.0000000000         0.0000000000 
+      Ti22         0.0000000000         0.0000000000         0.0000000000 
+      Ti23         0.0000000000         0.0000000000         0.0000000000 
+      Ti24         0.0000000000         0.0000000000         0.0000000000 
+      Ti25         0.0000000000         0.0000000000         0.0000000000 
+      Ti26         0.0000000000         0.0000000000         0.0000000000 
+      Ti27         0.0000000000         0.0000000000         0.0000000000 
+        O1         0.0000000000         0.0000000000         0.0000000000 
+        O2         0.0000000000         0.0000000000         0.0000000000 
+        O3         0.0000000000         0.0000000000         0.0000000000 
+        O4         0.0000000000         0.0000000000         0.0000000000 
+        O5         0.0000000000         0.0000000000         0.0000000000 
+        O6         0.0000000000         0.0000000000         0.0000000000 
+        O7         0.0000000000         0.0000000000         0.0000000000 
+        O8         0.0000000000         0.0000000000         0.0000000000 
+        O9         0.0000000000         0.0000000000         0.0000000000 
+       O10         0.0000000000         0.0000000000         0.0000000000 
+       O11         0.0000000000         0.0000000000         0.0000000000 
+       O12         0.0000000000         0.0000000000         0.0000000000 
+       O13         0.0000000000         0.0000000000         0.0000000000 
+       O14         0.0000000000         0.0000000000         0.0000000000 
+       O15         0.0000000000         0.0000000000         0.0000000000 
+       O16         0.0000000000         0.0000000000         0.0000000000 
+       O17         0.0000000000         0.0000000000         0.0000000000 
+       O18         0.0000000000         0.0000000000         0.0000000000 
+       O19         0.0000000000         0.0000000000         0.0000000000 
+       O20         0.0000000000         0.0000000000         0.0000000000 
+       O21         0.0000000000         0.0000000000         0.0000000000 
+       O22         0.0000000000         0.0000000000         0.0000000000 
+       O23         0.0000000000         0.0000000000         0.0000000000 
+       O24         0.0000000000         0.0000000000         0.0000000000 
+       O25         0.0000000000         0.0000000000         0.0000000000 
+       O26         0.0000000000         0.0000000000         0.0000000000 
+       O27         0.0000000000         0.0000000000         0.0000000000 
+       O28         0.0000000000         0.0000000000         0.0000000000 
+       O29         0.0000000000         0.0000000000         0.0000000000 
+       O30         0.0000000000         0.0000000000         0.0000000000 
+       O31         0.0000000000         0.0000000000         0.0000000000 
+       O32         0.0000000000         0.0000000000         0.0000000000 
+       O33         0.0000000000         0.0000000000         0.0000000000 
+       O34         0.0000000000         0.0000000000         0.0000000000 
+       O35         0.0000000000         0.0000000000         0.0000000000 
+       O36         0.0000000000         0.0000000000         0.0000000000 
+       O37         0.0000000000         0.0000000000         0.0000000000 
+       O38         0.0000000000         0.0000000000         0.0000000000 
+       O39         0.0000000000         0.0000000000         0.0000000000 
+       O40         0.0000000000         0.0000000000         0.0000000000 
+       O41         0.0000000000         0.0000000000         0.0000000000 
+       O42         0.0000000000         0.0000000000         0.0000000000 
+       O43         0.0000000000         0.0000000000         0.0000000000 
+       O44         0.0000000000         0.0000000000         0.0000000000 
+       O45         0.0000000000         0.0000000000         0.0000000000 
+       O46         0.0000000000         0.0000000000         0.0000000000 
+       O47         0.0000000000         0.0000000000         0.0000000000 
+       O48         0.0000000000         0.0000000000         0.0000000000 
+       O49         0.0000000000         0.0000000000         0.0000000000 
+       O50         0.0000000000         0.0000000000         0.0000000000 
+       O51         0.0000000000         0.0000000000         0.0000000000 
+       O52         0.0000000000         0.0000000000         0.0000000000 
+       O53         0.0000000000         0.0000000000         0.0000000000 
+       O54         0.0000000000         0.0000000000         0.0000000000 
+       O55         0.0000000000         0.0000000000         0.0000000000 
+       O56         0.0000000000         0.0000000000         0.0000000000 
+       O57         0.0000000000         0.0000000000         0.0000000000 
+       O58         0.0000000000         0.0000000000         0.0000000000 
+       O59         0.0000000000         0.0000000000         0.0000000000 
+       O60         0.0000000000         0.0000000000         0.0000000000 
+       O61         0.0000000000         0.0000000000         0.0000000000 
+       O62         0.0000000000         0.0000000000         0.0000000000 
+       O63         0.0000000000         0.0000000000         0.0000000000 
+       O64         0.0000000000         0.0000000000         0.0000000000 
+       O65         0.0000000000         0.0000000000         0.0000000000 
+       O66         0.0000000000         0.0000000000         0.0000000000 
+       O67         0.0000000000         0.0000000000         0.0000000000 
+       O68         0.0000000000         0.0000000000         0.0000000000 
+       O69         0.0000000000         0.0000000000         0.0000000000 
+       O70         0.0000000000         0.0000000000         0.0000000000 
+       O71         0.0000000000         0.0000000000         0.0000000000 
+       O72         0.0000000000         0.0000000000         0.0000000000 
+       O73         0.0000000000         0.0000000000         0.0000000000 
+       O74         0.0000000000         0.0000000000         0.0000000000 
+       O75         0.0000000000         0.0000000000         0.0000000000 
+       O76         0.0000000000         0.0000000000         0.0000000000 
+       O77         0.0000000000         0.0000000000         0.0000000000 
+       O78         0.0000000000         0.0000000000         0.0000000000 
+       O79         0.0000000000         0.0000000000         0.0000000000 
+       O80         0.0000000000         0.0000000000         0.0000000000 
+       O81         0.0000000000         0.0000000000         0.0000000000 
+ -------------------------------------------------------------------------
+
+ #SCC        FORCE#
+ -------------------------------------------------------------------------
+     Atoms              Force_x              Force_y              Force_z 
+ -------------------------------------------------------------------------
+       Ba1         0.0000013301         0.0000013291         0.0000013284 
+       Ba2         0.0000008779         0.0000008766         0.0000000000 
+       Ba3         0.0000036121         0.0000036112        -0.0000011143 
+       Ba4         0.0000008775         0.0000000000         0.0000008754 
+       Ba5         0.0000004165         0.0000002957         0.0000002964 
+       Ba6         0.0000040102        -0.0000019703        -0.0000011118 
+       Ba7         0.0000036109        -0.0000011144         0.0000036105 
+       Ba8         0.0000040163        -0.0000011109        -0.0000019716 
+       Ba9         0.0000026578        -0.0000016386        -0.0000016385 
+      Ba10         0.0000000000         0.0000008778         0.0000008772 
+      Ba11         0.0000002960         0.0000004142         0.0000002965 
+      Ba12        -0.0000019658         0.0000039988        -0.0000011184 
+      Ba13         0.0000002959         0.0000002959         0.0000004191 
+      Ba14         0.0000007651         0.0000007649         0.0000007616 
+      Ba15        -0.0000023745        -0.0000023743        -0.0000011109 
+      Ba16        -0.0000019818        -0.0000011018         0.0000040314 
+      Ba17        -0.0000023740        -0.0000011088        -0.0000023712 
+      Ba18        -0.0000014135        -0.0000016331        -0.0000016382 
+      Ba19        -0.0000011145         0.0000036111         0.0000036112 
+      Ba20        -0.0000011134         0.0000040104        -0.0000019699 
+      Ba21        -0.0000016388         0.0000026570        -0.0000016392 
+      Ba22        -0.0000011109        -0.0000019714         0.0000040107 
+      Ba23        -0.0000011103        -0.0000023744        -0.0000023728 
+      Ba24        -0.0000016348        -0.0000014129        -0.0000016361 
+      Ba25        -0.0000016383        -0.0000016383         0.0000026572 
+      Ba26        -0.0000016408        -0.0000016341        -0.0000014125 
+      Ba27        -0.0000012439        -0.0000012446        -0.0000012464 
+       Ti1         0.0000011176         0.0000011152         0.0000011158 
+       Ti2         0.0000018659         0.0000018653         0.0000000000 
+       Ti3         0.0000018766         0.0000018765        -0.0000012681 
+       Ti4         0.0000018664         0.0000000000         0.0000018681 
+       Ti5         0.0000016902        -0.0000039881        -0.0000039894 
+       Ti6         0.0000016841        -0.0000052665         0.0000021017 
+       Ti7         0.0000018766        -0.0000012664         0.0000018811 
+       Ti8         0.0000016906         0.0000021004        -0.0000052684 
+       Ti9         0.0000016858         0.0000033686         0.0000033657 
+      Ti10         0.0000000000         0.0000018639         0.0000018669 
+      Ti11        -0.0000039897         0.0000016876        -0.0000039899 
+      Ti12        -0.0000052691         0.0000016867         0.0000021001 
+      Ti13        -0.0000039931        -0.0000039884         0.0000016928 
+      Ti14        -0.0000060266        -0.0000060227        -0.0000060257 
+      Ti15        -0.0000058613        -0.0000058598         0.0000043380 
+      Ti16        -0.0000052692         0.0000021032         0.0000016915 
+      Ti17        -0.0000058635         0.0000043368        -0.0000058605 
+      Ti18        -0.0000056836         0.0000041768         0.0000041729 
+      Ti19        -0.0000012669         0.0000018768         0.0000018778 
+      Ti20         0.0000021017         0.0000016879        -0.0000052671 
+      Ti21         0.0000033694         0.0000016871         0.0000033662 
+      Ti22         0.0000021026        -0.0000052685         0.0000016859 
+      Ti23         0.0000043382        -0.0000058601        -0.0000058562 
+      Ti24         0.0000041763        -0.0000056807         0.0000041721 
+      Ti25         0.0000033692         0.0000033685         0.0000016856 
+      Ti26         0.0000041744         0.0000041734        -0.0000056783 
+      Ti27         0.0000039973         0.0000039950         0.0000039940 
+        O1         0.0000006778         0.0000006777        -0.0000078070 
+        O2         0.0000006786        -0.0000078049         0.0000006778 
+        O3        -0.0000078058         0.0000006777         0.0000006776 
+        O4         0.0000006370         0.0000006366         0.0000082004 
+        O5         0.0000009773         0.0000028145        -0.0000015017 
+        O6         0.0000028157         0.0000009768        -0.0000015010 
+        O7         0.0000010779         0.0000010786         0.0000004520 
+        O8         0.0000009777         0.0000042769         0.0000006798 
+        O9         0.0000042764         0.0000009783         0.0000006794 
+       O10         0.0000009770        -0.0000015026         0.0000028133 
+       O11         0.0000006382         0.0000081993         0.0000006369 
+       O12         0.0000028152        -0.0000015015         0.0000009765 
+       O13         0.0000009772        -0.0000011670        -0.0000016816 
+       O14         0.0000009764        -0.0000016824        -0.0000011676 
+       O15        -0.0000011799        -0.0000024592        -0.0000024574 
+       O16         0.0000009713        -0.0000028592        -0.0000011219 
+       O17         0.0000009763        -0.0000031591         0.0000003479 
+       O18        -0.0000017521        -0.0000026910         0.0000014775 
+       O19         0.0000009766         0.0000006814         0.0000042743 
+       O20         0.0000010779         0.0000004507         0.0000010807 
+       O21         0.0000042743         0.0000006797         0.0000009781 
+       O22         0.0000009784         0.0000003470        -0.0000031562 
+       O23         0.0000009733        -0.0000011209        -0.0000028600 
+       O24        -0.0000017507         0.0000014781        -0.0000026903 
+       O25         0.0000009737         0.0000017752        -0.0000011061 
+       O26         0.0000009729        -0.0000011060         0.0000017746 
+       O27        -0.0000022894         0.0000017081         0.0000017078 
+       O28        -0.0000015030         0.0000009767         0.0000028182 
+       O29        -0.0000015028         0.0000028178         0.0000009779 
+       O30         0.0000082021         0.0000006388         0.0000006371 
+       O31        -0.0000011682         0.0000009755        -0.0000016841 
+       O32        -0.0000024604        -0.0000011836        -0.0000024585 
+       O33        -0.0000016830         0.0000009759        -0.0000011680 
+       O34        -0.0000028600         0.0000009723        -0.0000011229 
+       O35        -0.0000026917        -0.0000017545         0.0000014777 
+       O36        -0.0000031605         0.0000009773         0.0000003480 
+       O37        -0.0000024603        -0.0000024594        -0.0000011817 
+       O38        -0.0000011783        -0.0000016827         0.0000009769 
+       O39        -0.0000016797        -0.0000011709         0.0000009773 
+       O40        -0.0000024643        -0.0000024622         0.0000017252 
+       O41        -0.0000024629         0.0000017264        -0.0000024626 
+       O42         0.0000017260        -0.0000024617        -0.0000024634 
+       O43        -0.0000028909        -0.0000028908        -0.0000005449 
+       O44        -0.0000026943         0.0000023130         0.0000014809 
+       O45         0.0000023111        -0.0000026975         0.0000014795 
+       O46        -0.0000026913         0.0000014786        -0.0000017552 
+       O47        -0.0000028605        -0.0000011245         0.0000009738 
+       O48        -0.0000031579         0.0000003488         0.0000009797 
+       O49        -0.0000026943         0.0000014814         0.0000023135 
+       O50        -0.0000028923        -0.0000005439        -0.0000028912 
+       O51         0.0000023119         0.0000014825        -0.0000026915 
+       O52        -0.0000027915         0.0000019210        -0.0000005603 
+       O53        -0.0000027842        -0.0000005588         0.0000019160 
+       O54         0.0000028659         0.0000017112         0.0000017096 
+       O55         0.0000006807         0.0000009783         0.0000042750 
+       O56         0.0000006802         0.0000042749         0.0000009784 
+       O57         0.0000004497         0.0000010779         0.0000010793 
+       O58         0.0000003475         0.0000009767        -0.0000031580 
+       O59         0.0000014784        -0.0000017517        -0.0000026908 
+       O60        -0.0000011218         0.0000009721        -0.0000028599 
+       O61         0.0000017761         0.0000009738        -0.0000011045 
+       O62         0.0000017091        -0.0000022889         0.0000017076 
+       O63        -0.0000011033         0.0000009732         0.0000017747 
+       O64         0.0000014796        -0.0000026911        -0.0000017526 
+       O65         0.0000003480        -0.0000031582         0.0000009769 
+       O66        -0.0000011231        -0.0000028599         0.0000009729 
+       O67         0.0000014817        -0.0000026966         0.0000023093 
+       O68         0.0000014820         0.0000023096        -0.0000026924 
+       O69        -0.0000005469        -0.0000028910        -0.0000028899 
+       O70         0.0000019199        -0.0000027871        -0.0000005579 
+       O71         0.0000017125         0.0000028639         0.0000017102 
+       O72        -0.0000005598        -0.0000027873         0.0000019177 
+       O73         0.0000017096         0.0000017083        -0.0000022885 
+       O74         0.0000017767        -0.0000011041         0.0000009721 
+       O75        -0.0000011039         0.0000017762         0.0000009741 
+       O76         0.0000017113         0.0000017139         0.0000028628 
+       O77         0.0000019193        -0.0000005578        -0.0000027763 
+       O78        -0.0000005612         0.0000019190        -0.0000027882 
+       O79         0.0000018147         0.0000018131        -0.0000005747 
+       O80         0.0000018152        -0.0000005752         0.0000018128 
+       O81        -0.0000005758         0.0000018145         0.0000018132 
+ -------------------------------------------------------------------------
+RAW_FORCE,Ba1,-0.018311537011190836,-0.018265334685033337,-0.018270086804634347
+RAW_FORCE,Ba2,-0.17716269165516255,-0.17711757348090029,0.03283062123592901
+RAW_FORCE,Ba3,0.016402608250833887,0.016402571501216951,0.030508084961013641
+RAW_FORCE,Ba4,-0.17719608948971272,0.032835215989529612,-0.17716920843689826
+RAW_FORCE,Ba5,-0.35227919389983486,0.20253056660043356,0.20258208425337343
+RAW_FORCE,Ba6,0.012700037874997032,-0.026648200798941774,0.030679648108402114
+RAW_FORCE,Ba7,0.016408841626357501,0.030469092017352564,0.016412277270907213
+RAW_FORCE,Ba8,0.012666637672948761,0.03064003921256107,-0.026671425041727485
+RAW_FORCE,Ba9,0.0020926056904803387,0.0099629248144621138,0.0099844256425793542
+RAW_FORCE,Ba10,0.032825829326015257,-0.17719699070536415,-0.177201968103328
+RAW_FORCE,Ba11,0.20253130958074844,-0.35225449650993146,0.20256276306981671
+RAW_FORCE,Ba12,-0.02665578165104,0.012686951160148821,0.030650446171265031
+RAW_FORCE,Ba13,0.20251618407607383,0.20251344709330804,-0.35223533453716843
+RAW_FORCE,Ba14,0.38930715880592603,0.3893020467331772,0.38924890112270688
+RAW_FORCE,Ba15,-0.023152554929997859,-0.023140776468062608,0.030755483528263124
+RAW_FORCE,Ba16,-0.026632913265622348,0.030655205378441755,0.012629719864815876
+RAW_FORCE,Ba17,-0.023039016579392734,0.030828783946121287,-0.023206413351749795
+RAW_FORCE,Ba18,-0.0081992434949256683,0.010062783058176629,0.010083584035740983
+RAW_FORCE,Ba19,0.030462895160215026,0.016374487143834569,0.016413308637638999
+RAW_FORCE,Ba20,0.030647229273450087,0.012684570385591827,-0.026663982426982293
+RAW_FORCE,Ba21,0.010022413933670454,0.0021182689734836431,0.0099519803330150591
+RAW_FORCE,Ba22,0.030655951040304552,-0.026649275060939441,0.012646614857134747
+RAW_FORCE,Ba23,0.03081778938844568,-0.023107826089113163,-0.023186937056022826
+RAW_FORCE,Ba24,0.010127860307857704,-0.0081869869523434821,0.01006895273837807
+RAW_FORCE,Ba25,0.010021437900292749,0.0099821887523269658,0.0020839577808619159
+RAW_FORCE,Ba26,0.010072706261139824,0.010095386172949463,-0.008271364260704692
+RAW_FORCE,Ba27,0.0060490517735671857,0.0060098275495241871,0.0060558333447208448
+RAW_FORCE,Ti1,-0.59237818202380377,-0.59235705125050309,-0.5924188799314094
+RAW_FORCE,Ti2,-0.038745039277664928,-0.038856142096544324,1.3639251877722627
+RAW_FORCE,Ti3,-0.037152369018567291,-0.037153399771585563,-0.38224201818908216
+RAW_FORCE,Ti4,-0.03883420585648268,1.3639813090369859,-0.038881611518487881
+RAW_FORCE,Ti5,-0.019638587432454759,0.059942735520431882,0.060011818721641498
+RAW_FORCE,Ti6,-0.019073416692127663,-0.048604190087342354,-0.020255296486034885
+RAW_FORCE,Ti7,-0.037252081903547549,-0.38235974443735837,-0.037231374321730508
+RAW_FORCE,Ti8,-0.018980998666061396,-0.020251562554149755,-0.048539047731886387
+RAW_FORCE,Ti9,-0.018597646941261654,0.086774099731204202,0.086667828191652918
+RAW_FORCE,Ti10,1.3639992507508329,-0.038866958081530158,-0.038931149791033272
+RAW_FORCE,Ti11,0.060006189232051393,-0.019577672552135945,0.059983688551856346
+RAW_FORCE,Ti12,-0.048604784855093869,-0.018965697952212753,-0.020185038000910271
+RAW_FORCE,Ti13,0.059985457904207971,0.059947019769179044,-0.019607019375010522
+RAW_FORCE,Ti14,0.031017761024500566,0.030972417841630528,0.03105497798256655
+RAW_FORCE,Ti15,0.015343990511061745,0.015342938474958065,-0.011436677383126296
+RAW_FORCE,Ti16,-0.048586122950415964,-0.020170757415865753,-0.019008717412694331
+RAW_FORCE,Ti17,0.015363162872880575,-0.011547842998102891,0.015365123967718438
+RAW_FORCE,Ti18,4.5278039172852851e-05,0.0036735638038663892,0.0036668740978094551
+RAW_FORCE,Ti19,-0.38229406295720347,-0.037262269373805036,-0.037203682827549017
+RAW_FORCE,Ti20,-0.020223019653391922,-0.018954099503453323,-0.04855763482957226
+RAW_FORCE,Ti21,0.086773372461982204,-0.018550036867194832,0.086659048192758673
+RAW_FORCE,Ti22,-0.020211522371305465,-0.048614077044083201,-0.018973434582366736
+RAW_FORCE,Ti23,-0.011519189231133016,0.015335697469443757,0.015358877585595787
+RAW_FORCE,Ti24,0.0036928966784075556,4.5632579227729866e-05,0.00369236774565918
+RAW_FORCE,Ti25,0.086705178191913215,0.086737130454954778,-0.01860221594125511
+RAW_FORCE,Ti26,0.003686194431465264,0.0037564778830601079,3.1331569750757074e-05
+RAW_FORCE,Ti27,0.018518627097679541,0.018602029151539762,0.018580132102671017
+RAW_FORCE,O1,0.13250220196274465,0.13245179099169216,2.16689262879185
+RAW_FORCE,O2,0.13247688391537774,2.1668804280003697,0.13247307691846183
+RAW_FORCE,O3,2.1668887581336467,0.13247421308661131,0.13245740506046322
+RAW_FORCE,O4,0.14579329406338348,0.14584543164267896,-2.7593253930099664
+RAW_FORCE,O5,0.013781696846363715,-0.0090995140953354006,-0.032249639119885681
+RAW_FORCE,O6,-0.0090817575125995871,0.013814519315395837,-0.032233518474615148
+RAW_FORCE,O7,0.010133915363112731,0.010103248257783162,-0.18474947319834104
+RAW_FORCE,O8,0.013245752344825676,-0.17625571524587991,-0.064055083179409764
+RAW_FORCE,O9,-0.17627505821741679,0.013281090404715553,-0.064012177760972178
+RAW_FORCE,O10,0.013851647044177361,-0.03222047701631197,-0.0090922318669108531
+RAW_FORCE,O11,0.14583698034355261,-2.7593638124223898,0.1458770127751817
+RAW_FORCE,O12,-0.0091161858173318244,-0.032188061583448134,0.013844784061822909
+RAW_FORCE,O13,0.014395061946114007,-0.055039569030583296,0.047253561955447831
+RAW_FORCE,O14,0.014399654569094226,0.047293372696637123,-0.054981184105147476
+RAW_FORCE,O15,0.013142353118882131,-0.025010414175201976,-0.024953960891891541
+RAW_FORCE,O16,0.0048209073836715912,0.0030907797218644043,-0.039724802667163134
+RAW_FORCE,O17,0.013699219670787983,0.21430143408072125,-0.042675307018167456
+RAW_FORCE,O18,-0.0047353915285406238,-0.010491419038808401,0.011234904647024709
+RAW_FORCE,O19,0.013292815777297592,-0.063899312063761704,-0.17628692748440844
+RAW_FORCE,O20,0.010153891965508699,-0.18478987158949803,0.010152434041097886
+RAW_FORCE,O21,-0.17624610437258423,-0.06393403928113206,0.013322314403138661
+RAW_FORCE,O22,0.013763741972298585,-0.042678470620550676,0.21427447880383532
+RAW_FORCE,O23,0.0048542388005011266,-0.03960715380154977,0.0030579637454288149
+RAW_FORCE,O24,-0.0046610554529642016,0.011223622273879462,-0.010468589952108923
+RAW_FORCE,O25,0.0047663077548611823,-0.014155732706804773,-0.039145051084294565
+RAW_FORCE,O26,0.0048538417578555555,-0.039116796508356075,-0.014143441935317554
+RAW_FORCE,O27,-0.022271722928125289,-0.0027823823483001469,-0.0027184206484358983
+RAW_FORCE,O28,-0.032212179046475581,0.013816724639349369,-0.0091549951732981336
+RAW_FORCE,O29,-0.03221242197042741,-0.009138330592209783,0.013893532192136029
+RAW_FORCE,O30,-2.7593546592617546,0.14582311738276166,0.14588060656226143
+RAW_FORCE,O31,-0.055042444690375336,0.014387620712666204,0.0472655731892868
+RAW_FORCE,O32,-0.025010108327019741,0.013094780396770613,-0.024957093069698726
+RAW_FORCE,O33,0.047199572093497767,0.014386801606258753,-0.054992117384524503
+RAW_FORCE,O34,0.0030444359592465479,0.0047790592992426884,-0.039713199562137133
+RAW_FORCE,O35,-0.010462533265897191,-0.0047126164027504643,0.011240033359878554
+RAW_FORCE,O36,0.21428305632440942,0.013703704282324574,-0.042633670437287087
+RAW_FORCE,O37,-0.024972691336454529,-0.024920381451887196,0.013101032033875378
+RAW_FORCE,O38,-0.055001842022695695,0.047257496523086182,0.01441440431254206
+RAW_FORCE,O39,0.047193472186934177,-0.054997730142801078,0.014356863470861148
+RAW_FORCE,O40,-0.03795306393859204,-0.037947271263415412,0.00071684305282005258
+RAW_FORCE,O41,-0.037992732279675284,0.00083015348066981713,-0.037928863619903372
+RAW_FORCE,O42,0.00073482894739420256,-0.037950918951333221,-0.03795852628420758
+RAW_FORCE,O43,-0.0024269754338103033,-0.0025373536871025519,-0.014285134590893509
+RAW_FORCE,O44,-0.022817859290605584,0.018368811055518443,0.023588762868563342
+RAW_FORCE,O45,0.0183971347155845,-0.022798887825823493,0.023611827672783518
+RAW_FORCE,O46,-0.01044064776129984,0.011295137922716457,-0.0047269926766844144
+RAW_FORCE,O47,0.003078509124888348,-0.039698251768358381,0.0049233580198337614
+RAW_FORCE,O48,0.21427996299659149,-0.042650939146730397,0.013759346554602236
+RAW_FORCE,O49,-0.022842566554864,0.023570508908833041,0.018421127327217887
+RAW_FORCE,O50,-0.0024464835376529002,-0.01410513568175116,-0.0024616260867395953
+RAW_FORCE,O51,0.018406829836323253,0.023521803015232705,-0.022838983403701409
+RAW_FORCE,O52,0.00060002840913515171,-0.002415083159637497,-0.013963278329640177
+RAW_FORCE,O53,0.00056890060989707718,-0.013970653699093743,-0.0023743205470392998
+RAW_FORCE,O54,0.035762971981209528,0.0090507778222902718,0.0090896252368774019
+RAW_FORCE,O55,-0.063982110455169688,0.01331368034265888,-0.17629610092125664
+RAW_FORCE,O56,-0.063972003907881561,-0.17627484399623755,0.013303029552315545
+RAW_FORCE,O57,-0.18474733285085251,0.010137149841264653,0.010111530162732293
+RAW_FORCE,O58,-0.042676019847121993,0.013728607058696659,0.21427280555351483
+RAW_FORCE,O59,0.011233119334254379,-0.00472281923078931,-0.010465117497319076
+RAW_FORCE,O60,-0.039711113932644614,0.0048301553327485041,0.0030562903677190932
+RAW_FORCE,O61,-0.014173999571888765,0.0047451880528736976,-0.039133380511871908
+RAW_FORCE,O62,-0.0027710895589577508,-0.022270515796874443,-0.002735544629360868
+RAW_FORCE,O63,-0.039111072346914542,0.0047756764190741274,-0.014116245748931448
+RAW_FORCE,O64,0.011228536154584468,-0.010447854219103327,-0.0047336668733053075
+RAW_FORCE,O65,-0.042671944758092099,0.21429076369411709,0.013721898231177301
+RAW_FORCE,O66,-0.039761501931294123,0.0030869740844291487,0.0048577581115012217
+RAW_FORCE,O67,0.023560709412330107,-0.022833820367732943,0.01837635536624295
+RAW_FORCE,O68,0.023495882997532015,0.018405396280464451,-0.022832523260351151
+RAW_FORCE,O69,-0.0141703804697193,-0.0024488846024101011,-0.0024247196089834957
+RAW_FORCE,O70,-0.0023705609017082435,0.00056743668009963529,-0.013947545887630076
+RAW_FORCE,O71,0.0090619383283012823,0.035798023916224331,0.0091259452647792644
+RAW_FORCE,O72,-0.013888022701008376,0.00058948400166383469,-0.0024420687825811426
+RAW_FORCE,O73,-0.0027244829221555163,-0.002686207158811012,-0.022234600209677418
+RAW_FORCE,O74,-0.014206225905050407,-0.039161607613728951,0.0047703400725310034
+RAW_FORCE,O75,-0.039115166032475113,-0.014204428714359098,0.0047501748901147157
+RAW_FORCE,O76,0.0090485552041380916,0.0091216821248359097,0.035771904417922828
+RAW_FORCE,O77,-0.0024485684425424024,-0.014023659701830253,0.00057575486249093939
+RAW_FORCE,O78,-0.013987266491009306,-0.002461180130737416,0.00056219582892570957
+RAW_FORCE,O79,-0.0053567126475257401,-0.0054773894544155339,-0.013695930414067595
+RAW_FORCE,O80,-0.0054454384438191493,-0.013705673787966067,-0.0053455286179138334
+RAW_FORCE,O81,-0.013709766017402387,-0.0054479107360434547,-0.005347932310360428
+
+ #TOTAL-FORCE (eV/Angstrom)#
+ -------------------------------------------------------------------------
+     Atoms              Force_x              Force_y              Force_z 
+ -------------------------------------------------------------------------
+       Ba1        -0.0183115370        -0.0182653347        -0.0182700868 
+       Ba2        -0.1771626917        -0.1771175735         0.0328306212 
+       Ba3         0.0164026083         0.0164025715         0.0305080850 
+       Ba4        -0.1771960895         0.0328352160        -0.1771692084 
+       Ba5        -0.3522791939         0.2025305666         0.2025820843 
+       Ba6         0.0127000379        -0.0266482008         0.0306796481 
+       Ba7         0.0164088416         0.0304690920         0.0164122773 
+       Ba8         0.0126666377         0.0306400392        -0.0266714250 
+       Ba9         0.0020926057         0.0099629248         0.0099844256 
+      Ba10         0.0328258293        -0.1771969907        -0.1772019681 
+      Ba11         0.2025313096        -0.3522544965         0.2025627631 
+      Ba12        -0.0266557817         0.0126869512         0.0306504462 
+      Ba13         0.2025161841         0.2025134471        -0.3522353345 
+      Ba14         0.3893071588         0.3893020467         0.3892489011 
+      Ba15        -0.0231525549        -0.0231407765         0.0307554835 
+      Ba16        -0.0266329133         0.0306552054         0.0126297199 
+      Ba17        -0.0230390166         0.0308287839        -0.0232064134 
+      Ba18        -0.0081992435         0.0100627831         0.0100835840 
+      Ba19         0.0304628952         0.0163744871         0.0164133086 
+      Ba20         0.0306472293         0.0126845704        -0.0266639824 
+      Ba21         0.0100224139         0.0021182690         0.0099519803 
+      Ba22         0.0306559510        -0.0266492751         0.0126466149 
+      Ba23         0.0308177894        -0.0231078261        -0.0231869371 
+      Ba24         0.0101278603        -0.0081869870         0.0100689527 
+      Ba25         0.0100214379         0.0099821888         0.0020839578 
+      Ba26         0.0100727063         0.0100953862        -0.0082713643 
+      Ba27         0.0060490518         0.0060098275         0.0060558333 
+       Ti1        -0.5923781820        -0.5923570513        -0.5924188799 
+       Ti2        -0.0387450393        -0.0388561421         1.3639251878 
+       Ti3        -0.0371523690        -0.0371533998        -0.3822420182 
+       Ti4        -0.0388342059         1.3639813090        -0.0388816115 
+       Ti5        -0.0196385874         0.0599427355         0.0600118187 
+       Ti6        -0.0190734167        -0.0486041901        -0.0202552965 
+       Ti7        -0.0372520819        -0.3823597444        -0.0372313743 
+       Ti8        -0.0189809987        -0.0202515626        -0.0485390477 
+       Ti9        -0.0185976469         0.0867740997         0.0866678282 
+      Ti10         1.3639992508        -0.0388669581        -0.0389311498 
+      Ti11         0.0600061892        -0.0195776726         0.0599836886 
+      Ti12        -0.0486047849        -0.0189656980        -0.0201850380 
+      Ti13         0.0599854579         0.0599470198        -0.0196070194 
+      Ti14         0.0310177610         0.0309724178         0.0310549780 
+      Ti15         0.0153439905         0.0153429385        -0.0114366774 
+      Ti16        -0.0485861230        -0.0201707574        -0.0190087174 
+      Ti17         0.0153631629        -0.0115478430         0.0153651240 
+      Ti18         0.0000452780         0.0036735638         0.0036668741 
+      Ti19        -0.3822940630        -0.0372622694        -0.0372036828 
+      Ti20        -0.0202230197        -0.0189540995        -0.0485576348 
+      Ti21         0.0867733725        -0.0185500369         0.0866590482 
+      Ti22        -0.0202115224        -0.0486140770        -0.0189734346 
+      Ti23        -0.0115191892         0.0153356975         0.0153588776 
+      Ti24         0.0036928967         0.0000456326         0.0036923677 
+      Ti25         0.0867051782         0.0867371305        -0.0186022159 
+      Ti26         0.0036861944         0.0037564779         0.0000313316 
+      Ti27         0.0185186271         0.0186020292         0.0185801321 
+        O1         0.1325022020         0.1324517910         2.1668926288 
+        O2         0.1324768839         2.1668804280         0.1324730769 
+        O3         2.1668887581         0.1324742131         0.1324574051 
+        O4         0.1457932941         0.1458454316        -2.7593253930 
+        O5         0.0137816968        -0.0090995141        -0.0322496391 
+        O6        -0.0090817575         0.0138145193        -0.0322335185 
+        O7         0.0101339154         0.0101032483        -0.1847494732 
+        O8         0.0132457523        -0.1762557152        -0.0640550832 
+        O9        -0.1762750582         0.0132810904        -0.0640121778 
+       O10         0.0138516470        -0.0322204770        -0.0090922319 
+       O11         0.1458369803        -2.7593638124         0.1458770128 
+       O12        -0.0091161858        -0.0321880616         0.0138447841 
+       O13         0.0143950619        -0.0550395690         0.0472535620 
+       O14         0.0143996546         0.0472933727        -0.0549811841 
+       O15         0.0131423531        -0.0250104142        -0.0249539609 
+       O16         0.0048209074         0.0030907797        -0.0397248027 
+       O17         0.0136992197         0.2143014341        -0.0426753070 
+       O18        -0.0047353915        -0.0104914190         0.0112349046 
+       O19         0.0132928158        -0.0638993121        -0.1762869275 
+       O20         0.0101538920        -0.1847898716         0.0101524340 
+       O21        -0.1762461044        -0.0639340393         0.0133223144 
+       O22         0.0137637420        -0.0426784706         0.2142744788 
+       O23         0.0048542388        -0.0396071538         0.0030579637 
+       O24        -0.0046610555         0.0112236223        -0.0104685900 
+       O25         0.0047663078        -0.0141557327        -0.0391450511 
+       O26         0.0048538418        -0.0391167965        -0.0141434419 
+       O27        -0.0222717229        -0.0027823823        -0.0027184206 
+       O28        -0.0322121790         0.0138167246        -0.0091549952 
+       O29        -0.0322124220        -0.0091383306         0.0138935322 
+       O30        -2.7593546593         0.1458231174         0.1458806066 
+       O31        -0.0550424447         0.0143876207         0.0472655732 
+       O32        -0.0250101083         0.0130947804        -0.0249570931 
+       O33         0.0471995721         0.0143868016        -0.0549921174 
+       O34         0.0030444360         0.0047790593        -0.0397131996 
+       O35        -0.0104625333        -0.0047126164         0.0112400334 
+       O36         0.2142830563         0.0137037043        -0.0426336704 
+       O37        -0.0249726913        -0.0249203815         0.0131010320 
+       O38        -0.0550018420         0.0472574965         0.0144144043 
+       O39         0.0471934722        -0.0549977301         0.0143568635 
+       O40        -0.0379530639        -0.0379472713         0.0007168431 
+       O41        -0.0379927323         0.0008301535        -0.0379288636 
+       O42         0.0007348289        -0.0379509190        -0.0379585263 
+       O43        -0.0024269754        -0.0025373537        -0.0142851346 
+       O44        -0.0228178593         0.0183688111         0.0235887629 
+       O45         0.0183971347        -0.0227988878         0.0236118277 
+       O46        -0.0104406478         0.0112951379        -0.0047269927 
+       O47         0.0030785091        -0.0396982518         0.0049233580 
+       O48         0.2142799630        -0.0426509391         0.0137593466 
+       O49        -0.0228425666         0.0235705089         0.0184211273 
+       O50        -0.0024464835        -0.0141051357        -0.0024616261 
+       O51         0.0184068298         0.0235218030        -0.0228389834 
+       O52         0.0006000284        -0.0024150832        -0.0139632783 
+       O53         0.0005689006        -0.0139706537        -0.0023743205 
+       O54         0.0357629720         0.0090507778         0.0090896252 
+       O55        -0.0639821105         0.0133136803        -0.1762961009 
+       O56        -0.0639720039        -0.1762748440         0.0133030296 
+       O57        -0.1847473329         0.0101371498         0.0101115302 
+       O58        -0.0426760198         0.0137286071         0.2142728056 
+       O59         0.0112331193        -0.0047228192        -0.0104651175 
+       O60        -0.0397111139         0.0048301553         0.0030562904 
+       O61        -0.0141739996         0.0047451881        -0.0391333805 
+       O62        -0.0027710896        -0.0222705158        -0.0027355446 
+       O63        -0.0391110723         0.0047756764        -0.0141162457 
+       O64         0.0112285362        -0.0104478542        -0.0047336669 
+       O65        -0.0426719448         0.2142907637         0.0137218982 
+       O66        -0.0397615019         0.0030869741         0.0048577581 
+       O67         0.0235607094        -0.0228338204         0.0183763554 
+       O68         0.0234958830         0.0184053963        -0.0228325233 
+       O69        -0.0141703805        -0.0024488846        -0.0024247196 
+       O70        -0.0023705609         0.0005674367        -0.0139475459 
+       O71         0.0090619383         0.0357980239         0.0091259453 
+       O72        -0.0138880227         0.0005894840        -0.0024420688 
+       O73        -0.0027244829        -0.0026862072        -0.0222346002 
+       O74        -0.0142062259        -0.0391616076         0.0047703401 
+       O75        -0.0391151660        -0.0142044287         0.0047501749 
+       O76         0.0090485552         0.0091216821         0.0357719044 
+       O77        -0.0024485684        -0.0140236597         0.0005757549 
+       O78        -0.0139872665        -0.0024611801         0.0005621958 
+       O79        -0.0053567126        -0.0054773895        -0.0136959304 
+       O80        -0.0054454384        -0.0137056738        -0.0053455286 
+       O81        -0.0137097660        -0.0054479107        -0.0053479323 
+ -------------------------------------------------------------------------
+                Net force vector (eV/Ang) = [ +2.3243e-03, +2.3249e-03, +2.3206e-03 ]
+                     Total drift (ev/Ang) = +4.0240e-03
+
+ FORCE INVALID TABLE.
+     atom    x    y    z
+       +0    0    0    0
+       +1    0    0    0
+       +2    0    0    0
+       +3    0    0    0
+       +4    0    0    0
+       +5    0    0    0
+       +6    0    0    0
+       +7    0    0    0
+       +8    0    0    0
+       +9    0    0    0
+      +10    0    0    0
+      +11    0    0    0
+      +12    0    0    0
+      +13    0    0    0
+      +14    0    0    0
+      +15    0    0    0
+      +16    0    0    0
+      +17    0    0    0
+      +18    0    0    0
+      +19    0    0    0
+      +20    0    0    0
+      +21    0    0    0
+      +22    0    0    0
+      +23    0    0    0
+      +24    0    0    0
+      +25    0    0    0
+      +26    0    0    0
+      +27    0    0    0
+      +28    0    0    0
+      +29    0    0    0
+      +30    0    0    0
+      +31    0    0    0
+      +32    0    0    0
+      +33    0    0    0
+      +34    0    0    0
+      +35    0    0    0
+      +36    0    0    0
+      +37    0    0    0
+      +38    0    0    0
+      +39    0    0    0
+      +40    0    0    0
+      +41    0    0    0
+      +42    0    0    0
+      +43    0    0    0
+      +44    0    0    0
+      +45    0    0    0
+      +46    0    0    0
+      +47    0    0    0
+      +48    0    0    0
+      +49    0    0    0
+      +50    0    0    0
+      +51    0    0    0
+      +52    0    0    0
+      +53    0    0    0
+      +54    0    0    0
+      +55    0    0    0
+      +56    0    0    0
+      +57    0    0    0
+      +58    0    0    0
+      +59    0    0    0
+      +60    0    0    0
+      +61    0    0    0
+      +62    0    0    0
+      +63    0    0    0
+      +64    0    0    0
+      +65    0    0    0
+      +66    0    0    0
+      +67    0    0    0
+      +68    0    0    0
+      +69    0    0    0
+      +70    0    0    0
+      +71    0    0    0
+      +72    0    0    0
+      +73    0    0    0
+      +74    0    0    0
+      +75    0    0    0
+      +76    0    0    0
+      +77    0    0    0
+      +78    0    0    0
+      +79    0    0    0
+      +80    0    0    0
+      +81    0    0    0
+      +82    0    0    0
+      +83    0    0    0
+      +84    0    0    0
+      +85    0    0    0
+      +86    0    0    0
+      +87    0    0    0
+      +88    0    0    0
+      +89    0    0    0
+      +90    0    0    0
+      +91    0    0    0
+      +92    0    0    0
+      +93    0    0    0
+      +94    0    0    0
+      +95    0    0    0
+      +96    0    0    0
+      +97    0    0    0
+      +98    0    0    0
+      +99    0    0    0
+     +100    0    0    0
+     +101    0    0    0
+     +102    0    0    0
+     +103    0    0    0
+     +104    0    0    0
+     +105    0    0    0
+     +106    0    0    0
+     +107    0    0    0
+     +108    0    0    0
+     +109    0    0    0
+     +110    0    0    0
+     +111    0    0    0
+     +112    0    0    0
+     +113    0    0    0
+     +114    0    0    0
+     +115    0    0    0
+     +116    0    0    0
+     +117    0    0    0
+     +118    0    0    0
+     +119    0    0    0
+     +120    0    0    0
+     +121    0    0    0
+     +122    0    0    0
+     +123    0    0    0
+     +124    0    0    0
+     +125    0    0    0
+     +126    0    0    0
+     +127    0    0    0
+     +128    0    0    0
+     +129    0    0    0
+     +130    0    0    0
+     +131    0    0    0
+     +132    0    0    0
+     +133    0    0    0
+     +134    0    0    0
+
+ PARTS OF STRESS: 
+
+
+ #OVERLAP  STRESS (kbar)#
+ ----------------------------------------------------------------
+              Stress_x             Stress_y             Stress_z 
+ ----------------------------------------------------------------
+        672.6106722064        -0.0528775122        -0.0534916949 
+         -0.0528775122       672.6097156794        -0.0532152560 
+         -0.0534916949        -0.0532152560       672.6156064873 
+ ----------------------------------------------------------------
+
+ #T        STRESS (kbar)#
+ ----------------------------------------------------------------
+              Stress_x             Stress_y             Stress_z 
+ ----------------------------------------------------------------
+       1033.4177665771        -0.2544332363        -0.2544988032 
+         -0.2544332363      1033.4179446667        -0.2548608469 
+         -0.2544988032        -0.2548608469      1033.4204881237 
+ ----------------------------------------------------------------
+
+ #VNL      STRESS (kbar)#
+ ----------------------------------------------------------------
+              Stress_x             Stress_y             Stress_z 
+ ----------------------------------------------------------------
+        -41.6582051240         0.0039738689         0.0037461513 
+          0.0039738689       -41.6585276109         0.0041839561 
+          0.0037461513         0.0041839561       -41.6576403290 
+ ----------------------------------------------------------------
+
+ #T_VNL    STRESS (kbar)#
+ ----------------------------------------------------------------
+              Stress_x             Stress_y             Stress_z 
+ ----------------------------------------------------------------
+        991.7595614531        -0.2504593674        -0.2507526520 
+         -0.2504593674       991.7594170559        -0.2506768908 
+         -0.2507526520        -0.2506768908       991.7628477948 
+ ----------------------------------------------------------------
+
+ #VL_dPHI  STRESS (kbar)#
+ ----------------------------------------------------------------
+              Stress_x             Stress_y             Stress_z 
+ ----------------------------------------------------------------
+     -13765.6833658415         0.2803390605         0.2810682822 
+          0.2803390605    -13765.6824158223         0.2804675808 
+          0.2810682822         0.2804675808    -13765.6903885735 
+ ----------------------------------------------------------------
+
+ #VL_dVL   STRESS (kbar)#
+ ----------------------------------------------------------------
+              Stress_x             Stress_y             Stress_z 
+ ----------------------------------------------------------------
+      57399.7638658160         4.0513624646         4.0514057770 
+          4.0513624646     57399.7636725233         4.0514914876 
+          4.0514057770         4.0514914876     57399.7638159230 
+ ----------------------------------------------------------------
+
+ #HAR      STRESS (kbar)#
+ ----------------------------------------------------------------
+              Stress_x             Stress_y             Stress_z 
+ ----------------------------------------------------------------
+     -33160.2892114355        -1.4539183151        -1.4536115241 
+         -1.4539183151    -33160.2893028632        -1.4537720226 
+         -1.4536115241        -1.4537720226    -33160.2890292043 
+ ----------------------------------------------------------------
+
+ #EWALD    STRESS (kbar)#
+ ----------------------------------------------------------------
+              Stress_x             Stress_y             Stress_z 
+ ----------------------------------------------------------------
+     -23658.4539282488        -2.5871254589        -2.5871254589 
+         -2.5871254589    -23658.4539282479        -2.5871254589 
+         -2.5871254589        -2.5871254589    -23658.4539282468 
+ ----------------------------------------------------------------
+
+ #cc       STRESS (kbar)#
+ ----------------------------------------------------------------
+              Stress_x             Stress_y             Stress_z 
+ ----------------------------------------------------------------
+          0.0000000000         0.0000000000         0.0000000000 
+          0.0000000000         0.0000000000         0.0000000000 
+          0.0000000000         0.0000000000         0.0000000000 
+ ----------------------------------------------------------------
+
+ #XC       STRESS (kbar)#
+ ----------------------------------------------------------------
+              Stress_x             Stress_y             Stress_z 
+ ----------------------------------------------------------------
+      11606.3718365355        -0.0035857303        -0.0035664547 
+         -0.0035857303     11606.3718338262        -0.0035771208 
+         -0.0035664547        -0.0035771208     11606.3718367171 
+ ----------------------------------------------------------------
+
+ #EXX      STRESS (kbar)#
+ ----------------------------------------------------------------
+              Stress_x             Stress_y             Stress_z 
+ ----------------------------------------------------------------
+       -118.9591673413         0.0448621082         0.0452518147 
+          0.0448621082      -118.9593591126         0.0448692225 
+          0.0452518147         0.0448692225      -118.9579329027 
+ ----------------------------------------------------------------
+
+ #TOTAL    STRESS (kbar)#
+ ----------------------------------------------------------------
+              Stress_x             Stress_y             Stress_z 
+ ----------------------------------------------------------------
+        -32.8797368560         0.0285972494         0.0291780894 
+          0.0285972494       -32.8803669613         0.0284615417 
+          0.0291780894         0.0284615417       -32.8771720050 
+ ----------------------------------------------------------------
+RAW_STRESS,-32.879736856003362,0.028597249437031437,0.029178089401985772,0.028597249437031437,-32.880366961290967,0.028461541744791097,0.029178089401985772,0.028461541744791097,-32.877172005034495
+
+ #TOTAL-STRESS (kbar)#
+ ----------------------------------------------------------------
+              Stress_x             Stress_y             Stress_z 
+ ----------------------------------------------------------------
+        -32.8797368560         0.0285972494         0.0291780894 
+          0.0285972494       -32.8803669613         0.0284615417 
+          0.0291780894         0.0284615417       -32.8771720050 
+ ----------------------------------------------------------------
+ #TOTAL-PRESSURE# (EXCLUDE KINETIC PART OF IONS): -32.879092 kbar
+
+ --------------------------------------------
+ !FINAL_ETOT_IS -96724.5422688898688648 eV
+ --------------------------------------------
+
+
+
+ TIME STATISTICS
+-----------------------------------------------------------------------
+    CLASS_NAME            NAME         TIME/s   CALLS    AVG/s  PER/%  
+-----------------------------------------------------------------------
+                   total               3940.40 13       303.11  100.00 
+ Driver            atomic_world        3940.40 1        3940.40 100.00 
+ Relax_Driver      relax_driver        3916.42 1        3916.42 99.39  
+ ESolver_KS        runner              1585.44 1        1585.44 40.24  
+ ESolver_KS        scf_loop            1577.14 1        1577.14 40.02  
+ HSolverLCAO       solve               242.30  39       6.21    6.15   
+ HSolverLCAO       hamiltSolvePsiK     168.91  312      0.54    4.29   
+ DiagoCusolverMP   Diag_CusolverMP_gvd 166.02  312      0.53    4.21   
+ ModuleIO          ctrl_iter_lcao      1323.70 39       33.94   33.59  
+ ESolver_KS_LCAO   cal_force           2330.97 1        2330.97 59.16  
+ Force_Stress_LCAO getForceStress      2330.96 1        2330.96 59.16  
+-----------------------------------------------------------------------
+
+
+ NAME-------------------------|MEMORY(MB)------------------
+                         total    +20243.8910
+                    ORB::Jl(x)    +17897.6713
+            DensityMatrix::DMK      +769.6681
+                HamiltLCAO::hR      +415.6756
+            DensityMatrix::DMR      +415.3224
+                HamiltLCAO::sR      +151.3903
+       TwoCenterTable: Kinetic       +92.8127
+       TwoCenterTable: Overlap       +92.8127
+      TwoCenterTable: Nonlocal       +75.8245
+                  SF::strucFac       +71.8613
+                  PW_B_K::gcar       +36.0130
+                      Chg::rho       +25.7492
+                 Chg::rho_save       +25.7492
+                 Chg::rho_core       +25.7492
+                 Pot::veff_fix       +25.7492
+                     Pot::veff       +25.7492
+              Pot::veff_smooth       +25.7492
+                  SF::eigts123       +14.8810
+                   PW_B_K::gk2       +12.0043
+                     Chg::rhog       +11.9769
+                Chg::rhog_save       +11.9769
+                Chg::rhog_core       +11.9769
+                 ORB::Gaunt_CH        +6.2439
+
+ Start  Time  : Fri Dec 25 02:58:42 2026
+ Finish Time  : Fri Dec 25 04:04:22 2026
+ Total  Time  : 1 h 5 mins 40 secs 

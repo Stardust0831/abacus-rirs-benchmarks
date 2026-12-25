@@ -26,3 +26,12 @@ In the matched 320-atom runs, the SCF timer minus electronic exchange increased 
 
 - **Fixed electronic state.** Both implementations used the same density, grid, orbitals and lattice after a single SCF, with independent quadrature caches. All eight RI-RS derivative comparisons were below 1e−8 in their respective units after applying the 0.25 exchange fraction. Maximum differences were 6.227e−11 eV/Å and 1.097e−9 kbar.
 - **Independent SCF.** Eight force comparisons and five total-stress comparisons met that threshold. Si₈/PBE0 and both MgO₈ runs exceeded it for stress, up to 1.865e−8 kbar. These checks measure agreement between implementations. Separate five-point total-energy stencils still showed absolute residuals, including 0.00179 eV/Å for Ti x and 0.153 kbar for xx stress in BTO-5/HSE06.
+## Raw inputs and outputs
+
+Sanitized ABACUS input decks (`INPUT`, `KPT`, `STRU`) and full `running_scf.log` outputs for the GPU-derivative (`767e132`) HSE06 supercell runs:
+
+| Case | Raw directory |
+|---|---|
+| BTO-40 HSE06 GPU derivatives (4×V100) | [runs/bto40-hse06-gpu](runs/bto40-hse06-gpu) |
+| BTO-135 HSE06 GPU derivatives (4×V100) | [runs/bto135-hse06-gpu](runs/bto135-hse06-gpu) |
+| BTO-320 HSE06 GPU derivatives (8×V100) | [runs/bto320-hse06-gpu](runs/bto320-hse06-gpu) |

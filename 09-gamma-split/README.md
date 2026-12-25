@@ -53,3 +53,16 @@ Five-point central differences use $`h_x = 0.001\ \text{Å}`$ and $`h_{xx} = 0.0
 | `hf` SCF | BTO-40 | `0.45+t3.8` | +0.035376 | −0.001357 |
 
 Under identical inputs, native LibRI PBE0 diverged on five-atom BaTiO₃ in both default and damped mixing (`drho ≈ 0.04–0.05`) and produced unphysical stresses on Si₈ (−3357 kbar) and MgO₈ (−33607 kbar), whereas RI-RS PBE0 converged cleanly on all cells (including 2×1×1 k-meshes on Si₈ and BTO₅) with five-point-verified stresses. One extra dense-grid HF displacement point (`dense-hf` BTO₅ `dx2` at 144³) hit the wall-time limit; all other 239 cases completed.
+## Raw inputs and outputs
+
+Sanitized representative ABACUS input decks (`INPUT`, `KPT`, `STRU`) and full `running_scf.log` outputs (preserving SCF convergence, `!FINAL_ETOT_IS`, forces, stress, and timers; excluding large binary restarts/wavefunctions):
+
+| Case | Raw directory |
+|---|---|
+| Si₈ PBE0 (Γ, γ = 0.45) | [runs/si8-pbe0](runs/si8-pbe0) |
+| MgO₈ PBE0 (Γ, γ = 0.45) | [runs/mgo8-pbe0](runs/mgo8-pbe0) |
+| BaTiO₃ 5-atom PBE0 (Γ, γ = 0.45) | [runs/bto5-pbe0](runs/bto5-pbe0) |
+| BaTiO₃ 40-atom PBE0 (Γ, γ = 0.45, `:tail=3.8`) | [runs/bto40-pbe0](runs/bto40-pbe0) |
+| BaTiO₃ 40-atom HF (Γ, γ = 0.45, `:tail=3.8`) | [runs/bto40-hf](runs/bto40-hf) |
+| Si₈ PBE0 (2×1×1 k-mesh, γ = 0.45) | [runs/si8-pbe0-2x1x1](runs/si8-pbe0-2x1x1) |
+| BaTiO₃ 5-atom PBE0 (2×1×1 k-mesh, γ = 0.45) | [runs/bto5-pbe0-2x1x1](runs/bto5-pbe0-2x1x1) |

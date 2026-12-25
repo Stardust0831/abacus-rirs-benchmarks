@@ -1,0 +1,43 @@
+INPUT_PARAMETERS
+suffix                   cal
+calculation              scf
+basis_type               lcao
+ks_solver                scalapack_gvx
+pseudo_dir               ../../../pseudopotentials_orbitals
+orbital_dir              ../../../pseudopotentials_orbitals
+symmetry                 -1
+gamma_only               0
+nspin                    1
+cal_force 1
+cal_stress 1
+ecutwfc                  100
+ecutrho                  400
+scf_nmax                 160
+scf_thr                  1e-9
+mixing_type              broyden
+mixing_beta              0.4
+smearing_method          fixed
+dft_functional pbe0
+device                   gpu
+nx                       144
+ny                       144
+nz                       144
+exx_real_number          1
+exx_separate_loop        1
+exx_hybrid_step          100
+exx_mixing_beta          1
+exx_pca_threshold        1e-4
+exx_ccp_rmesh_times      4.2
+exx_v_threshold          0
+exx_v_grad_threshold     0
+exx_v_grad_r_threshold   0
+exx_dm_threshold         1e-8
+device_exx               gpu
+init_chg                 dmk
+read_file_dir            <cluster-path>
+
+test_stress 1
+test_force 1
+
+exx_fock_alpha 0.25
+exx_singularity_correction massidda

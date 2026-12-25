@@ -43,3 +43,15 @@ These HSE06 pairs used 100 Ry, LCAO, 25% exchange, ω = 0.11 bohr⁻¹, symmetry
 [Independent SCF comparisons](independent_scf.csv) use the deterministic `a218f32` implementation against `a4b0302` with four ranks, one thread per rank and `scf_thr=1e-10`. Across Si₈ and BTO-5, HSE06 and PBE0, and three meshes, energy and force passed **12/12** at 1e−8 eV and 1e−8 eV/Å. Stress passed **9/12** at 1e−8 kbar. Si₈/HSE06 at 3×3×3 and both BTO-5 cases at 2×1×1 exceeded this limit, up to 5.094e−8 kbar.
 
 [Paired differences](paired_accuracy.csv) separately compare each grouping variant with `a218f32` at the same settings. The four additional two-GPU 2×2×2 pairs used `scf_thr=1e-10`, `kpar=2` and cuSOLVER diagonalization. BTO-5 stress differences reached 2.096e−8 kbar for HSE06 and 3.764e−8 kbar for PBE0. Five-point total-energy derivatives also retained residuals above 1e−8. Agreement between implementations alone does not establish derivative accuracy.
+## Raw inputs and outputs
+
+Sanitized ABACUS input decks (`INPUT`, `KPT`, `STRU`) and full `running_scf.log` outputs for the headline multi-k supercell and `q`-group runs (excluding large binary restarts/wavefunctions):
+
+| Case | Raw directory |
+|---|---|
+| BTO-135 HSE06 2×2×2 (8×V100, converged with forces & stress) | [runs/bto135-hse06-2x2x2](runs/bto135-hse06-2x2x2) |
+| BTO-135 HSE06 3×3×3 (8×V100, 5-round checkpoint) | [runs/bto135-hse06-3x3x3](runs/bto135-hse06-3x3x3) |
+| BTO-5 HSE06 3×3×3 (`q`-group reuse, 8×V100) | [runs/bto5-hse06-3x3x3-qgroup-8gpu](runs/bto5-hse06-3x3x3-qgroup-8gpu) |
+| BTO-40 HSE06 2×2×2 (`q`-group reuse, 4×V100) | [runs/bto40-hse06-2x2x2-qgroup-4gpu](runs/bto40-hse06-2x2x2-qgroup-4gpu) |
+| BTO-40 HSE06 2×2×2 (`q`-group reuse, 8×V100) | [runs/bto40-hse06-2x2x2-qgroup-8gpu](runs/bto40-hse06-2x2x2-qgroup-8gpu) |
+| BTO-135 HSE06 2×2×2 (`q`-group 2×4, 1 EXX update + derivatives) | [runs/bto135-hse06-2x2x2-qgroup-2x4](runs/bto135-hse06-2x2x2-qgroup-2x4) |
