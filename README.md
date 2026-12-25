@@ -2,20 +2,32 @@
 
 This repository collects inputs and measured results for variational real-space resolution of the identity (RI-RS) in ABACUS. The original four suites contain 29 input decks. Ten additional studies cover accuracy, memory, parallel scaling, GPU derivatives, distributed multi-k exchange, linear-scaling O(N) local-domain RI-RS, and post-SCF virtual-band / band-gap projection. See [RFC #8649](https://github.com/deepmodeling/abacus-develop/issues/8649) and [draft #8650](https://github.com/deepmodeling/abacus-develop/pull/8650). Calculations used the [Open-SAI](https://www.open-sai.com/?lang=en-US) cluster.
 
-Start with the [shared files and preparation commands](pseudopotentials_orbitals/README.md) for suites 01–04. For the later studies, see [additional inputs](#additional-inputs) and [software](#software). Studies **09–14** reflect the current integrated draft ([PR #8650](https://github.com/deepmodeling/abacus-develop/pull/8650), current HEAD **`4bb49d14`** on `experiment/outer-ri-inner-rirs-20261222`); studies **01–08** are preserved as historical development archives and predate the integrated range-split / linear-scaling / virtual-band implementation.
+Start with the [shared files and preparation commands](pseudopotentials_orbitals/README.md) for suites 01–04. For the later studies, see [additional inputs](#additional-inputs) and [software](#software). The measurements below come from the development builds documented in each study. For historical reproduction, use the revision and settings from that study. Suites 01–08 predate the integrated range split, local fitting and virtual bands.
 
-## Code version, mode switches, and log verification (`4bb49d14`)
+## Code version, mode switches, and log verification
 
-Always build `abacus_std_gpu` and `rirs_quadrature` (`fine.so`) from the **same** ABACUS commit (`4bb49d14` on `experiment/outer-ri-inner-rirs-20261222`) and set `RIRS_LIB=/path/to/build/fine.so`. All RI-RS modes require the same base switches (`ABACUS_POLARON=bilateral`, `RIRS_RAW=II`, `RIRS_ADAPT=1`, `RIRS_ALPHA=6`); if these are unset, ABACUS silently runs native LibRI instead. **Always check stdout for the mode fingerprint below** to verify that the intended code path actually ran.
+[Draft #8650](https://github.com/deepmodeling/abacus-develop/pull/8650) at [`355f9123`](https://github.com/Stardust0831/abacus-develop/commit/355f9123db9b147447555ff42234cd72950142f5) builds RI-RS into `abacus_std_gpu`. The separate `fine.so` plugin, `RIRS_LIB` and earlier SCF switches such as `ABACUS_POLARON`, `RIRS_ALPHA`, `RIRS_QUAD`, `RIRS_GAMMA` and `RIRS_LINEAR` have been removed. Select the exchange method in `INPUT`. Omitting `exx_rirs` or setting `exx_rirs off` keeps native LibRI.
 
-| Mode (current draft `4bb49d14`) | Additional switches (on top of base `ABACUS_POLARON=bilateral RIRS_RAW=II RIRS_ADAPT=1 RIRS_ALPHA=6 RIRS_LIB=...`) | Required stdout fingerprint | Studies |
+For a real Γ HSE06 calculation with an LCAO basis, use a complete mesh and disable symmetry reduction. This example uses six interpolation points per orbital.
+
+```text
+symmetry -1
+exx_real_number 1
+exx_rirs alpha=6,compact=1,ks_release=1,grid=60x974:0:1e-12:becke2:equal:tail=3.8
+```
+
+Use a single comma-separated value without spaces. For unsplit HSE06 the only required option is `alpha`, a positive integer. The examples use a specific quadrature grid. Check its convergence for your system. Both `compact` and `ks_release` default to `0`.
+
+| Mode | Settings | Check in `running_scf.log` | Related studies |
 |---|---|---|---|
-| **Γ-point global dense RI-RS** (HSE06 / PBE0 / HF) | `RIRS_GAMMA=0.45`, `RIRS_QUAD="60x974:0:1e-12:pruned:becke2:equal:tail=3.8"`, `RIRS_EXTENT=4.2`, `RIRS_FINE=1`, `RIRS_COMPACT=1`, `RIRS_KS_RELEASE=1` (unset `RIRS_LINEAR`) | `RIRS_GAMMA,n=...,p=...` and `RIRS_IO,exchange,...` | [09](09-gamma-split/README.md), [10](10-force-stress-scaling/README.md), [11](11-force-stress-gpu/README.md) |
-| **Multi-k distributed Bloch RI-RS + q-groups** | Same range-split & quadrature switches as above; `RIRS_Q_GROUP_SIZE=auto\|all\|<divisor>` (default `auto`), `RIRS_Q_REUSE=0` only to disable cross-q sample reuse | `RIRS_BLOCH,N=...`, `RIRS_Q,...`, `RIRS_BATCH,...` | [12](12-multik-distributed-qgroup/README.md) |
-| **Opt-in O(N) linear-scaling Γ RI-RS** | Add `RIRS_LINEAR="atom:rq=18:ro=18:it=128:tol=1e-5:ftol=1e-6:tail=3.8"` to the Γ-point dense switches | `RIRS_LINEAR_FIT,nblocks=...,active=...,resident=...` | [13](13-linear-scaling-on/README.md) |
-| **Opt-in post-SCF virtual-band projection** (`B` / `B+`) | Add `RIRS_VIRTUAL_BANDS="16"` (or `"200"` for full virtual space; `out_band 1 8`, single-rank); for Γ HSE06 `B+` also add `RIRS_VIRTUAL_RESIDUAL="56 8 16"` | `RIRS_VIRTUAL_BEGIN`, `RIRS_VIRTUAL,B...`, `RIRS_VIRTUAL_STATE,0,0,0`, `RIRS_VIRTUAL_END` | [14](14-bandgap-virtual-bands/README.md) |
+| Dense Γ HSE06 | Use the example above. | `RI-RS Gamma`, `gamma 0` | [10](10-force-stress-scaling/README.md), [11](11-force-stress-gpu/README.md) |
+| Range split at Γ | Append `,gamma=0.45` to the example. The split must exceed the physical screening parameter. For PBE0 or HF also set `exx_singularity_correction massidda` on its own line. | `RI-RS Gamma`, `gamma 0.45` | [09](09-gamma-split/README.md) |
+| Multi-k Bloch | Use a complete rectangular mesh and `exx_real_number 0`. Keep `alpha` and `grid`. The defaults are `q_group_size=auto,q_reuse=1`. A fixed group size must divide the MPI rank count. | `RI-RS Bloch` | [12](12-multik-distributed-qgroup/README.md) |
+| Local Γ HSE06 | Append `,linear=atom:rq=18:ro=18:it=256:tol=1e-7:ftol=1e-8:tail=3.8` to the unsplit example. Local fitting requires real Γ and excludes `gamma`. | `RI-RS local` | [13](13-linear-scaling-on/README.md) |
 
-> **Deprecated switches (do NOT set on current draft `4bb49d14`)**: legacy early-prototype variables `RIRS_DISTRIBUTED`, `RIRS_SHARED_FIT`, `RIRS_STRIPE_SOLVE`, `RIRS_GRID_SOCKET`, and `RIRS_IDEAL` (along with the legacy `03-bto-scale-135-320-500/scripts/` launcher/parser scripts) have been retired. Set `OPENBLAS_NUM_THREADS=1` and match `OMP_NUM_THREADS` to the physical cores per MPI rank (e.g., `OMP_NUM_THREADS=4` for `--map-by ppr:8:node:pe=4`).
+**Post-SCF virtual bands** ([study 14](14-bandgap-virtual-bands/README.md)) retain separate, optional environment settings. For a converged, closed-shell dense Γ HSE06 run on one MPI rank, set `exx_separate_loop 1` and `out_band 1 8` in `INPUT`. Set `RIRS_VIRTUAL_BANDS="2 4"` for the RI-V projection (B). Add `RIRS_VIRTUAL_FIT="0.01 2"` and `RIRS_VIRTUAL_ALPHA=6` for an augmented fit (A), or `RIRS_VIRTUAL_RESIDUAL="24 4 4"` for the residual correction (B+). These are small test windows. Converge the virtual space and residual grid independently. Check stdout for `RIRS_VIRTUAL_BEGIN`, the projected bands, `RIRS_VIRTUAL_STATE,0,0,0` and `RIRS_VIRTUAL_END`.
+
+## Archived studies
 
 | Study | What the measurements establish |
 |---|---|
@@ -27,7 +39,7 @@ Always build `abacus_std_gpu` and `rirs_quadrature` (`fine.so`) from the **same*
 | [10 · Force and stress scaling](10-force-stress-scaling/README.md) | Measure time and memory for distorted BaTiO₃ cells with 40, 135 and 320 atoms. [Results](10-force-stress-scaling/quick_benchmark.csv) include five converged RI-RS runs and three native LibRI memory failures. |
 | [11 · GPU forces and stress](11-force-stress-gpu/README.md) | At Γ the shared final stage sped up by 1.62×, 1.40× and 1.34× on BTO-40, 135 and 320. Compare fixed-state derivatives and independent SCF results. |
 | [12 · Distributed multi-k exchange](12-multik-distributed-qgroup/README.md) | BTO-135 converged with forces and stress at 2×2×2 in 6 h 29 min 55 s (39.99 GiB host, 5,748 MiB peak per GPU). The cancelled 3×3×3 run completed five EXX rounds. Separate q-group tests cover single-GPU and distributed fits. |
-| [13 · Linear-scaling O(N) RI-RS](13-linear-scaling-on/README.md) | Opt-in `RIRS_LINEAR` path on distorted BTO-135, 320 and 500 maintains 0.054 mHa/atom energy error and 0.56–0.65 meV/Å max force error while cutting BTO-500 peak host RSS (115.3→73.5 GiB), peak GPU VRAM (15,088→8,434 MiB) and force time (1.79× faster), and enabling 720-atom EXX on 8× 16 GiB V100s. |
+| [13 · Linear-scaling O(N) RI-RS](13-linear-scaling-on/README.md) | The local fit on distorted BTO-135, 320 and 500 maintains 0.054 mHa/atom energy error and 0.56–0.65 meV/Å max force error while cutting BTO-500 peak host RSS (115.3→73.5 GiB), peak GPU VRAM (15,088→8,434 MiB) and force time (1.79× faster), and enabling 720-atom EXX on 8× 16 GiB V100s. |
 | [14 · Band gap and virtual bands](14-bandgap-virtual-bands/README.md) | Same-NAO exact 4-center (`Scale 0`) band-gap benchmark on Si₈, MgO₈, and BTO₅ plus opt-in post-SCF virtual-band projection (`B` / `B+`), reducing CBM error to 0.002–0.013 meV, lowest-8 empty error to 0.012–0.039 meV, and BTO₅ degeneracy splitting from 5.4926 to 0.00016 meV with zero SCF perturbation. |
 
 ## BTO40 grid accuracy
@@ -84,7 +96,7 @@ The optimized method remained slower than native LibRI. [BTO5 inputs](04-kpoints
 
 ## Software
 
-The data span development builds of ABACUS v3.11.0-beta15. The [integrated draft](https://github.com/deepmodeling/abacus-develop/pull/8650) includes distributed Γ and general k-point code. See the [module guide](https://github.com/Stardust0831/abacus-develop/blob/experiment/outer-ri-inner-rirs-20261222/source/source_lcao/module_ri/streaming/README.md) for runtime options. Historical experiments used matching binaries and initialization as described in each guide. Diagnostic probes and binaries are omitted.
+The data span development builds of ABACUS v3.11.0-beta15. See the [RI-RS module guide](https://github.com/Stardust0831/abacus-develop/blob/355f9123db9b147447555ff42234cd72950142f5/source/source_lcao/module_ri/ri_rs/README.md) for current runtime options. Earlier suite guides record their original launch settings. Diagnostic probes and binaries are omitted.
 
 For the public build use CUDA with cuBLAS and cuSOLVER, MPI, ScaLAPACK, Libxc, LibRI with GPU support, LibComm and the corresponding DDLA dependency. From the ABACUS source root, configure dependency paths for the local installation and build for V100 (SM 70).
 
@@ -92,16 +104,16 @@ For the public build use CUDA with cuBLAS and cuSOLVER, MPI, ScaLAPACK, Libxc, L
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DUSE_CUDA=ON \
   -DCMAKE_CUDA_ARCHITECTURES=70 -DENABLE_LIBRI=ON -DENABLE_LIBRI_GPU=ON \
   -DENABLE_LIBXC=ON -DENABLE_ELPA=OFF
-cmake --build build --target abacus_std_gpu rirs_quadrature
+cmake --build build --target abacus_std_gpu
 ```
 
-Set `ABACUS` and `RIRS_LIB` to the absolute paths of the GPU executable and the matching library. Use the per-suite launch instructions. The interpolation density is six points per atomic orbital, independent of the HSE exchange fraction.
+Run the resulting `abacus_std_gpu` executable with the selected `INPUT`. Set `OPENBLAS_NUM_THREADS=1` and match `OMP_NUM_THREADS` to the cores per MPI rank. The example uses `alpha=6`, independent of the HSE exchange fraction.
 
 ```math
 N_{\mathrm{grid}} = 6\,N_{\mathrm{AO}}
 ```
 
-For distributed dense operations add `-DENABLE_CUBLASMP=ON -DENABLE_CUSOLVERMP=ON` at configure time and provide the corresponding libraries. With both options off, the local solver uses one GPU even when multiple ranks integrate. The module and executable must come from the same build. Older guides record historical settings. Omit `RIRS_SHARED_FIT`, `RIRS_DISTRIBUTED` and `RIRS_STRIPE_SOLVE` on the integrated draft. For the small cells that use GPU XC, configure `ENABLE_LIBXC_CUDA=ON` with a CUDA-enabled Libxc.
+For distributed dense operations add `-DENABLE_CUBLASMP=ON -DENABLE_CUSOLVERMP=ON` at configure time and provide the corresponding libraries. With both options off, the local solver uses one GPU even when multiple ranks integrate. For the small cells that use GPU XC, configure `ENABLE_LIBXC_CUDA=ON` with a CUDA-enabled Libxc.
 
 ## Additional inputs
 
