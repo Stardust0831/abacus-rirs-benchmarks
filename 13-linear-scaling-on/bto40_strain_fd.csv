@@ -1,0 +1,10 @@
+check,component,h,scf_thr,analytic_kbar,fd_kbar,diff_ana_minus_fd_kbar,notes
+linear_hse06_xx_5pt,xx,0.0002,1e-10,-60.475978,-60.555356,+0.079378,5-pt FD; includes shared +0.10 kbar upstream ABACUS LibXC gga_x_wpbeh GGA stress baseline
+linear_hse06_xx_3pt,xx,0.0002,1e-10,-60.475978,-60.582332,+0.106354,3-pt FD on RIRS_LINEAR (tol=ftol=1e-9)
+dense_hse06_xx_3pt,xx,0.0002,1e-10,-60.825870,-60.924180,+0.098310,3-pt FD on global dense RI-RS showing the same +0.0983 kbar LibXC baseline
+differential_linear_minus_dense_xx,xx,0.0002,1e-10,+0.349892,+0.341847,+0.008044,Cancels shared LibXC baseline: 0.0080 kbar (5.2e-5 rel. to -154.4 kbar EXX stress)
+linear_hse06_xy_5pt,xy,0.0002,1e-10,0.161637,0.155880,+0.005757,5-pt symmetric shear FD (E_xy = E_yx = eps/2)
+native_abacus_pbe_xx_5pt,xx,0.0002,1e-10,63.920893,63.922907,-0.002015,"Native ABACUS PBE baseline (no LibXC wpbeh, no EXX)"
+native_abacus_pbe_xy_5pt,xy,0.0002,1e-10,0.103171,0.103178,-0.000007,Native ABACUS PBE shear baseline
+pure_libxc_gga_x_wpbeh_c_pbe_xx_3pt,xx,0.0002,1e-10,69.595791,68.942150,+0.653640,Pure LibXC HSE GGA without EXX/RI-RS; proves upstream LibXC wpbeh stress offset
+linear_fourier_translated_vs_direct,9comp,0.0,1e-10,0.000000,0.000000,0.0000003,Max abs diff across 9 EXX stress components: translated vs RIRS_FOURIER_DIRECT=1

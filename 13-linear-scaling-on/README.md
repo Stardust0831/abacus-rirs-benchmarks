@@ -30,6 +30,31 @@ Key observations across the 135–500 atom converged full-SCF + force pairs:
 
 An additional BTO-135 comparison in [scaling_summary.csv](scaling_summary.csv) tests `cell` mode (5-atom primitive-cell blocks, `tail = 4.4`): ΔE drops to `0.02268 mHa/atom` (`0.617 meV/atom`) with max force error `0.776 meV/Å` (`0.353 meV/Å` RMS), whereas `atom` mode (`tail = 3.8` or `4.4`) preserves cubic symmetry, cuts active fitting entries by 4.25×, and gives lower force error (`0.651 meV/Å` max, `0.152 meV/Å` RMS).
 
+## Analytic stress verification & full force + stress scaling (135–500 atoms)
+
+[Stress scaling summary](stress_scaling_summary.csv) and [9-component stress tensor comparison](stress_tensor_comparison.csv) benchmark `cal_force = 1` + `cal_stress = 1` on 8× V100-16GB GPUs (`build-mp` at commit `80cd0ce8`, `RIRS_LINEAR=atom:rq=18:ro=18:it=128:tol=1e-5:ftol=1e-6:tail=3.8`) against the identical global dense RI-RS baseline (`cal_force = 1`, `cal_stress = 1`):
+
+| System | Mode (`init_chg`) | Prepare (s) | Steady EXX (s) | RI-RS Force+Stress (s) | ABACUS Force+Stress (s) | Wall (s) | Host RSS (GiB) | Peak GPU (MiB) | ΔE (mHa/at) | Max \|ΔF\| / RMS (meV/Å) | Max \|Δσ\| / RMS / Off-diag (kbar) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| BTO-135 (3×3×3) | Dense (`atomic`) | 17.14 | 34.18 | 92.29 | 98.86 | 692.4 | 42.26 | 3,702 | ref | ref | ref |
+| BTO-135 (3×3×3) | Linear (`atomic`) | 14.17 | 38.85 | 71.44 | 77.72 | 758.3 | 43.06 | 3,534 | 0.05403 | 0.651 / 0.152 | 0.361 / 0.208 / 0.0063 |
+| BTO-135 (3×3×3) | Dense (`file`) | 16.81 | 32.70 | 90.70 | 96.87 | 642.2 | 42.24 | 3,702 | ref | ref | ref |
+| BTO-135 (3×3×3) | Linear (`file`) | 13.97 | 38.39 | **71.15** | **77.34** | 739.9 | 43.09 | 3,534 | 0.05403 | 0.651 / 0.152 | **0.361 / 0.208 / 0.0063** |
+| BTO-320 (4×4×4) | Dense (`file`) | 24.31 | 164.63 | 415.06 | 430.17 | 2,889.3 | 65.45 | 10,208 | ref | ref | ref |
+| BTO-320 (4×4×4) | Linear (`file`) | **15.70** | 188.57 | **270.32** | **285.95** | 3,105.5 | **50.74** | **6,768** | 0.05397 | 0.558 / 0.137 | **0.367 / 0.211 / 0.0055** |
+| BTO-500 (4×5×5) | Dense (`file`) | 37.61 | 382.27 | 953.08 | 980.51 | 6,134.6 | 118.07 | 15,088 | ref | ref | ref |
+| BTO-500 (4×5×5) | Linear (`file`) | **17.83** | 408.18 | **494.51** | **522.99** | **6,017.9** | **73.49** | **8,434** | 0.05386 | 0.614 / 0.131 | **0.361 / 0.208 / 0.0030** |
+
+Key stress findings:
+
+- **Size-consistent 9-component stress accuracy**: Across BTO-40 / 135 / 320 / 500, the full 9-component stress difference vs. global dense RI-RS stays constant at **0.346–0.367 kbar** max (**0.208–0.211 kbar** 9-component RMS), with off-diagonal shear errors **≤ 0.0063 kbar** (0.0030 kbar at 500 atoms). On the anisotropic 4×5×5 BTO-500 cell (`σ_xx = −13.65 kbar`, `σ_yy ≈ σ_zz = −14.30 kbar`), the 0.64 kbar axial anisotropy is reproduced within 0.002 kbar.
+- **Near-zero marginal stress overhead & end-to-end 500-atom crossover**: Enabling `cal_stress = 1` adds only **+3.6 s (+0.7%)** to `RIRS_LINEAR` at 500 atoms (`490.9 → 494.5 s`), vs. **+75.7 s (+8.6%)** for global dense (`877.4 → 953.1 s`), widening the `RIRS_IO,force` (force+stress) speedup to **1.27× → 1.54× → 1.93×** (ABACUS `getForceStress` **1.25× → 1.50× → 1.87×**). At 500 atoms, `RIRS_LINEAR` overtakes global dense in total walltime (**6,017.9 s vs. 6,134.6 s**, **1.02×**) while reducing host peak sum-RSS from **118.07 GiB to 73.49 GiB (1.61×)** and peak per-GPU VRAM from **15,088 MiB to 8,434 MiB (1.79×)**.
+- **Charge-density restart (`init_chg = file`) evaluation**: Reloading `ABACUS-CHARGE-DENSITY.restart` on BTO-135 matches cold-start energy to `≤ 8.7e−11 eV`, forces to `≤ 1e−6 meV/Å`, and all 9 stress components to `≤ 1.1e−9 kbar`. It saves ~5 initial PBE KS solves (`50.1 s` / 7.2% on dense, `18.4 s` / 2.4% on linear); outer EXX loops (9–10) still run from scratch because ABACUS does not persist the EXX Fock operator.
+- **BTO-40 5-point strain finite-difference & Fourier check** ([bto40_strain_fd.csv](bto40_strain_fd.csv), `h = 0.0002`, `scf_thr = 1e-10`, `tol = ftol = 1e-9`):
+  - `RIRS_LINEAR` `xx` 5-pt FD: analytic `−60.4760 kbar` vs. 5-pt FD `−60.5554 kbar` (`+0.0794 kbar`; 3-pt FD `−60.5823 kbar`, `+0.1064 kbar`); symmetric shear `xy` 5-pt FD: analytic `+0.1616 kbar` vs. 5-pt FD `+0.1559 kbar` (`+0.0058 kbar`).
+  - Global dense RI-RS exhibits the same `+0.0983 kbar` `xx` offset (`−60.8259` vs. `−60.9242 kbar`), and pure LibXC HSE-GGA (`gga_x_wpbeh + gga_c_pbe`, zero EXX/RI-RS) exhibits `+0.6536 kbar` (vs. `−0.0020 kbar` for native ABACUS PBE), isolating the shared `+0.10 kbar` offset to upstream ABACUS LibXC `gga_x_wpbeh` GGA stress. Differencing `(Linear − Dense)` cancels this baseline to **0.0080 kbar** (`5.2e−5` relative to the `−154.4 kbar` EXX stress).
+  - `linear_fourier.h` translated vs. direct (`RIRS_FOURIER_DIRECT = 1`) cross-check agrees to **3.5e−7 kbar** across all 9 stress components.
+
 ## Formulation studies (Phase 1 & Phase 2)
 
 - **Route A vs. Route B** ([route_comparison.csv](route_comparison.csv)): On frozen BTO-135 and BTO-320 matrices, one-shot local-domain assembly (Route A: `A_core`, `A_12`–`A_20`) fails with large residuals (1.42–78.86) and energy errors >1,800 mHa/atom despite positive-definite local pivots. Sparse Galerkin Additive Schwarz / block-Jacobi PCG (Route B: `B_AS`) achieves strict O(N) active storage (3.70% at 135 atoms, 1.56% at 320 atoms; exact 2.370× growth) and N-independent convergence: 0.65 mHa/atom at 16 steps, 0.153 mHa/atom at 32 steps, 0.048 mHa/atom at 64 steps, and 0.0265 mHa/atom at 128 steps on both 135 and 320 atoms (`min_Q_pivot = 6.15e-10`, `min_V_pivot = 0.1303`).
@@ -48,8 +73,10 @@ An additional BTO-135 comparison in [scaling_summary.csv](scaling_summary.csv) t
 - Runtime environment and launch parameters: [inputs/env.sh](inputs/env.sh)
 - Sanitized ABACUS input decks (`INPUT`, `KPT`, `STRU`; point `pseudo_dir`/`orbital_dir` to `../../../pseudopotentials_orbitals` after staging orbitals with [pseudopotentials_orbitals/prepare.py](../pseudopotentials_orbitals/prepare.py)):
   - [inputs/bto135](inputs/bto135/) · [inputs/bto320](inputs/bto320/) · [inputs/bto500](inputs/bto500/) · [inputs/bto720](inputs/bto720/)
+  - Force + stress (`cal_force = 1`, `cal_stress = 1`): [inputs/bto40_stress](inputs/bto40_stress/) · [inputs/bto135_stress](inputs/bto135_stress/) · [inputs/bto320_stress](inputs/bto320_stress/) · [inputs/bto500_stress](inputs/bto500_stress/)
 - Sanitized ABACUS `running_scf.log` and `RIRS_IO` / `RIRS_LINEAR_FIT` timing extracts:
   - [outputs/bto135](outputs/bto135/) ([running_scf.log](outputs/bto135/running_scf.log), [rirs_timing.txt](outputs/bto135/rirs_timing.txt))
   - [outputs/bto320](outputs/bto320/) ([running_scf.log](outputs/bto320/running_scf.log), [rirs_timing.txt](outputs/bto320/rirs_timing.txt))
   - [outputs/bto500](outputs/bto500/) ([running_scf.log](outputs/bto500/running_scf.log), [rirs_timing.txt](outputs/bto500/rirs_timing.txt))
   - [outputs/bto720](outputs/bto720/) ([running_scf.log](outputs/bto720/running_scf.log), [rirs_timing.txt](outputs/bto720/rirs_timing.txt))
+  - Force + stress paired linear & dense outputs: [outputs/bto40_stress](outputs/bto40_stress/) · [outputs/bto135_stress](outputs/bto135_stress/) · [outputs/bto320_stress](outputs/bto320_stress/) · [outputs/bto500_stress](outputs/bto500_stress/)
