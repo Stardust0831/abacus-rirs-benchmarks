@@ -2,13 +2,15 @@
 
 ## Executive summary and capability boundaries
 
-**Dense HSE06 is best supported for the tested near-integer occupations.** In the same numerical atomic orbitals (NAOs), converged RI-RS energies differ from direct four-center exchange by +0.111710 to +0.272867 meV/atom on three Γ cells. On GaAs and MoS₂ the four-center check covers only the first exchange evaluation on fixed PBE orbitals.
+**RI-RS first exchange agrees with same-NAO four-center integration to within 1 meV/atom in 28 of 29 pairs.** The [matrix](#first-exchange-across-all-29-pairs) uses the occupied PBE subspace in a finite numerical atomic orbital (NAO) basis. Eight Γ cases also have self-consistent four-center references. All measurements used the [Open-SAI cluster](https://www.open-sai.com/?lang=en-US).
 
 In study 15, both methods converged for 22 of 25 dense pairs across 18 structures. None met every screening criterion. Several native references have large derivative errors. The comparisons below identify the reference, the observable and the electronic state separately.
 
 | Boundary | Implication |
 | --- | --- |
-| Stress | Water-24 xy differs from the five-point derivative by −1.590674 kbar. Check shear independently before variable-cell work. |
+| Stress | [Mirroring the upper triangle](21-shear-stress-upper-triangle/README.md) reduced the water-24 xy residual to −0.000110 kbar. CeO₂ retains step-sensitive total-energy residuals. |
+| Pure HF | LiH is the outlier at +1.238 meV/atom against four-center exchange. The native LibRI solution became unstable. |
+| Scale | [Direct dense exchange](23-bto-dense-unfolded-scaling/README.md) scales approximately cubically here. The 500-atom dense run stopped during SCF. |
 | Spin and symmetry | The audited RI-RS build rejected [`nspin=4`](15-diverse-systems-audit/runs/H2O-spin4/INPUT) and [`symmetry=1`](15-diverse-systems-audit/runs/H2O-sym/INPUT). Collinear spin has separate tests. |
 | Metals | Ag has a 3.896 meV occupied outlier at 6³. The virtual projection rejects fractional occupations in Al. Ag results are raw SCF spectra. |
 | Local fit | Use real Γ and check coverage, boundary weight and PCG convergence. No Ag-32 pair converged. At 10 bohr the Gaussian fit had nonpositive curvature. |
@@ -17,7 +19,7 @@ In study 15, both methods converged for 22 of 25 dense pairs across 18 structure
 
 Use the archived revision for historical runs. The [version and build guide](README.md) explains changes to the plugin, folding and input switches. The [basis manifest](pseudopotentials_orbitals/files.csv) and [staging guide](pseudopotentials_orbitals/README.md) identify the exact files and archive variants.
 
-The numbered studies use SG15 ONCV PBE potentials. BTO denotes BaTiO₃ with 10 bohr DZP orbitals. Study 04 has distinct Ti and O files with the same names. Si8 denotes the 8 bohr Si TZDP basis here, MgO8 the 8 bohr Mg and O files from ABACUS tests. Standard means the element-specific StandardOrbitals V2.0 files listed in STRU. PW uses the same potentials without NAOs.
+Most studies use SG15 ONCV PBE potentials. Study 22 also uses the public [Dojo-NC-SR set](22-exact-4center-reference-matrix/dojo.csv). Study 24 identifies each [basis file](24-production-hardening-ceo2/basis.csv), including the site Ce potential and orbital. BTO denotes BaTiO₃ with 10 bohr DZP orbitals. Study 04 has distinct Ti and O files with the same names. Si8 denotes the 8 bohr Si TZDP basis here, MgO8 the 8 bohr Mg and O files from ABACUS tests. Standard means the element-specific StandardOrbitals V2.0 files listed in STRU. PW uses the same potentials without NAOs.
 
 Cutoffs and smearing widths are in Ry. FD here means Fermi–Dirac, G Gaussian, MP Methfessel–Paxton. A dash means the deck omits that setting. P marks a converged, production-like workload for the specified observable. M marks a method check, diagnostic or limit test. Both require independent convergence tests for a new system.
 
@@ -43,16 +45,64 @@ Cutoffs and smearing widths are in Ry. FD here means Fermi–Dirac, G Gaussian, 
 | 18 | M | O₂, SiV-15, GaAs-16, Al | Standard | 100 | Γ, 3³ | FD 0.002 / 0.02, fixed | −1 |
 | 19 | M | BTO-135, GaAs-16, Al, water | BTO, Standard | 100 | Γ | FD 0.002 / 0.02 | −1 |
 | 20 | M | Ag₁, Ag₃₂ | Standard 7 bohr | 100 | 4³, 6³, Γ | G, FD, MP 0.015 / MP 0.07 | 0 |
+| 21 | M | Water-24, H₂O | Standard | 100 | Γ | FD 0.002 | −1 |
+| 22 | M | 18 SG15 structures and 4 Dojo pairs | Standard / Dojo DZP / PW | 100 / 160, 200 | Γ, 2³, 3³, 3×3×1, 4×1×1 | FD 0.002 / 0.02, fixed | −1 |
+| 23 | P/M | BTO-135, 320, 500 | BTO | 100 | Γ | — | −1 |
+| 24 | M | O₂, Si vacancy, Si₈, Si₁₆, CeO₂ | 6 bohr O and Si, 8 bohr Ce | 60, 70, 90, 100 | Γ | fixed | −1 |
 
-† Rejection probe only. Meshes and widths are the union over each suite. Legacy studies 01–08 predate the integrated driver. Studies 15 and 20 used 327b4bee for RI-RS. Study 17 used e51fc1eb against 22aecb9c. Studies 18 and 19 include 77f09463 and f40aa2c4 respectively. The 3³ BTO-135 and 720/1000-atom capacity runs ended early.
+† Rejection probe only. Meshes and widths are the union over each suite. Legacy studies 01–08 predate the integrated driver. Studies 15 and 20 used 327b4bee for RI-RS. Study 17 used e51fc1eb against 22aecb9c. Studies 18 and 19 include 77f09463 and f40aa2c4 respectively. Studies 21 and 23 used f40aa2c4, with a separate assembly change in 21. Studies 22 and 24 used 2c0cbad1 and 042b2f2c for RI-RS. The 3³ BTO-135 and 720/1000-atom capacity runs ended early.
 
 ## Three independent reference checks
 
 1. **Same-NAO four-center exchange.** FFT–Poisson integration evaluates orbital products directly. Scale 0 removes the auxiliary fit while retaining the orbital basis and finite grid. Global RI-V (Scale 1) isolates the auxiliary basis. Γ total energies require independent SCFs. Fixed-orbital exchange probes the operator only.
-2. **Extended-range LibRI and plane waves.** L uses the native defaults, U removes screening, X and Y also set `exx_ccp_rmesh_times` to 4.2 and 5.5 at PCA 1e−4. The independent 200 Ry PW comparison subtracts PBE from HSE06 within each basis first. Absolute LCAO and PW energies include different basis errors.
+2. **Extended-range LibRI and plane waves.** In study 17, L uses the native defaults, U removes screening, X and Y also set `exx_ccp_rmesh_times` to 4.2 and 5.5 at PCA 1e−4. The independent 200 Ry PW comparison subtracts PBE from HSE06 within each basis first. Absolute LCAO and PW energies include different basis errors.
 3. **Five-point finite differences.** For four independently converged displacements, D₅ = [E(−2h) − 8E(−h) + 8E(h) − E(2h)] / (12h). Use −1000 D₅ for force in meV/Å and −1602.176634 D₅/V for stress in kbar with V in Å³. Each method differentiates its own energy. Report analytic minus numerical.
 
 ## Four-center and PW results
+
+### First exchange across all 29 pairs
+
+[Study 22](22-exact-4center-reference-matrix/README.md) extends the fixed-orbital check to the 18 SG15 structures from study 15 and four Dojo pairs. Each link opens the RI-RS input for the first exchange on PBE orbitals. All columns are in meV/atom, with 25% exchange for HSE06 and PBE0, 100% for HF. G denotes global RI-V and R denotes RI-RS. The [matrix](22-exact-4center-reference-matrix/exchange.csv) includes the two LibRI ranges and spin. Dojo entries use their own matched potentials and orbitals.
+
+| Cell | XC | Mesh | Four-center | G − 4c | R − 4c | R − G |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| [NaCl](22-exact-4center-reference-matrix/runs/NaCl-R/INPUT) | HSE06 | 2×2×2 | -26971.7383 | +0.1726 | +0.1770 | +0.0044 |
+| [ZnO](22-exact-4center-reference-matrix/runs/ZnO-R/INPUT) | HSE06 | 2×2×2 | -65829.6280 | +0.2587 | +0.2822 | +0.0235 |
+| [Si](22-exact-4center-reference-matrix/runs/Si-R/INPUT) | PBE0 | 2×2×2 | -7513.0253 | +0.2538 | +0.2871 | +0.0332 |
+| [MoS₂](22-exact-4center-reference-matrix/runs/MoS2-R/INPUT) | HSE06 | 3×3×1 | -21826.4792 | +0.4613 | +0.5324 | +0.0711 |
+| [h-BN](22-exact-4center-reference-matrix/runs/hBN-R/INPUT) | PBE0 | 3×3×1 | -11458.9934 | +0.1772 | +0.1765 | -0.0007 |
+| [Polyacetylene](22-exact-4center-reference-matrix/runs/chain-R/INPUT) | HSE06 | 4×1×1 | -5471.8512 | +0.0935 | +0.0939 | +0.0004 |
+| [NiO](22-exact-4center-reference-matrix/runs/NiO-R/INPUT) | HSE06 | 2×2×2 | -55934.6684 | +0.2052 | +0.2381 | +0.0330 |
+| [Fe](22-exact-4center-reference-matrix/runs/Fe-R/INPUT) | HSE06 | 3×3×3 | -73296.2110 | +0.2072 | +0.0603 | -0.1469 |
+| [O₂](22-exact-4center-reference-matrix/runs/O2-R/INPUT) | HSE06 | Γ | -18973.3580 | +0.3791 | +0.3791 | +0.0000 |
+| [GaAs](22-exact-4center-reference-matrix/runs/GaAs-R/INPUT) | HSE06 | 2×2×2 | -24615.5029 | +0.0925 | +0.5596 | +0.4671 |
+| [GaAs Γ](22-exact-4center-reference-matrix/runs/GaAsG-R/INPUT) | HSE06 | Γ | -39106.7629 | +0.1132 | -0.2780 | -0.3912 |
+| [GaAs-16](22-exact-4center-reference-matrix/runs/GaAs16-R/INPUT) | HSE06 | Γ | -24615.5029 | +0.0925 | +0.5596 | +0.4670 |
+| [MoS₂-27](22-exact-4center-reference-matrix/runs/MoS27-R/INPUT) | HSE06 | Γ | -21826.4792 | +0.4613 | +0.5330 | +0.0717 |
+| [SiV-15](22-exact-4center-reference-matrix/runs/SiV-R/INPUT) | HSE06 | Γ | -5946.6994 | +0.2799 | +0.0578 | -0.2220 |
+| [Water-24](22-exact-4center-reference-matrix/runs/water-R/INPUT) | HSE06 | Γ | -8277.4067 | +0.1629 | +0.1640 | +0.0011 |
+| [CO₂-12](22-exact-4center-reference-matrix/runs/CO2-R/INPUT) | HSE06 | Γ | -17311.8784 | +0.2525 | +0.2647 | +0.0122 |
+| [Al](22-exact-4center-reference-matrix/runs/Al-R/INPUT) | HSE06 | 3×3×3 | -45858.1160 | +0.0823 | +0.1479 | +0.0656 |
+| [Water-24](22-exact-4center-reference-matrix/runs/waterP-R/INPUT) | PBE0 | Γ | -9015.5502 | +0.1629 | +0.1644 | +0.0015 |
+| [CO₂-12](22-exact-4center-reference-matrix/runs/CO2P-R/INPUT) | PBE0 | Γ | -18175.1235 | +0.2524 | +0.2654 | +0.0130 |
+| [Al](22-exact-4center-reference-matrix/runs/AlP-R/INPUT) | PBE0 | 3×3×3 | -50102.0017 | +0.0823 | +0.1626 | +0.0803 |
+| [LiH](22-exact-4center-reference-matrix/runs/LiH-R/INPUT) | HSE06 | 2×2×2 | -6655.1862 | +0.3100 | +0.3092 | -0.0008 |
+| [LiH](22-exact-4center-reference-matrix/runs/LiHF-R/INPUT) | HF | 2×2×2 | -27040.8475 | +1.2398 | +1.2377 | -0.0021 |
+| [H₂O](22-exact-4center-reference-matrix/runs/H2O-R/INPUT) | HSE06 | Γ | -7839.0847 | +0.1116 | +0.1112 | -0.0005 |
+| [H₂O](22-exact-4center-reference-matrix/runs/H2OF-R/INPUT) | HF | Γ | -35817.1233 | +0.4551 | +0.4524 | -0.0027 |
+| [H₂O](22-exact-4center-reference-matrix/runs/H2OP-R/INPUT) | PBE0 | Γ | -8954.2808 | +0.1138 | +0.1131 | -0.0007 |
+| [Dojo H₂O](22-exact-4center-reference-matrix/runs/DH2O-R/INPUT) | HSE06 | Γ | -7938.9456 | +0.2130 | +0.2124 | -0.0006 |
+| [Dojo Si](22-exact-4center-reference-matrix/runs/DSi-R/INPUT) | PBE0 | 2×2×2 | -7471.6030 | +0.2533 | +0.3068 | +0.0535 |
+| [Dojo ZnO](22-exact-4center-reference-matrix/runs/DZnO-R/INPUT) | HSE06 | 2×2×2 | -67597.9333 | +0.3026 | +0.3611 | +0.0585 |
+| [Dojo Al](22-exact-4center-reference-matrix/runs/DAl-R/INPUT) | HSE06 | 3×3×3 | -3509.2782 | +0.0697 | +0.1397 | +0.0700 |
+
+SG15 median / mean absolute errors are 0.2647 / 0.3043 meV/atom. The four Dojo values give 0.2596 / 0.2550. Giving every pair equal weight yields 0.2647 / 0.2975 across all 29. LiH HF is the only error above 1 meV/atom. Its global RI-V error is almost identical. The largest RI-RS increment over global RI-V is +0.4671 meV/atom for GaAs at 2×2×2.
+
+The [self-consistent comparison](22-exact-4center-reference-matrix/total_energies.csv) contains eight Γ four-center references, seven SG15 and one Dojo. The largest [two-grid changes](22-exact-4center-reference-matrix/grid_convergence.csv) were below 0.00530 meV/atom at fixed orbitals and 0.00042 meV/atom for the eight total energies. Dojo Al and H₂O used longer outer iteration and coupled plain mixing, respectively, for their final [SCF results](22-exact-4center-reference-matrix/scf.csv).
+
+[Direct PW shifts](22-exact-4center-reference-matrix/pw_200ry.csv) at 160 and 200 Ry cover 28 pairs. The MoS₂-27 hybrid exceeded GPU memory. Its [folded estimate](22-exact-4center-reference-matrix/mos27_folded_pw.csv) is separate. In the [Dojo PW checks](22-exact-4center-reference-matrix/dojo_pw_stress_fd.csv), analytic HSE06 xx missed its own five-point result by 9.25–6730.72 kbar for H₂O, Al and ZnO. Those analytic stresses cannot serve as acceptance values.
+
+### Earlier HSE06 range and screening controls
 
 Study 17 uses 151 converged runs and 12 fixed-orbital projections. R denotes RI-RS and G global RI-V. The first table reports HSE06 exchange on initial PBE orbitals including the 25% fraction. All errors are signed meV/atom relative to four-center exchange. [TABLES.md](17-four-center-referee/TABLES.md) · [global_ri.csv](17-four-center-referee/global_ri.csv) · [check_attribution.py](17-four-center-referee/check_attribution.py)
 
@@ -130,7 +180,32 @@ Study 15 supplies the first six rows. The last is a separate dense HSE06 check a
 | Si-dense | xx | 0.001 | 98.009225 | 98.009813 | −0.000588 | kbar |
 | Water-24 | xy | 0.001 | 3.293880 | 4.884554 | −1.590674 | kbar |
 
-For water xy, holding the interpolation reference fixed still gives −1.590667 kbar. This leaves a common shear discrepancy. The displaced calculations use independent SCFs. [−2h](validation/water-xy/minus2/running_scf.log) · [−h](validation/water-xy/minus1/running_scf.log) · [0](validation/water-xy/center/running_scf.log) · [+h](validation/water-xy/plus1/running_scf.log) · [+2h](validation/water-xy/plus2/running_scf.log) · [STRU](validation/water-xy/center/STRU)
+For water xy, holding the interpolation reference fixed still gives −1.590667 kbar. The following section traces this historical discrepancy to stress assembly. The displaced calculations use independent SCFs. [−2h](validation/water-xy/minus2/running_scf.log) · [−h](validation/water-xy/minus1/running_scf.log) · [0](validation/water-xy/center/running_scf.log) · [+h](validation/water-xy/plus1/running_scf.log) · [+2h](validation/water-xy/plus2/running_scf.log) · [STRU](validation/water-xy/center/STRU)
+
+### Water shear and four-center derivatives
+
+[Study 21](21-shear-stress-upper-triangle/README.md) traced the residual to averaging the fixed-D EXX tensor before adding the other LCAO terms, which use the upper triangle. The exchange entries differed by 37.779603 − 34.598491 = 3.181112 kbar. Averaging removed half that difference. The [decomposition](21-shear-stress-upper-triangle/fd_breakdown.csv) includes the term-by-term energies. These are analytic minus five-point stresses in kbar at strain 0.001.
+
+| Water-24 | Earlier assembly | Upper triangle | Numerical reference |
+| --- | ---: | ---: | --- |
+| Dense xy | −1.590667 | −0.000110 | Frozen offsets, total SCF |
+| Local xy | −1.590336 | −0.000782 | Frozen offsets, total SCF |
+| Dense xz | +0.346228 | −0.008141 | [Earlier dense stencil](21-shear-stress-upper-triangle/shear.csv) |
+| Dense yz | +0.118150 | −0.013805 | Earlier dense stencil |
+
+At half the strain step, the corrected dense xy residual becomes +0.011363 kbar. [Study 22](22-exact-4center-reference-matrix/four_center_fd_force_stress.csv) independently differentiates the four-center SCF energy. Its water xy value is 4.88149 kbar against 4.88444 analytic RI-RS, a difference of **+0.00295 kbar**. For water xx, yy, zz and CO₂-12 xx the differences are +0.06816, +0.05659, +0.08043 and +0.04146 kbar. The water atom 9 x force differs by −0.28530 meV/Å at a step of 0.004 Å. [Stencil energies](22-exact-4center-reference-matrix/fd_stencils.csv)
+
+### CeO₂ stress and exchange isolation
+
+[Study 24](24-production-hardening-ceo2/README.md) used 436 converged points for two fits. On the same 80³ grid, the wide-step zz results in kbar are as follows. The residual uses the smaller step.
+
+| Method | Analytic | Five-point 0.0024 | Five-point 0.0012 | Residual |
+| --- | ---: | ---: | ---: | ---: |
+| RI-RS | −3171.376307 | −3171.702052 | −3171.703329 | +0.327022 |
+| LibRI | −3160.711578 | −3161.139260 | −3161.020677 | +0.309099 |
+| Difference | −10.664729 | −10.562792 | −10.682652 | +0.017922 |
+
+The difference persists in the [energy curves](24-production-hardening-ceo2/ce_derivatives.csv). The shared residual remains unresolved. At fixed D the [exchange derivatives](24-production-hardening-ceo2/fixed_D_derivatives.csv) agree within 1.39 × 10⁻⁷ eV/Å and 2.48 × 10⁻⁵ kbar. A separate CPU build of upstream LibRI reproduced the [shear asymmetry](24-production-hardening-ceo2/stress_terms_kbar.csv) in the exchange term. Its original-grid xy − yx was 3.432982 kbar.
 
 ## Metallic fcc Ag and signed occupations
 
@@ -187,6 +262,20 @@ The supplemental [direct comparison](validation/direct.csv) compares 4bb49d14 wi
 
 Direct dense quadrature improved distorted BTO-40 but cost 3.25× the original wall time on ordered BTO-135. The two original CsPbI₃-90 dense runs ended before forces. Their grid comparisons cover four forward and three reverse updates. Final accuracy and end-to-end speedup remain unknown. The supplemental CsPbI₃ inputs used fully relativistic ONCV PBE Cs/Pb 1.0 and I 1.1 with spin–orbit off, 10/7/7 bohr orbitals, 100 Ry, Γ, FD 0.02 Ry and symmetry −1.
 
+### Unfolded dense versus archived local fits
+
+[Study 23](23-bto-dense-unfolded-scaling/README.md) measures dense `f40aa2c4` without `TranslationGrid` folding on the same distorted structures, basis and meshes as the eight-GPU local runs at `aa80e103`. [Host PSS and GPU peaks](23-bto-dense-unfolded-scaling/summary.csv) below refer to dense runs. The median dense update excludes the first. Times are seconds.
+
+| Atoms | GPUs dense / local | Dense update | Wall dense / local | PSS (GiB) | Peak per GPU (MiB) |
+| --- | --- | ---: | --- | ---: | ---: |
+| 135 | 8 / 8 | 165.98 | 2195.94 / 826.31 | 40.67 | 5133 |
+| 135 | 16 / 8 | 109.83 | 1496.28 / 826.31 | 69.96 | 5107 |
+| 320 | 8 / 8 | 2443.60 | derivatives timed out / 4556.22 | 69.60 | 9611 |
+| 320 | 16 / 8 | 1359.93 | 18509.56 / 4556.22 | 113.72 | 9451 |
+| 500 | 16 / 8 | 5814.91 | SCF timed out / 5544.06 | 153.59 | 11735 |
+
+Both timeouts occurred at eight hours without an observed OOM. BTO-500 completed four updates. The increase in 16-GPU update time is consistent with $O(N^3)$. Dense used `cusolver` with one thread per rank, local used `cusolvermp` with four or seven and an older PCG policy. At 135 and 320 atoms, [dense minus local](23-bto-dense-unfolded-scaling/comparison.csv) was −1.47044 and −1.46665 meV/atom. The largest absolute force and stress differences were 0.55557 meV/Å and 0.36330 kbar.
+
 ## Local fitting and scaling
 
 Study 13 compares the earlier local implementation with its own dense control, using the charge-file starts. Differences are local minus dense. Force and stress give maximum / RMS component errors. Wall times include forces and stress.
@@ -198,6 +287,12 @@ Study 13 compares the earlier local implementation with its own dense control, u
 | 500 | 1.4655 | 0.6141 / 0.1311 | 0.3614 / 0.2079 | 6134.6 → 6017.9 | 118.07 → 73.49 |
 
 Study 16’s Chebyshev restart brought the first PCG residual below 1e−7 for water-24, MoS₂-27, GaAs-16, SiV-15 and BTO-135 after 152, 81, 123, 111 and 142 steps. Local energy shifts were +0.2118 to +1.9872 meV/atom. The additional operator applications matter for timing. Study 19 warns at 70% full-center coverage, occupations strictly between 0.01 and 0.99 or 15% outer-shell weight. These are diagnostics. The measured series does not establish a universal linear regime.
+
+## Convergence and failure reporting
+
+[Study 24](24-production-hardening-ceo2/README.md) found negative eigenvalues in the mixed density matrix and regularized Gram matrix for three failed single-loop fits. Clipping significant negative density eigenvalues for the real dense Γ fit allowed [Broyden mixing](24-production-hardening-ceo2/broyden.csv) to converge O₂, the Si vacancy and Si₈ in 42, 69 and 42 electronic iterations, including PBE. Their final density residuals were below 10⁻⁹.
+
+In the [14-step relaxation](24-production-hardening-ceo2/ionic_steps.csv), step 2 exhausted 80 EXX updates with seven final inner iterations and an energy change of 2.1653 × 10⁻⁶ eV against 10⁻⁶ eV. The new status correctly records nonconvergence even when the driver continues. A final allowed update can still satisfy the criterion. [Virtual-band checks](24-production-hardening-ceo2/virtual_bands.csv) report exit 1 before projection for unsupported multi-rank FIT and ALPHA, and complete output with exit 0 for the supported controls.
 
 ## Earlier controls and numerical regressions
 
@@ -220,7 +315,7 @@ Counts are local to each numbered directory. One deck means INPUT, STRU and KPT 
 
 The shared preparer stages cold starts only. It does not run ABACUS. “Environment” sets historical variables. Offline checks recompute specific observables. Only study 20 includes its own complete build and run scripts. Legacy plugins, special reference evaluators, restart states and diagnostic builds may be needed to repeat historical calculations.
 
-Of 454 archived decks, 453 staged successfully in fresh directories. The [BTO-1000](13-linear-scaling-on/shared-node/bto1000/INPUT) restart needs an unarchived charge file. The 411 SCF logs include failed and partial calculations. There are 165 CSV files. These counts exclude the separate water and direct checks.
+Of 454 archived decks in studies 01–20, 453 staged successfully in fresh directories. The [BTO-1000](13-linear-scaling-on/shared-node/bto1000/INPUT) restart needs an unarchived charge file. The 411 SCF logs include failed and partial calculations. These first 20 studies contain 165 CSV files. Studies 21–24 add 53 decks, 53 log excerpts and 30 CSV files. Across the numbered studies that gives 507 decks and 195 CSV files. Counts exclude the supplemental water and direct checks.
 
 | Study README | Scripts | Decks / logs / CSV | Representative input | Output | Tables |
 | --- | --- | --- | --- | --- | --- |
@@ -244,6 +339,10 @@ Of 454 archived decks, 453 staged successfully in fresh directories. The [BTO-10
 | [18-virtual-bands-generalized](18-virtual-bands-generalized/README.md) | [prepare.py](pseudopotentials_orbitals/prepare.py) | 14 / 14 / 4 | [INPUT](18-virtual-bands-generalized/runs/O2-wide/INPUT) · [STRU](18-virtual-bands-generalized/runs/O2-wide/STRU) · [KPT](18-virtual-bands-generalized/runs/O2-wide/KPT) | [running_scf.log](18-virtual-bands-generalized/runs/O2-wide/running_scf.log) | [virtual_bands.csv](18-virtual-bands-generalized/virtual_bands.csv) · [replay.csv](18-virtual-bands-generalized/replay.csv) |
 | [19-linear-self-check-probes](19-linear-self-check-probes/README.md) | [prepare.py](pseudopotentials_orbitals/prepare.py) | 33 / 33 / 2 | [INPUT](19-linear-self-check-probes/runs/final-Al27/INPUT) · [STRU](19-linear-self-check-probes/runs/final-Al27/STRU) · [KPT](19-linear-self-check-probes/runs/final-Al27/KPT) | [running_scf.log](19-linear-self-check-probes/runs/final-Al27/running_scf.log) · [warning.log](19-linear-self-check-probes/runs/final-Al27/warning.log) | [runs.csv](19-linear-self-check-probes/runs.csv) · [comparison.csv](19-linear-self-check-probes/comparison.csv) |
 | [20-metal-ag-smearing](20-metal-ag-smearing/README.md) | [run.sh](20-metal-ag-smearing/scripts/run.sh) · [verify.py](20-metal-ag-smearing/scripts/verify.py) | 24 / 24 / 39 | [INPUT](20-metal-ag-smearing/runs/6_gaussian_rs/INPUT) · [STRU](20-metal-ag-smearing/runs/6_gaussian_rs/STRU) · [KPT](20-metal-ag-smearing/runs/6_gaussian_rs/KPT) | [running_scf.log](20-metal-ag-smearing/runs/6_gaussian_rs/OUT.Ag/running_scf.log) · [warning.log](20-metal-ag-smearing/runs/6_gaussian_rs/OUT.Ag/warning.log) | [comparisons.csv](20-metal-ag-smearing/tables/comparisons.csv) · [band_stats.csv](20-metal-ag-smearing/tables/band_stats.csv) · [gamma_status.csv](20-metal-ag-smearing/tables/gamma_status.csv) |
+| [21-shear-stress-upper-triangle](21-shear-stress-upper-triangle/README.md) | [Staging](README.md#additional-inputs) | 1 / 1 excerpts / 2 | [INPUT](21-shear-stress-upper-triangle/runs/water-dense/INPUT) · [STRU](21-shear-stress-upper-triangle/runs/water-dense/STRU) · [KPT](21-shear-stress-upper-triangle/runs/water-dense/KPT) | [SCF excerpt](21-shear-stress-upper-triangle/runs/water-dense/upper_scf.txt) | [fd_breakdown.csv](21-shear-stress-upper-triangle/fd_breakdown.csv) · [shear.csv](21-shear-stress-upper-triangle/shear.csv) |
+| [22-exact-4center-reference-matrix](22-exact-4center-reference-matrix/README.md) | [Staging](README.md#additional-inputs) | 34 / 34 excerpts / 12 | [INPUT](22-exact-4center-reference-matrix/runs/water-R/INPUT) · [STRU](22-exact-4center-reference-matrix/runs/water-R/STRU) · [KPT](22-exact-4center-reference-matrix/runs/water-R/KPT) | [SCF excerpt](22-exact-4center-reference-matrix/runs/water-R/scf.txt) | [exchange.csv](22-exact-4center-reference-matrix/exchange.csv) · [four_center_fd_force_stress.csv](22-exact-4center-reference-matrix/four_center_fd_force_stress.csv) |
+| [23-bto-dense-unfolded-scaling](23-bto-dense-unfolded-scaling/README.md) | [Staging](README.md#additional-inputs) | 5 / 5 excerpts / 4 | [INPUT](23-bto-dense-unfolded-scaling/runs/320x16/INPUT) · [STRU](23-bto-dense-unfolded-scaling/runs/320x16/STRU) · [KPT](23-bto-dense-unfolded-scaling/runs/320x16/KPT) | [SCF excerpt](23-bto-dense-unfolded-scaling/runs/320x16/scf.txt) | [summary.csv](23-bto-dense-unfolded-scaling/summary.csv) · [comparison.csv](23-bto-dense-unfolded-scaling/comparison.csv) |
+| [24-production-hardening-ceo2](24-production-hardening-ceo2/README.md) | [Staging](README.md#additional-inputs) | 13 / 13 excerpts / 12 | [INPUT](24-production-hardening-ceo2/runs/ce-rirs-fine/INPUT) · [STRU](24-production-hardening-ceo2/runs/ce-rirs-fine/STRU) · [KPT](24-production-hardening-ceo2/runs/ce-rirs-fine/KPT) | [SCF excerpt](24-production-hardening-ceo2/runs/ce-rirs-fine/scf.txt) | [ce_derivatives.csv](24-production-hardening-ceo2/ce_derivatives.csv) · [broyden.csv](24-production-hardening-ceo2/broyden.csv) |
 
 For Ag the full path from generation to verification is [build.sh](20-metal-ag-smearing/scripts/build.sh) · [env.sh](20-metal-ag-smearing/scripts/env.sh) · [cases.py](20-metal-ag-smearing/scripts/cases.py) · [run.sh](20-metal-ag-smearing/scripts/run.sh) · [rank.sh](20-metal-ag-smearing/scripts/rank.sh) · [measure.py](20-metal-ag-smearing/scripts/measure.py) · [read_ag.py](20-metal-ag-smearing/scripts/read_ag.py) · [analyze.py](20-metal-ag-smearing/scripts/analyze.py) · [density.py](20-metal-ag-smearing/scripts/density.py) · [verify.py](20-metal-ag-smearing/scripts/verify.py).
 

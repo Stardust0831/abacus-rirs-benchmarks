@@ -1,10 +1,70 @@
 # Variational RI-RS benchmarks for ABACUS
 
-**[Accuracy validation and reproducibility index](ACCURACY_VALIDATION.md)** · [Metallic Ag and smearing](20-metal-ag-smearing/README.md)
+Measurements for [RFC #8649](https://github.com/deepmodeling/abacus-develop/issues/8649) and [draft #8650](https://github.com/deepmodeling/abacus-develop/pull/8650) cover variational real-space resolution of the identity (RI-RS) in ABACUS. All calculations ran on the [Open-SAI cluster](https://www.open-sai.com/?lang=en-US). Each study identifies the build and settings behind its measurements.
 
-This repository collects inputs and measured results for variational real-space resolution of the identity (RI-RS) in ABACUS. The original four suites contain 29 input decks. Sixteen additional studies cover accuracy, memory, parallel scaling, GPU derivatives, distributed multi-k exchange, linear-scaling O(N) local-domain RI-RS, post-SCF virtual bands, comparisons across 18 structures, three follow-up fixes, four-center reference calculations, local fitting diagnostics and metallic Ag. See [RFC #8649](https://github.com/deepmodeling/abacus-develop/issues/8649) and [draft #8650](https://github.com/deepmodeling/abacus-develop/pull/8650). Calculations used the [Open-SAI](https://www.open-sai.com/?lang=en-US) cluster.
+## Executive Summary
 
-Start with the [shared files and preparation commands](pseudopotentials_orbitals/README.md) for suites 01–04. For the later studies, see [additional inputs](#additional-inputs) and [software](#software). The measurements below come from the development builds documented in each study. For historical reproduction, use the revision and settings from that study. Suites 01–08 predate the integrated range split, local fitting and virtual bands.
+| Question | Measured result | Scope and limits |
+| --- | --- | --- |
+| How accurate is exchange? | [28 of 29 pairs](22-exact-4center-reference-matrix/exchange.csv) were within 1 meV/atom of same-NAO four-center exchange. Median / mean absolute errors were **0.265 / 0.304** for 25 SG15 pairs and **0.260 / 0.255** for four APNS Dojo pairs, in meV/atom. | First exchange on PBE orbitals. LiH HF reached +1.238 meV/atom. [Eight Γ cases](22-exact-4center-reference-matrix/total_energies.csv) also have self-consistent four-center totals. |
+| Do forces and stresses follow the energy? | After [upper-triangle assembly](21-shear-stress-upper-triangle/README.md), water-24 xy changed from −1.59067 to **−0.00011 kbar** against its own five-point derivative. The corrected `linear` residual was −0.00078 kbar. Against [four-center SCF derivatives](22-exact-4center-reference-matrix/four_center_fd_force_stress.csv), xy differed by +0.00295 kbar and the first H x force by −0.2853 meV/Å. | The five tested water and CO₂ stresses differed by at most 0.08043 kbar. [CeO₂](24-production-hardening-ceo2/README.md) shows why each fit needs its own energy check. |
+| Does dense exchange fit in memory? | [Native LibRI](10-force-stress-scaling/quick_benchmark.csv) ran out of memory on BTO-40 and BTO-135. [Unfolded dense](23-bto-dense-unfolded-scaling/summary.csv) finished BTO-320 on 16 V100s. BTO-500 reached 153.59 GiB host PSS and 11,735 MiB per GPU without an observed OOM. | At 135, 320 and 500 atoms, 16-GPU updates took 110, 1,360 and 5,815 s, consistent with $O(N^3)$. BTO-500 timed out during update 5. |
+| How far does local fitting go? | [Eight-GPU `linear`](13-linear-scaling-on/README.md) finished BTO-135, 320 and 500 with derivatives in 826, 4,556 and 5,544 s. At 1,000 atoms it reached 109.40 GiB of 120 GiB. | BTO-720 and 1,000 completed four and six updates only. Local domains target $O(N)$ work. [Check warnings](19-linear-self-check-probes/README.md) for small cells, fractional occupations and tight cutoffs. |
+| What works beyond Γ? | [BTO-135 at 2×2×2](12-multik-distributed-qgroup/README.md) finished with forces and stress in 6 h 29 min 55 s. For [fcc Ag](20-metal-ag-smearing/README.md) at 6³ with Gaussian smearing, aligned occupied levels differed from LibRI by 0.222 meV RMS and 3.896 meV maximum. | The BTO 3³ run stopped after five updates. None of the 14 Ag-32 Γ attempts gave a converged dense versus `linear` comparison. The 10 bohr Gaussian local fit encountered nonpositive curvature. |
+| Can I use the empty bands? | [Post-SCF projection](14-bandgap-virtual-bands/README.md) reduced conduction-band minimum errors to 0.002–0.013 meV on three Γ cells. [Spin and multi-GPU checks](18-virtual-bands-generalized/README.md) cover B and B+. | The projection rejected metallic Al. Augmented fitting requires one MPI rank. [Failure tests](24-production-hardening-ceo2/virtual_bands.csv) distinguish rejected requests from complete spectra. |
+
+[Accuracy, derivative tables and reproducibility index](ACCURACY_VALIDATION.md) · [Mode switches](#code-version-mode-switches-and-log-verification) · [Build](#software) · [Input preparation](#additional-inputs)
+
+## Archived studies
+
+### A. Accuracy & Exact 4-Center Reference
+
+- [15 · Diverse systems](15-diverse-systems-audit/README.md) compares 25 dense pairs across 18 structures against native LibRI and records failed screens.
+- [17 · Four-center attribution](17-four-center-referee/README.md) separates radial range, screening and fitting errors in HSE06.
+- [22 · Reference matrix](22-exact-4center-reference-matrix/README.md) extends the comparison to SG15 and Dojo, global RI-V, 200 Ry plane waves and self-consistent numerical derivatives.
+- [20 · Metallic fcc Ag](20-metal-ag-smearing/README.md) compares Gaussian, Fermi–Dirac and Methfessel–Paxton occupations and retains failed local fits.
+
+### B. Analytic Forces, Stress & Finite-Difference Checks
+
+<a name="stress-and-charged-polarons"></a>
+
+- [02 · BTO-40 stress and polarons](02-bto40-stress-polaron/README.md) checks neutral strains and [charged spin branches](02-bto40-stress-polaron/REPORT.md).
+- [05 · Same-NAO forces](05-nao-force-waterfall/README.md) reconstructs frozen and self-consistent forces from 24 displaced energies.
+- [08 · Screened quadrature](08-quadrature-tail/README.md) tests equal-radius partitions and auxiliary support against both references.
+- [10 · Force and stress scaling](10-force-stress-scaling/README.md) records completed derivatives and three native memory failures.
+- [11 · GPU derivatives](11-force-stress-gpu/README.md) separates fixed-state agreement from independent SCF timing.
+- [21 · Shear stress](21-shear-stress-upper-triangle/README.md) traces the water discrepancy to exchange assembly and retests dense and local fits.
+- [24 · CeO₂ derivatives](24-production-hardening-ceo2/README.md#native-shear) compares zz energy curves and reproduces native shear asymmetry.
+
+### C. Large-Supercell Scaling: Dense vs O(N) Linear
+
+<a name="bto40-grid-accuracy"></a>
+<a name="distributed-solver-scaling"></a>
+
+- [01 · BTO-40 grid accuracy](01-bto40-grid-accuracy/README.md) compares distortion energies, forces and exchange times.
+- [03 · Distributed solvers](03-bto-scale-135-320-500/RESULTS.md) measures diagonalization on 135–500 atoms.
+- [06 · Block sparsity](06-block-sparsity/README.md) examines retention, memory and positive definiteness.
+- [07 · MPI grids](07-mpi-grids/README.md) checks ownership, empty tiles and distributed solver libraries.
+- [13 · Local domains](13-linear-scaling-on/README.md) separates full derivative runs through 500 atoms from capacity tests through 1,000.
+- [23 · Dense without subcell folding](23-bto-dense-unfolded-scaling/README.md) matches structures and k points to study 13 and reports solver, thread and GPU differences.
+
+### D. Range Split, Multi-k & Virtual Bands
+
+<a name="general-k-points-in-distorted-si"></a>
+
+- [04 · Si and BTO-5](04-kpoints-si-bto5/README.md) includes the [initial Si mesh scan](04-kpoints-si-bto5/round-1/REPORT.md) and [optimized repeat](04-kpoints-si-bto5/round-2/REPORT.md).
+- [09 · Range split](09-gamma-split/README.md) checks HSE06, PBE0 and HF forces and stress.
+- [12 · Distributed Bloch exchange](12-multik-distributed-qgroup/README.md) compares momentum-transfer groups and multi-k performance.
+- [14 · Band gaps](14-bandgap-virtual-bands/README.md) benchmarks projected virtual levels against direct four-center references.
+- [18 · Generalized virtual bands](18-virtual-bands-generalized/README.md) tests spin, smearing, degeneracy and multiple GPUs.
+
+### E. Audit Hardening & Diagnostic Probes
+
+- [16 · Audit fixes](16-rirs-audit-fixes/README.md) checks projection windows, multi-k speedups and cold-start PCG convergence.
+- [19 · Local fitting warnings](19-linear-self-check-probes/README.md) calibrates domain coverage, fractional occupation and outer-shell weight.
+- [24 · Convergence and exit status](24-production-hardening-ceo2/README.md) tests single-loop Broyden, outer-loop caps and unsupported multi-rank fits.
+
+<a name="code-version-mode-switches-and-log-verification-4bb49d14"></a>
 
 ## Code version, mode switches, and log verification
 
@@ -35,82 +95,9 @@ Local fitting also accepts `linear=cell` or `linear=cluster` for spatial groupin
 
 [Study 18](18-virtual-bands-generalized/README.md) gives B and B+ examples with collinear spin, small Fermi–Dirac smearing and multiple GPUs. For local Γ fitting, [study 19](19-linear-self-check-probes/README.md) shows the coverage, partial-occupation and outer-shell warnings in `warning.log`.
 
-## Archived studies
-
-| Study | What the measurements establish |
-|---|---|
-| [05 · Same-NAO forces](05-nao-force-waterfall/README.md) | Recalculate two reference levels from 24 displaced energies and isolate the original RI-RS force discrepancy. |
-| [06 · Block sparsity](06-block-sparsity/README.md) | Compare atom-block retention and positive definiteness with estimated host and GPU capacity. |
-| [07 · MPI grids](07-mpi-grids/README.md) | Check ownership, empty tiles and numerical differences with and without the Mp libraries. |
-| [08 · Screened quadrature](08-quadrature-tail/README.md) | Compare equal-radius partitions and auxiliary support against both reference levels, then examine stress and runtime. |
-| [09 · Range split](09-gamma-split/README.md) | Split the three-center Coulomb kernel at γ for faster supercell HSE06 and untruncated PBE0 / HF with analytic forces and stress. |
-| [10 · Force and stress scaling](10-force-stress-scaling/README.md) | Measure time and memory for distorted BaTiO₃ cells with 40, 135 and 320 atoms. [Results](10-force-stress-scaling/quick_benchmark.csv) include five converged RI-RS runs and three native LibRI memory failures. |
-| [11 · GPU forces and stress](11-force-stress-gpu/README.md) | At Γ the shared final stage sped up by 1.62×, 1.40× and 1.34× on BTO-40, 135 and 320. Compare fixed-state derivatives and independent SCF results. |
-| [12 · Distributed multi-k exchange](12-multik-distributed-qgroup/README.md) | BTO-135 converged with forces and stress at 2×2×2 in 6 h 29 min 55 s (39.99 GiB host, 5,748 MiB peak per GPU). The cancelled 3×3×3 run completed five EXX rounds. Separate q-group tests cover single-GPU and distributed fits. |
-| [13 · Local-domain RI-RS](13-linear-scaling-on/README.md) | At [`aa80e103`](https://github.com/Stardust0831/abacus-develop/commit/aa80e103e527f7e447268f9f71a202bc714646ef), eight V100s completed SCF, forces and stress on 135, 320 and 500 atoms. The 720- and 1,000-atom capacity runs completed four and six EXX updates, respectively. The 1,000-atom run reached a sampled 109.40 GiB of 120 GiB before the time limit. Earlier dense comparisons and five-point stress checks remain archived. |
-| [14 · Band gap and virtual bands](14-bandgap-virtual-bands/README.md) | Same-NAO exact 4-center (`Scale 0`) band-gap benchmark on Si₈, MgO₈, and BTO₅ plus opt-in post-SCF virtual-band projection (`B` / `B+`), reducing CBM error to 0.002–0.013 meV, lowest-8 empty error to 0.012–0.039 meV, and BTO₅ degeneracy splitting from 5.4926 to 0.00016 meV with zero SCF perturbation. |
-| [15 · Diverse systems audit](15-diverse-systems-audit/README.md) | Compare `327b4bee` with native LibRI at `22aecb9c` in 102 runs. Both methods converged in 22 of 25 dense pairs. Five RI-RS derivative checks agreed with finite differences within 0.75 meV/Å or 0.11 kbar. |
-| [16 · RI-RS audit fixes](16-rirs-audit-fixes/README.md) | Through `e51fc1eb`, verify Γ projection with 84 physical bands, 1.03–1.47× multi-k speedups on five audit cases and strict cold-start PCG convergence on five supercells. |
-| [17 · Four-center references](17-four-center-referee/README.md) | Trace the 23–59 meV/atom HSE06 difference in four condensed systems to the LibRI radial range. Compare 151 converged runs and 12 fixed-orbital projections. |
-| [18 · Generalized virtual bands](18-virtual-bands-generalized/README.md) | Test spin-resolved gaps in triplet O₂ and SiV-15, compare one- and four-GPU projections on GaAs-16 and check rejection of metallic Al. |
-| [19 · Local fitting warnings](19-linear-self-check-probes/README.md) | Calibrate three warnings on BaTiO₃, GaAs, Al and water. Check the in-memory state and compare six converged SCF pairs. |
-| [20 · Metallic Ag and smearing](20-metal-ag-smearing/README.md) | For fcc Ag on a 6³ Gaussian mesh the maximum aligned occupied error was 3.896 meV and the RMS was 0.222 meV. All 14 attempts on Ag-32 remain diagnostics. |
-
-## BTO40 grid accuracy
-
-[Inputs and component tables](01-bto40-grid-accuracy/README.md) pair ideal and distorted 40-atom cells on four V100s. Distortion energy is the total energy of the distorted cell minus that of the ideal cell. The native LibRI reference is 759.206470 meV per cell. The table gives signed errors and maximum absolute and RMS differences over 120 Cartesian force components. Exchange times are means for the distorted cell including the first update.
-
-| Becke grid | Distortion error (meV/cell) | Max force error (eV/Å) | RMS (eV/Å) | Exchange (s) |
-|---|---:|---:|---:|---:|
-| LibRI | reference | reference | reference | 3.978 |
-| 60×434 | +8.179 | 0.022345 | 0.005184 | 10.295 |
-| 80×590 | +4.167 | 0.010397 | 0.002433 | 15.012 |
-| 60×974 | +1.255 | 0.002819 | 0.000804 | 14.103 |
-| 60×1202 | +0.801 | 0.002692 | 0.000700 | 18.654 |
-| 256×3470 | +0.426 | 0.002908 | 0.000705 | 199.756 |
-
-The mean RI-RS exchange time fell from 199.756 s at 256×3470 to 14.103 s at 60×974, a speedup of 199.756 / 14.103 = 14.16×. LibRI and RI-RS have different timing boundaries and iteration counts. A separate 0.023 Å rigid shift in x changed the RI-RS and native energies by −4.844854 and −4.817591 meV per cell. Subtracting the native shift leaves −0.027263 meV per cell and a maximum force residual of 0.00011304 eV/Å.
-
-## Stress and charged polarons
-
-The [neutral strain and charged-cell tests](02-bto40-stress-polaron/README.md) use 60×974 quadrature. At a strain step of 0.0001, the analytic xx and xy stresses were −60.82443 and +0.15695 kbar. Central differences gave −60.91005 and +0.14577 kbar. The corresponding absolute differences were **0.08563 and 0.01118 kbar**.
-
-| Cell and method | Electrons | Occupied ↑ / ↓ | Net moment (μB) | Ti1 moment (μB) | Max force difference vs LibRI (eV/Å) |
-|---|---:|---:|---:|---:|---:|
-| BTO40 LibRI | 321 | 161 / 160 | +1 | +0.820785 | reference |
-| BTO40 RI-RS | 321 | 161 / 160 | +1 | +0.833002 | 0.00370849 |
-| BTO135 RI-RS | 1081 | 540 / 541 | −1 | −0.789301 | unavailable |
-
-Both charged cells contain one extra electron with unconstrained collinear spin. The small-cell comparison used a converged native seed. The larger cell reversed its initial spin and continued from a mixed-operator checkpoint. The [polaron report](02-bto40-stress-polaron/REPORT.md) describes the selected Ti³⁺ branches and the limits of cold-start comparisons.
-
-## Distributed solver scaling
-
-The [scaling data](03-bto-scale-135-320-500/RESULTS.md) cover complete distorted-cell HSE calculations with forces. Slurm elapsed time includes an ideal-cell run. The comparable diagonalization timer is the reporting rank's `hamiltSolvePsiK` time per call. The speedup is the ScaLAPACK time divided by the cuSOLVERMp time. The last column compares entire allocations across different builds.
-
-| Atoms | V100s | cuSOLVERMp elapsed (s) | ScaLAPACK / cuSOLVERMp (s/call) | Diagonalization speedup | End-to-end speedup |
-|---:|---:|---:|---:|---:|---:|
-| 135 | 4 | 1527 | 2.1934 / 0.6985 | 3.14× | 1.16× |
-| 320 | 8 | 2931 | 22.6214 / 2.0721 | 10.92× | 1.66× |
-| 500 | 8 | 6441 | unavailable / 4.2508 | unavailable | unavailable |
-
-The two complete solver pairs agreed to 10⁻¹⁰ eV/Å in every printed force component. At 500 atoms only cuSOLVERMp completed the hybrid run. Separate cold-start data cover cuSOLVERMp, ELPA GPU and ScaLAPACK.
-
-## General k points in distorted Si
-
-The [first study](04-kpoints-si-bto5/round-1/REPORT.md) used a two-atom cell, 8 bohr TZDP orbitals and a 0.080 Å displacement. On fine grids the maximum force differences against LibRI were 0.000895, 0.001748 and 0.001904 eV/Å at 2³, 3³ and 4³. The [second study](04-kpoints-si-bto5/round-2/REPORT.md) compared the fixed first-round build and an optimized build on eight V100s within each job.
-
-| Mesh | Becke grid | Previous / optimized max error (eV/Å) | LibRI / previous / optimized exchange (s) | LibRI / optimized wall (s) |
-|---|---|---:|---:|---:|
-| 2³ | 60×974 | 0.007121 / 0.002101 | 0.146 / 0.544 / 0.362 | 39.46 / 42.44 |
-| 4³ | 60×974 | 0.008294 / 0.002311 | 0.928 / 34.631 / 5.933 | 72.21 / 131.18 |
-| 2³ | 60×1202 | 0.004704 / 0.001469 | 0.148 / 0.541 / 0.414 | 43.76 / 45.08 |
-| 4³ | 60×1202 | 0.005448 / 0.001597 | 0.840 / 26.204 / 6.317 | 68.71 / 134.45 |
-
-The optimized method remained slower than native LibRI. [BTO5 inputs](04-kpoints-si-bto5/README.md) are included for diagnosis of an anomalous native solution and an independent force check.
-
 ## Software
 
-The data span development builds of ABACUS v3.11.0-beta15. See the [RI-RS module guide](https://github.com/Stardust0831/abacus-develop/blob/f40aa2c444b5eb4a1539c2aa44e45a44f3d20b7f/source/source_lcao/module_ri/ri_rs/README.md) for current runtime options. Earlier suite guides record their original launch settings. Diagnostic probes and binaries are omitted.
+The data span ABACUS v3.11.0-beta15 and beta16 development builds. See the [RI-RS module guide](https://github.com/Stardust0831/abacus-develop/blob/f40aa2c444b5eb4a1539c2aa44e45a44f3d20b7f/source/source_lcao/module_ri/ri_rs/README.md) for runtime options at `f40aa2c4`. Earlier suite guides record their original launch settings. Diagnostic probes and binaries are omitted.
 
 For the public build use CUDA with cuBLAS and cuSOLVER, MPI, ScaLAPACK, Libxc, LibRI with GPU support, LibComm and the corresponding DDLA dependency. From the ABACUS source root, configure dependency paths for the local installation and build for V100 (SM 70).
 
@@ -138,4 +125,4 @@ Stage a fresh directory with `INPUT`, `STRU` and `KPT` from the chosen case. The
 * For Si₂, Si₈ and the eight-atom MgO cell, [prepare.py](pseudopotentials_orbitals/prepare.py) stages the included ABACUS test orbitals. Use the repository's 8 bohr Mg and O orbitals for MgO. The USTC archive contains different files with the same names.
 * For BaTiO₃ in these additional studies, take the three UPFs from [pseudopotentials_orbitals](pseudopotentials_orbitals/) and the three 10 bohr DZP orbitals from the [USTC archive](pseudopotentials_orbitals/README.md). Use the ordinary Ba, Ti and O entries in [files.csv](pseudopotentials_orbitals/files.csv), including for the five-atom cell here. The `bto5/` variants belong to suite 04.
 
-The calculations used the [Open-SAI cluster](https://www.open-sai.com/?lang=en-US), 1–8× NVIDIA V100-SXM2-16GB.
+Studies 21–24 provide selected input decks and text excerpts. Place the files named by `STRU` beside the input in a fresh run directory. Use the [Dojo manifest](22-exact-4center-reference-matrix/dojo.csv) for the four Dojo cases and the [basis identifiers](24-production-hardening-ceo2/basis.csv) for study 24. Special four-center evaluators, saved density matrices and site-specific Ce files are outside the archive. Studies 01–08 predate the integrated range split and local fitting. Consult each study before using historical switches.
