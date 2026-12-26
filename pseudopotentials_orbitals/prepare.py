@@ -59,6 +59,8 @@ def prepare(case, archive, destination=None):
     if pos != len(lines):
         raise ValueError(f"Inconsistent atom count in {case}")
     if destination:
+        # Staged potentials and orbitals live beside the copied deck.
+        inputs["INPUT"] = re.sub(rb"(?m)^((?:pseudo_dir|orbital_dir)\s+)\S+", rb"\g<1>./", inputs["INPUT"])
         destination.mkdir(parents=True, exist_ok=False)
         for name, content in inputs.items():
             (destination / name).write_bytes(content)

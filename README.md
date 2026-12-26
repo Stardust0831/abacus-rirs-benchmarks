@@ -1,6 +1,8 @@
 # Variational RI-RS benchmarks for ABACUS
 
-This repository collects inputs and measured results for variational real-space resolution of the identity (RI-RS) in ABACUS. The original four suites contain 29 input decks. Fifteen additional studies cover accuracy, memory, parallel scaling, GPU derivatives, distributed multi-k exchange, linear-scaling O(N) local-domain RI-RS, post-SCF virtual bands, comparisons across 18 structures, three follow-up fixes, four-center reference calculations and local fitting diagnostics. See [RFC #8649](https://github.com/deepmodeling/abacus-develop/issues/8649) and [draft #8650](https://github.com/deepmodeling/abacus-develop/pull/8650). Calculations used the [Open-SAI](https://www.open-sai.com/?lang=en-US) cluster.
+**[Accuracy validation and reproducibility index](ACCURACY_VALIDATION.md)** · [Metallic Ag and smearing](20-metal-ag-smearing/README.md)
+
+This repository collects inputs and measured results for variational real-space resolution of the identity (RI-RS) in ABACUS. The original four suites contain 29 input decks. Sixteen additional studies cover accuracy, memory, parallel scaling, GPU derivatives, distributed multi-k exchange, linear-scaling O(N) local-domain RI-RS, post-SCF virtual bands, comparisons across 18 structures, three follow-up fixes, four-center reference calculations, local fitting diagnostics and metallic Ag. See [RFC #8649](https://github.com/deepmodeling/abacus-develop/issues/8649) and [draft #8650](https://github.com/deepmodeling/abacus-develop/pull/8650). Calculations used the [Open-SAI](https://www.open-sai.com/?lang=en-US) cluster.
 
 Start with the [shared files and preparation commands](pseudopotentials_orbitals/README.md) for suites 01–04. For the later studies, see [additional inputs](#additional-inputs) and [software](#software). The measurements below come from the development builds documented in each study. For historical reproduction, use the revision and settings from that study. Suites 01–08 predate the integrated range split, local fitting and virtual bands.
 
@@ -52,6 +54,7 @@ Local fitting also accepts `linear=cell` or `linear=cluster` for spatial groupin
 | [17 · Four-center references](17-four-center-referee/README.md) | Trace the 23–59 meV/atom HSE06 difference in four condensed systems to the LibRI radial range. Compare 151 converged runs and 12 fixed-orbital projections. |
 | [18 · Generalized virtual bands](18-virtual-bands-generalized/README.md) | Test spin-resolved gaps in triplet O₂ and SiV-15, compare one- and four-GPU projections on GaAs-16 and check rejection of metallic Al. |
 | [19 · Local fitting warnings](19-linear-self-check-probes/README.md) | Calibrate three warnings on BaTiO₃, GaAs, Al and water. Check the in-memory state and compare six converged SCF pairs. |
+| [20 · Metallic Ag and smearing](20-metal-ag-smearing/README.md) | For fcc Ag on a 6³ Gaussian mesh the maximum aligned occupied error was 3.896 meV and the RMS was 0.222 meV. All 14 attempts on Ag-32 remain diagnostics. |
 
 ## BTO40 grid accuracy
 
@@ -128,11 +131,11 @@ For distributed dense operations add `-DENABLE_CUBLASMP=ON -DENABLE_CUSOLVERMP=O
 
 ## Additional inputs
 
-For studies 15–19, [stage an archived run](pseudopotentials_orbitals/README.md#studies-15-and-16) with the StandardOrbitals archive or, for BaTiO₃, AllOrbitals.
+For studies 15–20, [stage an archived run](pseudopotentials_orbitals/README.md#studies-15-and-16) with the StandardOrbitals archive or, for BaTiO₃, AllOrbitals.
 
 Stage a fresh directory with `INPUT`, `STRU` and `KPT` from the chosen case. The filenames in `STRU` specify all required species. Suites 05 and 07 use relative paths. Suite 06 reuses the distorted cells in 01 and 03. Suite 08 shares the small-cell geometries in 05 and the large-cell geometries in 01 and 03.
 
-* For Si₂, Si₈ and the eight-atom MgO cell, take the named UPFs and orbitals from [ABACUS tests/PP_ORB](https://github.com/deepmodeling/abacus-develop/tree/783045c/tests/PP_ORB). Use the repository's 8 bohr Mg and O orbitals for MgO. The USTC archive contains different files with the same names.
+* For Si₂, Si₈ and the eight-atom MgO cell, [prepare.py](pseudopotentials_orbitals/prepare.py) stages the included ABACUS test orbitals. Use the repository's 8 bohr Mg and O orbitals for MgO. The USTC archive contains different files with the same names.
 * For BaTiO₃ in these additional studies, take the three UPFs from [pseudopotentials_orbitals](pseudopotentials_orbitals/) and the three 10 bohr DZP orbitals from the [USTC archive](pseudopotentials_orbitals/README.md). Use the ordinary Ba, Ti and O entries in [files.csv](pseudopotentials_orbitals/files.csv), including for the five-atom cell here. The `bto5/` variants belong to suite 04.
 
 The calculations used the [Open-SAI cluster](https://www.open-sai.com/?lang=en-US), 1–8× NVIDIA V100-SXM2-16GB.

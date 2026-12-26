@@ -1,0 +1,121 @@
+Info: Local MPI proc number: 4,OpenMP thread number: 4,Total thread number: 16,Local thread limit: 128
+
+                     ▄████▄ █████▄ ▄████▄ ▄█████ ██  ██ ▄█████ 
+                     ██▄▄██ ██▄▄██ ██▄▄██ ██     ██  ██ ▀▀▀▄▄▄ 
+                     ██  ██ ██▄▄█▀ ██  ██ ▀█████ ▀████▀ █████▀ 
+
+                                                                                     
+                                v3.11.0-beta15
+
+               Atomic-orbital Based Ab-initio Computation at UStc                    
+
+                     Website: http://abacus.ustc.edu.cn/                             
+               Documentation: https://abacus.deepmodeling.com/                       
+                  Repository: https://github.com/abacusmodeling/abacus-develop       
+                              https://github.com/deepmodeling/abacus-develop         
+                      Commit: unknown
+
+ Fri Dec 25 20:35:59 2026
+ MAKE THE DIR         : OUT.Ag/
+ RUNNING WITH DEVICE  : CPU / AMD Ryzen Threadripper PRO 5995WX 64-Cores (x1)
+ WARNING: some of potential function is set to zero cause of less than 1e-30.
+ NAME OF ELEMENT      : Ag
+ DFT FUNC. (PSEUDO)   : PBE
+ DFT FUNC. (SET TO)   : HSE
+ MAKE SURE THIS DFT FUNCTIONAL IS WHAT YOU NEED
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ Warning: the number of valence electrons in pseudopotential > 11 for Ag: [Kr] 4d10 5s1
+ Pseudopotentials with additional electrons can yield (more) accurate outcomes, but may be less efficient.
+ If you're confident that your chosen pseudopotential is appropriate, you can safely ignore this warning.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+ UNIFORM GRID DIM          : 100 * 100 * 100
+ UNIFORM GRID DIM (BIG)    : 20 * 20 * 20
+ DONE(0.0750456  SEC) : SETUP UNITCELL
+ DONE(0.0763792  SEC) : INIT K-POINTS
+ ----------------------------------------------------------------
+ Self-consistent calculations for electrons
+ ----------------------------------------------------------------
+ SPIN    KPOINTS         PROCESSES   THREADS/PROC  THREADS/TOTAL 
+ 1       1               4           4             16            
+ ----------------------------------------------------------------
+ Use Systematically Improvable Atomic bases
+ ----------------------------------------------------------------
+ TOTAL NBASE 864
+ ELEMENT ORBITALS        NBASE       NATOM       
+ Ag      4s2p2d1f-7au    27          32          
+ ----------------------------------------------------------------
+ Initial plane wave basis and FFT box
+ ----------------------------------------------------------------
+ DONE(0.121314   SEC) : INIT PLANEWAVE
+ START CHARGE         : ATOMIC
+ DONE(0.243247   SEC) : CHARGE
+ Bessel table workspace released (bytes): 917897232
+ DONE(9.29387    SEC) : POTENTIALS
+
+ ================================================================
+ SELF-CONSISTENT: 
+ ================================================================
+ DONE(56.6193    SEC) : INIT SCF
+ ITER     ETOT/eV          EDIFF/eV         DRHO     TIME/s
+ GV1   -1.25220712e+05   0.00000000e+00   2.2859e-02   3.03
+ GV2   -1.25220076e+05   6.35846128e-01   1.3526e-02   2.50
+ GV3   -1.25220192e+05  -1.16130409e-01   1.9542e-03   2.51
+ GV4   -1.25220217e+05  -2.46218850e-02   1.6963e-03   2.50
+ GV5   -1.25220227e+05  -1.01060105e-02   2.8080e-04   2.50
+ GV6   -1.25220227e+05  -2.83046334e-04   6.1121e-05   2.51
+ GV7   -1.25220227e+05  -1.61417927e-06   1.2681e-05   2.50
+ GV8   -1.25220227e+05  -2.22193115e-07   3.5679e-06   2.51
+ GV9   -1.25220227e+05  -2.68770019e-08   1.0242e-06   2.51
+ GV10  -1.25220227e+05  -3.93503066e-09   6.5130e-07   2.51
+ GV11  -1.25220227e+05  -7.17709994e-10   2.6463e-07   2.51
+ GV12  -1.25220227e+05   2.72234825e-10   3.2694e-08   2.50
+ GV13  -1.25220227e+05  -2.22737584e-10   1.0319e-08   2.51
+ GV14  -1.25220227e+05  -1.23743102e-10   6.2441e-09   2.55
+ Updating EXX  
+ ---------------------------------------------------------
+                         !NOTICE!                         
+ ---------------------------------------------------------
+ 
+ RI-RS local PCG iteration limit, iterations=256, relative residual=2.3778e-06, tolerance=1e-07
+ CHECK IN FILE : OUT.Ag/warning.log
+ 
+ For detailed manual of ABACUS, please see the website
+ https://abacus.deepmodeling.com
+ For any questions, propose issues on the website
+ https://github.com/deepmodeling/abacus-develop/issues
+ ---------------------------------------------------------
+                         !NOTICE!                         
+ ---------------------------------------------------------
+
+ TIME STATISTICS
+---------------------------------------------------------------------
+    CLASS_NAME            NAME         TIME/s  CALLS   AVG/s  PER/%  
+---------------------------------------------------------------------
+                   total               115.87 13       8.91   100.00 
+ ESolver_KS_LCAO   before_all_runners  9.25   1        9.25   7.98   
+ NOrbital_Lm       extra_uniform       1.55   2488     0.00   1.33   
+ Mathzone_Add1     Uni_Deriv_Phi       1.16   281      0.00   1.00   
+ Exx_LRI           init                9.04   1        9.04   7.81   
+ Exx_LRI           refresh_coulomb     5.97   1        5.97   5.15   
+ LRI_CV            set_orbitals        5.19   1        5.19   4.48   
+ Center2_Orb       init_radial_table   2.77   2        1.39   2.39   
+ Center2_Orb       build_radial_tables 2.69   2        1.34   2.32   
+ Matrix_Orbs21     init_radial_table   3.60   1        3.60   3.11   
+ ESolver_KS_LCAO   before_scf          47.33  1        47.33  40.84  
+ Exx_LRI_Interface cal_exx_ions        47.20  1        47.20  40.74  
+ Potential         cal_veff            1.74   29       0.06   1.50   
+ PotXC             cal_veff            1.53   29       0.05   1.32   
+ XC_Functional     v_xc                1.52   29       0.05   1.31   
+ HSolverLCAO       solve               33.64  14       2.40   29.04  
+ HamiltLCAO        updateHk            16.63  14       1.19   14.35  
+ OperatorLCAO      init                16.63  98       0.17   14.35  
+ Veff              contributeHR        16.04  14       1.15   13.84  
+ Gint              cal_gint_vl         16.04  14       1.15   13.84  
+ HSolverLCAO       hamiltSolvePsiK     3.61   14       0.26   3.11   
+ LCAO_domain       dm2rho              13.21  14       0.94   11.40  
+ Gint              cal_gint_rho        13.19  14       0.94   11.39  
+---------------------------------------------------------------------
+
+ See output information in : OUT.Ag/
